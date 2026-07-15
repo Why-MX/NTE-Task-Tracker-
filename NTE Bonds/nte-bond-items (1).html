@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTE Bond Items — Neverness to Everness</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--pink:#E85D9E;
+  --green:#3BB37E;--gold:#D9A93C;
+  --radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+.app{max-width:1150px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+.header{display:flex;align-items:center;gap:14px;margin-bottom:1rem;flex-wrap:wrap;row-gap:10px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 24px rgba(123,92,245,.25)}
+.logo i{font-size:22px;color:#fff}
+.header-text h1{font-size:clamp(17px,4vw,22px);font-weight:700;letter-spacing:-.3px}
+.header-text p{font-size:12px;color:var(--text2);margin-top:2px}
+.sub{color:var(--text2);font-size:13px;max-width:680px;margin:0 0 20px;line-height:1.6}
+
+.note-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:22px;font-size:12.5px;color:var(--text2);line-height:1.6;display:flex;gap:12px}
+.note-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+
+.sect-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin:28px 0 14px}
+.sect-title i{color:var(--pink);font-size:16px}
+.sect-title:first-of-type{margin-top:0}
+
+.universal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:8px}
+.ugift-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
+.ugift-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.ugift-icon{width:36px;height:36px;border-radius:9px;background:linear-gradient(160deg,#F0C96A,var(--gold));display:flex;align-items:center;justify-content:center;font-size:17px;color:#241a05;flex-shrink:0}
+.ugift-name{font-size:13.5px;font-weight:700;flex:1}
+.ugift-aff{font-size:13px;font-weight:800;color:var(--green);white-space:nowrap}
+.ugift-desc{font-size:12px;color:var(--text2);line-height:1.6}
+.ugift-src{font-size:10.5px;color:#4EC8D9;font-weight:600;margin-top:6px}
+
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px}
+.search-input{width:100%;padding:10px 12px 10px 36px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:13px;font-family:inherit}
+.search-input:focus{outline:none;border-color:var(--accent)}
+
+.gift-table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;min-width:820px}
+thead th{background:var(--bg3);font-size:11px;font-weight:700;text-align:left;padding:11px 14px;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}
+thead th:hover{color:var(--text)}
+thead th i{font-size:10px;color:var(--text3);margin-left:3px}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg3)}
+tbody td{padding:10px 14px;font-size:12.5px;vertical-align:middle}
+.char-name-cell{font-weight:700;color:var(--pink)}
+.gift-cell{display:flex;align-items:center;gap:8px}
+.gift-ic{width:26px;height:26px;border-radius:7px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent);flex-shrink:0}
+.cost-cell{color:#4EC8D9;font-weight:600}
+.aff-cell{color:var(--green);font-weight:700}
+.total-cell{color:var(--gold);font-weight:700}
+.ratio-cell{color:var(--text2)}
+.tier-badge{font-size:9px;font-weight:800;letter-spacing:.3px;padding:2px 6px;border-radius:5px}
+.tier-badge.cheap{background:rgba(78,143,232,.14);color:#7FB0EE}
+.tier-badge.premium{background:rgba(217,169,60,.14);color:var(--gold)}
+
+.result-count{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.4px;margin-bottom:14px;text-transform:uppercase}
+
+.special-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:8px}
+.special-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
+.special-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.special-name{font-size:13px;font-weight:700}
+.special-aff{font-size:11.5px;font-weight:800;color:var(--green);background:rgba(59,179,126,.12);padding:2px 8px;border-radius:6px}
+.special-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:6px}
+.special-src{font-size:10.5px;color:#4EC8D9;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo"><i class="ti ti-gift"></i></div>
+    <div class="header-text">
+      <h1>Bond Items</h1>
+      <p>Neverness to Everness — every gift, its Affinity value, and its price</p>
+    </div>
+  </div>
+  <p class="sub">Real, exact numbers pulled from a comprehensive community item database — item name, Fons price, and Affinity per gift for a cheap daily-tier item and each character's premium favorite.</p>
+
+  <div class="note-box"><i class="ti ti-info-circle"></i>Update: an earlier version of this page listed most items as "not confirmed" and flagged a conflict between two sources on Nanally's favorite gift ("Blazing Crimson" vs. "Blocky"). Both issues are resolved below — a fuller database turned up exact costs for nearly everything, and it turns out Blazing Crimson and Blocky are the same item under two different translations (identical cost and Affinity confirm it).</div>
+
+  <div class="sect-title"><i class="ti ti-stars"></i>Universal &amp; Special Gifts</div>
+  <div class="universal-grid">
+    <div class="ugift-card">
+      <div class="ugift-top"><div class="ugift-icon"><i class="ti ti-mail"></i></div><div class="ugift-name">A Handwritten Letter</div><div class="ugift-aff">+2,000 AP</div></div>
+      <div class="ugift-desc">The single best gift in the game — every character treats it as a top favorite, and it does <b style="color:var(--text)">not</b> count against your daily gift limit.</div>
+      <div class="ugift-src">Not sold — Warp Terminal exchange or Battle Pass reward</div>
+    </div>
+    <div class="ugift-card">
+      <div class="ugift-top"><div class="ugift-icon"><i class="ti ti-gift-card"></i></div><div class="ugift-name">Tomato Family Bucket</div><div class="ugift-aff">+300 AP</div></div>
+      <div class="ugift-desc">Normally worth 300 Affinity to anyone — but grants <b style="color:var(--text)">+1,200 AP</b> specifically when given to Lacrimosa. Also has no daily gifting limit.</div>
+      <div class="ugift-src">Not sold — story/event reward</div>
+    </div>
+    <div class="ugift-card">
+      <div class="ugift-top"><div class="ugift-icon"><i class="ti ti-cloud"></i></div><div class="ugift-name">Fluffy Cotton</div><div class="ugift-aff">+400 AP</div></div>
+      <div class="ugift-desc">Free and universally accepted. Comes from the Compressed Boom Boom Cloud anomaly inside your apartment.</div>
+      <div class="ugift-src">Free — Wiener Apartments, Eden Apartments, Fenglin Villa</div>
+    </div>
+    <div class="ugift-card">
+      <div class="ugift-top"><div class="ugift-icon"><i class="ti ti-building-castle"></i></div><div class="ugift-name">Ebisu Royal Tower</div><div class="ugift-aff">+100 AP</div></div>
+      <div class="ugift-desc">Free, but not every character accepts it. Obtained as a one-time story reward (~40 given).</div>
+      <div class="ugift-src">Free — Ebisu Auction story scene</div>
+    </div>
+  </div>
+
+  <div class="sect-title"><i class="ti ti-heart"></i>Best Gift Per Character — Cheap Tier &amp; Premium Favorite</div>
+  <p class="sub" style="margin-bottom:14px">Two rows per character: a cheap "at least 100 AP" item for daily-grind value, and their true premium favorite (200–400 AP) for pushing Bond hard. Sourced from a 231-item community database. Sort any column by clicking its header.</p>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <i class="ti ti-search"></i>
+      <input id="searchInput" class="search-input" placeholder="Search by character or gift name…" oninput="render()">
+    </div>
+  </div>
+
+  <div class="result-count" id="resultCount"></div>
+  <div class="gift-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th onclick="sortBy('name')">Character <i class="ti ti-arrows-sort"></i></th>
+          <th>Tier</th>
+          <th onclick="sortBy('gift')">Gift <i class="ti ti-arrows-sort"></i></th>
+          <th onclick="sortBy('cost')">Price <i class="ti ti-arrows-sort"></i></th>
+          <th onclick="sortBy('affinity')">Affinity / Gift <i class="ti ti-arrows-sort"></i></th>
+          <th onclick="sortBy('ratio')">Affinity / 1K Fons <i class="ti ti-arrows-sort"></i></th>
+          <th onclick="sortBy('total')">Est. Total Fons to Max <i class="ti ti-arrows-sort"></i></th>
+        </tr>
+      </thead>
+      <tbody id="giftTableBody"></tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:10px;font-size:11.5px">"Est. Total Fons to Max" assumes you use only the premium favorite for all ~56,000 Affinity needed to fully max Bond (the figure most consistently cited across independent cost-based guides). It's an estimate for planning purposes, not a guarantee — mixing in cheaper gifts, Handwritten Letters, and free sources will always be cheaper in practice.</p>
+
+  <div class="sect-title"><i class="ti ti-list-details"></i>Other Notable Named Gifts</div>
+  <p class="sub" style="margin-bottom:14px">A few more specific items worth knowing, either because they're shared across multiple characters or have a decorative use beyond just gifting.</p>
+  <div class="special-grid" id="specialGrid"></div>
+
+</div>
+
+<script>
+// Verified per-character gift data: a cheap ~100 AP daily-tier item plus
+// each character's premium (200/400 AP) favorite. Sourced from a
+// comprehensive community item database cross-checked against the
+// original in-game screenshot data used elsewhere on this site.
+const CHAR_GIFTS=[
+  {name:'Adler',   tier:'cheap',   gift:'Purification Guard Lozenges', icon:'ti-pill',          cost:420,   affinity:100},
+  {name:'Adler',   tier:'premium', gift:'Golden Dawn',                 icon:'ti-sun',            cost:3600,  affinity:200},
+  {name:'Aurelia', tier:'cheap',   gift:'Bigmouth Custard Baozi',      icon:'ti-bread',          cost:300,   affinity:100},
+  {name:'Aurelia', tier:'premium', gift:'Fantasia',                    icon:'ti-flower',         cost:3000,  affinity:200},
+  {name:'Baicang', tier:'cheap',   gift:'Kids Energy Meal',            icon:'ti-bowl',           cost:450,   affinity:100},
+  {name:'Baicang', tier:'premium', gift:'Refulgent Agreement',         icon:'ti-certificate',    cost:4500,  affinity:200},
+  {name:'Chiz',    tier:'cheap',   gift:'Nyanko Punch Taro Pudding Milktea', icon:'ti-cup',       cost:450,   affinity:100},
+  {name:'Chiz',    tier:'premium', gift:'Flourish',                    icon:'ti-flower',         cost:3000,  affinity:200},
+  {name:'Daffodill',tier:'cheap',  gift:'Nyanko Cozy Uji Matcha',       icon:'ti-cup',            cost:450,   affinity:100},
+  {name:'Daffodill',tier:'premium',gift:'Promise',                     icon:'ti-home-heart',     cost:10000, affinity:400},
+  {name:'Edgar',   tier:'cheap',   gift:'Bigmouth Custard Baozi',       icon:'ti-bread',          cost:300,   affinity:100},
+  {name:'Edgar',   tier:'premium', gift:"Boss's Approval",             icon:'ti-briefcase',      cost:4000,  affinity:200},
+  {name:'Fadia',   tier:'cheap',   gift:'Grilled Corn',                icon:'ti-corn',           cost:240,   affinity:50},
+  {name:'Fadia',   tier:'mid',     gift:'Classic Trio',                icon:'ti-soup',           cost:660,   affinity:100},
+  {name:'Fadia',   tier:'premium', gift:'Glimmering Ice',              icon:'ti-glass',          cost:5400,  affinity:400},
+  {name:'Haniel',  tier:'cheap',   gift:'Cool-lala Spicy Snack',       icon:'ti-pepper',         cost:300,   affinity:100},
+  {name:'Haniel',  tier:'premium', gift:'Fantasia',                    icon:'ti-flower',         cost:3000,  affinity:200},
+  {name:'Hathor',  tier:'cheap',   gift:'Colorful Light Salad',        icon:'ti-salad',          cost:450,   affinity:100},
+  {name:'Hathor',  tier:'premium', gift:'Fever Dream',                 icon:'ti-cloud',          cost:5000,  affinity:200},
+  {name:'Hotori',  tier:'cheap',   gift:'Chiyo Family Brew',           icon:'ti-cup',            cost:300,   affinity:100},
+  {name:'Hotori',  tier:'premium', gift:'Vase Yellow',                 icon:'ti-flask',          cost:3600,  affinity:200},
+  {name:'Jiuyuan', tier:'cheap',   gift:'Magi-Puff Whole Wheat Bread', icon:'ti-bread',          cost:360,   affinity:100},
+  {name:'Jiuyuan', tier:'premium', gift:'Moon Vase',                   icon:'ti-flask',          cost:3000,  affinity:200},
+  {name:'Lacrimosa',tier:'cheap',  gift:'Tomato 100',                  icon:'ti-soup',           cost:300,   affinity:100},
+  {name:'Lacrimosa',tier:'premium',gift:'Chill Out',                   icon:'ti-photo',          cost:4000,  affinity:200},
+  {name:'Mint',    tier:'cheap',   gift:'Gubicrisp',                   icon:'ti-cookie',         cost:300,   affinity:100},
+  {name:'Mint',    tier:'premium', gift:'Waltz',                       icon:'ti-music',          cost:3000,  affinity:200},
+  {name:'Nanally', tier:'cheap',   gift:'Cool-lala Spicy Snack',       icon:'ti-pepper',         cost:300,   affinity:100},
+  {name:'Nanally', tier:'premium', gift:'Blazing Crimson',             icon:'ti-flame',          cost:5400,  affinity:200},
+  {name:'Sakiri',  tier:'cheap',   gift:'Crave Bites! Milk Flavor',    icon:'ti-candy',          cost:360,   affinity:100},
+  {name:'Sakiri',  tier:'premium', gift:'Fever Dream',                 icon:'ti-cloud',          cost:5000,  affinity:200},
+  {name:'Skia',    tier:'cheap',   gift:"Bob's Tea Garden",            icon:'ti-cup',            cost:300,   affinity:100},
+  {name:'Skia',    tier:'premium', gift:'Chill Girl',                  icon:'ti-book',           cost:4000,  affinity:200},
+];
+
+const TARGET_AFFINITY=56000;
+
+let sortKey='name', sortDir=1;
+function sortBy(key){
+  if(sortKey===key) sortDir*=-1; else { sortKey=key; sortDir=1; }
+  render();
+}
+
+function tierBadge(tier){
+  if(tier==='premium') return `<span class="tier-badge premium">PREMIUM</span>`;
+  if(tier==='mid') return `<span class="tier-badge premium" style="background:rgba(78,143,232,.14);color:#7FB0EE">MID</span>`;
+  return `<span class="tier-badge cheap">CHEAP</span>`;
+}
+
+function rowHTML(g){
+  const ratio=Math.round((g.affinity/g.cost)*1000);
+  const total = g.tier==='premium' ? Math.round(TARGET_AFFINITY/g.affinity*g.cost) : null;
+  return `<tr>
+    <td class="char-name-cell">${g.name}</td>
+    <td>${tierBadge(g.tier)}</td>
+    <td><div class="gift-cell"><div class="gift-ic"><i class="ti ${g.icon}"></i></div>${g.gift}</div></td>
+    <td class="cost-cell">${g.cost.toLocaleString()} Fons</td>
+    <td class="aff-cell">+${g.affinity}</td>
+    <td class="ratio-cell">${ratio}</td>
+    <td class="total-cell">${total?total.toLocaleString()+' Fons':'—'}</td>
+  </tr>`;
+}
+
+function render(){
+  const q=document.getElementById('searchInput').value.toLowerCase().trim();
+  let rows=CHAR_GIFTS.filter(g=>
+    !q || g.name.toLowerCase().includes(q) || g.gift.toLowerCase().includes(q)
+  );
+
+  const keyMap={
+    name:g=>g.name,
+    gift:g=>g.gift,
+    cost:g=>g.cost,
+    affinity:g=>g.affinity,
+    ratio:g=>g.affinity/g.cost,
+    total:g=>g.tier==='premium'?TARGET_AFFINITY/g.affinity*g.cost:-1,
+  };
+  rows.sort((a,b)=>{
+    const av=keyMap[sortKey](a), bv=keyMap[sortKey](b);
+    if(av<bv) return -1*sortDir;
+    if(av>bv) return 1*sortDir;
+    return 0;
+  });
+
+  document.getElementById('resultCount').textContent=`Showing ${rows.length} of ${CHAR_GIFTS.length} gift entries`;
+  document.getElementById('giftTableBody').innerHTML = rows.map(rowHTML).join('');
+}
+render();
+
+// ─── Other notable named gifts ──────────────────────────────────────────────
+const SPECIAL_ITEMS=[
+  {name:'Bunny Box',icon:'ti-gift-card',affinity:400,desc:'Decorative Furniture item. Increases Collection and home Comfort.',src:'Shop: Brown Electronics Store — 20,000 Fons (Bridge Crossings)'},
+  {name:'Holy Worship Month',icon:'ti-flower',affinity:200,desc:'Decorative Flower bouquet. Increases Collection and home Comfort.',src:'Shop: Hillside Blooms Florist — 6,600 Fons (Bridge Crossings)'},
+  {name:'Eternal Purity',icon:'ti-flower',affinity:200,desc:'Decorative Flower bouquet. Increases Collection and home Comfort.',src:'Shop: Hillside Blooms Florist — 5,400 Fons (Illusion Town)'},
+  {name:'Blue Fable',icon:'ti-book',affinity:200,desc:"Shared favorite — covers Aurelia, Edgar, and Sakiri at once.",src:'Shop: available in district stores'},
+  {name:'Floe Cinema Ticket',icon:'ti-ticket',affinity:400,desc:'Shared favorite — covers Mint, Daffodill, Chiz, and Baicang at once.',src:"Not sold — Esper Zero's Companion event reward"},
+];
+document.getElementById('specialGrid').innerHTML = SPECIAL_ITEMS.map(it=>`
+  <div class="special-card">
+    <div class="special-top"><div class="special-name">${it.name}</div><div class="special-aff">+${it.affinity} AP</div></div>
+    <div class="special-desc">${it.desc}</div>
+    <div class="special-src">${it.src}</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
