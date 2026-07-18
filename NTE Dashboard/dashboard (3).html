@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — Neverness to Everness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--gold:#C98B2A;--radius:12px;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;margin:0}
+.app{max-width:960px;margin:0 auto;padding:1.25rem 1rem 3rem}
+
+/* header */
+.header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;flex-wrap:wrap}
+.header-text h1{font-size:clamp(20px,4.5vw,26px);margin:0;font-weight:700;letter-spacing:-.01em}
+.header-text p{font-size:clamp(11px,2.5vw,13px);color:var(--text2);margin:3px 0 0}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.nav-link{
+  display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 12px;color:var(--text2);text-decoration:none;font-size:clamp(11px,2.5vw,12px);
+  transition:all .15s;flex-shrink:0;
+}
+.nav-link:hover{border-color:var(--accent);color:var(--text)}
+@media(max-width:480px){.nav-link span{display:none}.nav-link{padding:7px 9px}}
+
+/* hero row: Overall Completion + Level */
+.hero-row{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:640px){.hero-row{grid-template-columns:1fr}}
+.hero-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;display:flex;align-items:center;gap:1.1rem}
+.hero-ring-wrap{flex-shrink:0}
+.hero-num{font-size:clamp(30px,7vw,40px);font-weight:800;line-height:1}
+.hero-lbl{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.hero-sub{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5}
+.level-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.level-badge{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 18px rgba(123,92,245,.35)}
+.level-badge span{font-size:20px;font-weight:800;color:#fff}
+.level-info{flex:1}
+.level-lbl{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.level-name{font-size:13px;color:var(--text3);margin-top:2px}
+
+/* editable stat grid */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem;position:relative}
+.stat-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stat-card-lbl{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+.stat-card-lbl i{font-size:13px;color:var(--accent)}
+.stat-edit-btn{background:none;border:none;color:var(--text3);cursor:pointer;padding:2px;display:flex;opacity:.6;transition:opacity .15s}
+.stat-edit-btn:hover{opacity:1;color:var(--accent)}
+.stat-card-val{font-size:20px;font-weight:700;margin-top:8px;display:flex;align-items:baseline;gap:5px}
+.stat-card-val .check{color:var(--teal);font-size:15px}
+.stat-card-val .of{font-size:13px;color:var(--text3);font-weight:500}
+.stat-card-bar{height:5px;background:var(--bg3);border-radius:999px;overflow:hidden;margin-top:8px}
+.stat-card-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#A997FF)}
+.stat-card-val-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.stat-card-val-row .of{font-size:13px;color:var(--text3);font-weight:500}
+.stat-card-val-row .auto-current{font-size:13px;color:var(--text2);font-weight:600}
+.mini-stepper{display:flex;align-items:stretch;background:var(--bg3);border:1px solid var(--border);border-radius:7px;overflow:hidden;flex-shrink:0}
+.mini-stepper button{background:none;border:none;color:var(--text2);width:24px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif}
+.mini-stepper button:hover{background:var(--bg2);color:var(--accent)}
+.mini-stepper span{min-width:26px;text-align:center;font-size:14px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;padding:0 2px}
+.stat-edit-form{display:flex;align-items:center;gap:5px;margin-top:8px}
+.stat-edit-form input{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);
+  padding:5px 7px;font-size:12.5px;font-family:'Inter',sans-serif;outline:none;color-scheme:dark;min-width:0;
+}
+.stat-edit-form input:focus{border-color:var(--accent)}
+.stat-edit-form span{color:var(--text3);font-size:12px;flex-shrink:0}
+.stat-edit-form button{background:var(--accent);border:none;border-radius:6px;color:#fff;width:26px;height:26px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.stat-edit-form button:hover{background:var(--accent2)}
+
+/* currency tracker */
+.currency-list{display:flex;flex-direction:column;gap:8px}
+.currency-row{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem}
+.currency-row .cr-icon{width:28px;height:28px;border-radius:50%;background:rgba(201,139,42,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.currency-row .cr-name{flex:1;font-size:12.5px;font-weight:600}
+.currency-row .cr-sub{font-size:10px;color:var(--text3)}
+.currency-row .cr-val{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.quick-cur-form{display:flex;gap:6px;margin-top:.8rem;flex-wrap:wrap}
+.quick-cur-form input{
+  background:var(--bg3);border:1px solid var(--border);border-radius:7px;color:var(--text);
+  padding:6px 9px;font-size:12px;font-family:'Inter',sans-serif;outline:none;color-scheme:dark;
+}
+.quick-cur-form input[type=text]{flex:1;min-width:100px}
+.quick-cur-form input[type=number]{width:90px}
+
+/* reset timer */
+.reset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.reset-item{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;display:flex;align-items:center;gap:10px}
+.reset-item i{font-size:16px;color:var(--accent);flex-shrink:0}
+.reset-item .ri-lbl{font-size:10.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+.reset-item .ri-time{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px;cursor:pointer;transition:color .15s}
+.reset-item .ri-time:hover{color:var(--accent)}
+.reset-item.soonest{border-color:var(--accent)}
+
+/* recent activity */
+.activity-list{display:flex;flex-direction:column;gap:2px}
+.activity-row{display:flex;align-items:center;gap:10px;padding:7px 2px;font-size:12px;border-bottom:1px solid var(--border)}
+.activity-row:last-child{border-bottom:none}
+.activity-icon{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+.activity-text{flex:1;color:var(--text2)}
+.activity-text b{color:var(--text);font-weight:600}
+.activity-date{font-size:10.5px;color:var(--text3);flex-shrink:0}
+
+/* quick add bar */
+.qa-grid{display:flex;flex-wrap:wrap;gap:8px}
+.qa-btn{
+  display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:8px 13px;color:var(--text2);font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;
+  transition:all .15s;
+}
+.qa-btn:hover{border-color:var(--accent);color:var(--text)}
+.qa-btn i{font-size:14px;color:var(--accent)}
+.qa-inline-form{display:none;gap:6px;margin-top:.8rem;flex-wrap:wrap;align-items:center;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.7rem}
+.qa-inline-form.show{display:flex}
+.qa-inline-form input{
+  background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text);
+  padding:6px 9px;font-size:12px;font-family:'Inter',sans-serif;outline:none;color-scheme:dark;
+}
+.qa-inline-form input[type=text]{flex:1;min-width:110px}
+.qa-inline-form input[type=number]{width:90px}
+
+/* Every number input on this page is free-form text-style entry, not a small stepper — strip the
+   native spinner everywhere instead of trying to theme it per-form. */
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+/* section label */
+.section-lbl{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:1.75rem 0 .7rem}
+.section-lbl:first-of-type{margin-top:0}
+
+/* big nav cards (Tracker / Pull Tracker / Statistics) */
+.nav-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.nav-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.nav-cards{grid-template-columns:1fr}}
+.nav-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;
+  text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:.85rem;
+  transition:all .18s;position:relative;overflow:hidden;
+}
+.nav-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 12px 32px rgba(123,92,245,.15)}
+.nav-card-icon{
+  width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.nav-card.tracker .nav-card-icon{background:rgba(123,92,245,.15);color:var(--accent)}
+.nav-card.stats .nav-card-icon{background:rgba(29,158,117,.15);color:var(--teal)}
+.nav-card.pulls .nav-card-icon{background:rgba(201,139,42,.15);color:var(--gold)}
+.nav-card-title{font-size:16px;font-weight:700}
+.nav-card-desc{font-size:12.5px;color:var(--text2);line-height:1.5;margin-top:2px}
+.nav-card-foot{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);margin-top:auto;padding-top:.4rem}
+.nav-card-foot b{color:var(--text)}
+.nav-card-arrow{margin-left:auto;color:var(--text3);transition:transform .18s}
+.nav-card:hover .nav-card-arrow{transform:translateX(3px);color:var(--accent)}
+.mini-bars{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.mini-bar-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text3)}
+.mini-bar-row .mb-lbl{width:52px;flex-shrink:0}
+.mini-bar-track{flex:1;height:6px;background:var(--bg3);border-radius:999px;overflow:hidden}
+.mini-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#A997FF)}
+.mini-bar-row .mb-val{width:34px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+
+/* quick-jump tab cards */
+.jump-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.jump-grid{grid-template-columns:repeat(2,1fr)}}
+.jump-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem .8rem;
+  text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:8px;transition:all .15s;
+}
+.jump-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.jump-card-top{display:flex;align-items:center;gap:8px}
+.jump-card-top i{font-size:16px;color:var(--accent)}
+.jump-card-top span{font-size:12.5px;font-weight:600}
+.jump-pct{font-size:19px;font-weight:700}
+.jump-sub{font-size:10.5px;color:var(--text3)}
+
+/* activity / streak card */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.1rem 1.25rem}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.9rem;flex-wrap:wrap}
+.card-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.card-title i{color:var(--accent);font-size:16px}
+.card-empty{color:var(--text3);font-size:12.5px;padding:.75rem 0;text-align:center}
+.streak-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.streak-chip{
+  display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--text2);
+}
+.streak-chip b{color:var(--text);font-size:15px}
+svg.spark{display:block;width:100%;height:auto;overflow:visible;margin-top:.75rem}
+
+.footer-note{font-size:10.5px;color:var(--text3);margin-top:1.5rem;line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-text">
+      <h1>Neverness to Everness</h1>
+      <p id="dateSub">Your progress at a glance</p>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="nte-tracker.html"><i class="ti ti-checklist"></i><span>Tracker</span></a>
+      <a class="nav-link" href="pulltracker.html"><i class="ti ti-dice"></i><span>Pull Tracker</span></a>
+      <a class="nav-link" href="statistics.html"><i class="ti ti-chart-bar"></i><span>Statistics</span></a>
+    </div>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero-card">
+      <div id="heroRing"></div>
+      <div>
+        <div class="hero-num" id="heroPct">—</div>
+        <div class="hero-lbl">Overall Completion</div>
+        <div class="hero-sub">Average of Daily · Weekly · Monthly · Goals</div>
+      </div>
+    </div>
+    <div class="level-card" id="levelCard">
+      <div>
+        <div class="level-lbl">Hunter Level</div>
+        <div class="level-name" id="levelSub">Set your level →</div>
+        <div class="mini-stepper" style="margin-top:6px">
+          <button type="button" onclick="bumpStat('level',-1)">−</button>
+          <span id="levelStepperNum">0</span>
+          <button type="button" onclick="bumpStat('level',1)">+</button>
+        </div>
+        <div class="stat-edit-form" id="levelEditForm" style="display:none;max-width:170px;margin-top:6px"></div>
+      </div>
+      <div class="level-badge" style="cursor:pointer" onclick="toggleLevelEdit()" title="Click to type an exact level"><span id="levelNum">—</span></div>
+    </div>
+  </div>
+
+  <div class="stat-grid" id="statGrid"></div>
+
+  <div class="section-lbl">Currency Tracker</div>
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="ti ti-coin"></i>Latest balances</div>
+      <div class="card-sub">Pulled from Statistics' currency log — logging there updates this too</div>
+    </div>
+    <div class="currency-list" id="currencyList"></div>
+    <div class="card-empty" id="currencyEmpty" style="display:none">No currency logged yet — add one below.</div>
+    <div class="quick-cur-form">
+      <input type="text" id="qcurName" placeholder="Currency (e.g. Annulith)…">
+      <input type="number" id="qcurAmount" placeholder="Amount">
+      <button class="btn-add" style="background:var(--accent);color:#fff;border:none;border-radius:7px;padding:6px 13px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif" onclick="addCurrencyQuick()">Add</button>
+    </div>
+  </div>
+
+  <div class="section-lbl">Upcoming Resets</div>
+  <div class="card">
+    <div class="reset-grid" id="resetGrid"></div>
+  </div>
+
+  <div class="section-lbl">Recent Activity</div>
+  <div class="card">
+    <div class="activity-list" id="activityList"></div>
+    <div class="card-empty" id="activityEmpty" style="display:none">No activity logged yet — start using the Tracker, Pull Tracker, or Statistics pages.</div>
+  </div>
+
+  <div class="section-lbl">Quick Add</div>
+  <div class="card">
+    <div class="qa-grid">
+      <a class="qa-btn" href="pulltracker.html"><i class="ti ti-dice"></i>Log a Pull</a>
+      <button class="qa-btn" onclick="bumpStat('battlePass',1)"><i class="ti ti-flag-3"></i>+1 Battle Pass Tier</button>
+      <button class="qa-btn" onclick="bumpStat('level',1)"><i class="ti ti-arrow-big-up-lines"></i>+1 Level</button>
+      <button class="qa-btn" onclick="bumpStat('vehicles',1)"><i class="ti ti-car"></i>+1 Vehicle</button>
+      <button class="qa-btn" onclick="bumpStat('achievements',1)"><i class="ti ti-award"></i>+1 Achievement</button>
+      <button class="qa-btn" onclick="toggleQaForm()"><i class="ti ti-coin"></i>Add Currency</button>
+      <a class="qa-btn" href="nte-tracker.html#daily"><i class="ti ti-checklist"></i>Open Daily Tasks</a>
+    </div>
+    <div class="qa-inline-form" id="qaCurForm">
+      <input type="text" id="qaCurName" placeholder="Currency name…">
+      <input type="number" id="qaCurAmount" placeholder="Amount">
+      <button class="btn-add" style="background:var(--accent);color:#fff;border:none;border-radius:6px;padding:6px 13px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif" onclick="addCurrencyQuick('qaCurName','qaCurAmount')">Save</button>
+    </div>
+  </div>
+
+  <div class="section-lbl">Go to</div>
+  <div class="nav-cards">
+    <a class="nav-card tracker" href="nte-tracker.html">
+      <div class="nav-card-icon"><i class="ti ti-checklist"></i></div>
+      <div>
+        <div class="nav-card-title">Tracker</div>
+        <div class="nav-card-desc">Daily, Weekly, Monthly & Goals — check off tasks, track counters, and manage everything that resets.</div>
+      </div>
+      <div class="mini-bars" id="trackerMiniBars"></div>
+      <div class="nav-card-foot"><span>Open tracker</span><i class="ti ti-arrow-right nav-card-arrow"></i></div>
+    </a>
+    <a class="nav-card pulls" href="pulltracker.html">
+      <div class="nav-card-icon"><i class="ti ti-dice"></i></div>
+      <div>
+        <div class="nav-card-title">Pull Tracker</div>
+        <div class="nav-card-desc">Scarborough Fair pity tracking for Limited/Standard Character banners and the Arc Research Program.</div>
+      </div>
+      <div class="mini-bars" id="pullsMiniBars"></div>
+      <div class="nav-card-foot"><span>Open pull tracker</span><i class="ti ti-arrow-right nav-card-arrow"></i></div>
+    </a>
+    <a class="nav-card stats" href="statistics.html">
+      <div class="nav-card-icon"><i class="ti ti-chart-bar"></i></div>
+      <div>
+        <div class="nav-card-title">Statistics</div>
+        <div class="nav-card-desc">Characters owned, material collection, currency growth, and completion trends over time.</div>
+      </div>
+      <div class="mini-bars" id="statsMiniBars"></div>
+      <div class="nav-card-foot"><span>Open statistics</span><i class="ti ti-arrow-right nav-card-arrow"></i></div>
+    </a>
+  </div>
+
+  <div class="section-lbl">Jump to a tab</div>
+  <div class="jump-grid" id="jumpGrid"></div>
+
+  <div class="section-lbl">Completion trend</div>
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="ti ti-trending-up"></i>Daily completion — last 14 days</div>
+    </div>
+    <div id="trendChart"></div>
+    <div class="card-empty" id="trendEmpty" style="display:none">No history yet — open the tracker on a few different days to see a trend here.</div>
+    <div class="streak-row" id="streakRow" style="margin-top:.9rem"></div>
+  </div>
+
+  <div class="footer-note">Everything here reads from this browser's local storage — the same storage the Tracker and Statistics pages use. Nothing is uploaded anywhere.</div>
+
+</div>
+
+<script>
+const ls = {
+  get:(k,def='[]')=>{try{return JSON.parse(localStorage.getItem(k)||def)}catch{return JSON.parse(def)}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+const getHistory = ()=>ls.get('nte_history','[]');
+const getCharRoster = ()=>ls.get('nte_char_roster','{}');
+const RELEASED_CHAR_COUNT = 19; // keep in sync with CHARACTERS_RELEASED in statistics.html
+const getPulls = ()=>ls.get('nte_stats_pulls','[]');
+const getCurLog = ()=>ls.get('nte_stats_currency_log','[]');
+const setCurLog = c=>ls.set('nte_stats_currency_log',c);
+const getPity = ()=>ls.get('nte_pity','{}');
+const getLifetime = ()=>ls.get('nte_pity_lifetime','{}');
+// Profile fields (Level, Battle Pass, Vehicles, Achievements, etc.) aren't exposed by the game to a fan
+// tracker, so these are manually set here — null until the person fills them in, never guessed at.
+const getProfile = ()=>ls.get('nte_profile','{}');
+const setProfile = p=>ls.set('nte_profile',p);
+const todayStr = ()=>new Date().toISOString().slice(0,10);
+
+function latestHistory(){
+  const hist=getHistory().slice().sort((a,b)=>a.date.localeCompare(b.date));
+  return hist.length ? hist[hist.length-1] : null;
+}
+function pctOf(entry,tab){ return entry && entry[tab] ? entry[tab].pct : null; }
+
+// ─── Hero: Overall Completion + Level ───────────────────────────────────────
+function donutRing(pct,size=64,stroke=8){
+  const r=(size-stroke)/2, c=size/2, circumf=2*Math.PI*r;
+  const len=(pct/100)*circumf;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--bg3)" stroke-width="${stroke}"/>
+    <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="${stroke}"
+      stroke-dasharray="${len} ${circumf-len}" stroke-linecap="round" transform="rotate(-90 ${c} ${c})"/>
+  </svg>`;
+}
+function renderHero(){
+  const last=latestHistory();
+  const parts=['daily','weekly','monthly','goals'].map(t=>pctOf(last,t)).filter(v=>v!==null);
+  const overall = parts.length ? Math.round(parts.reduce((s,v)=>s+v,0)/parts.length) : null;
+  document.getElementById('heroPct').textContent = overall===null ? '—' : overall+'%';
+  document.getElementById('heroRing').innerHTML = donutRing(overall||0);
+
+  const profile=getProfile();
+  document.getElementById('levelStepperNum').textContent = profile.level ?? 0;
+  document.getElementById('levelNum').textContent = profile.level ?? '—';
+  document.getElementById('levelSub').textContent = profile.level ? `Level ${profile.level}` : 'Set your level →';
+}
+function toggleLevelEdit(){
+  const el=document.getElementById('levelEditForm');
+  const showing = el.style.display==='flex';
+  if(showing){ el.style.display='none'; return; }
+  const profile=getProfile();
+  el.style.display='flex';
+  el.innerHTML=`<input type="number" id="levelInput" value="${profile.level??''}" placeholder="Level"><button onclick="saveLevel()"><i class="ti ti-check"></i></button>`;
+  document.getElementById('levelInput').focus();
+}
+function saveLevel(){
+  const v=parseInt(document.getElementById('levelInput').value,10);
+  const profile=getProfile();
+  profile.level = isNaN(v) ? null : v;
+  setProfile(profile);
+  document.getElementById('levelEditForm').style.display='none';
+  renderHero();
+}
+
+// ─── Editable stat grid (Daily/Weekly read-only, rest editable) ───────────
+function statCardReadonly(icon,label,current,total,checkIcon){
+  const pct = total ? Math.min(100,Math.round(current/total*100)) : 0;
+  return `<div class="stat-card">
+    <div class="stat-card-top"><div class="stat-card-lbl"><i class="ti ${icon}"></i>${label}</div></div>
+    <div class="stat-card-val">${checkIcon?'<i class="ti ti-circle-check check"></i>':''}${current}<span class="of">/ ${total}</span></div>
+    <div class="stat-card-bar"><div class="stat-card-bar-fill" style="width:${pct}%"></div></div>
+  </div>`;
+}
+function statCardEditableRatio(key,icon,label,current,total,unit,currentReadonly){
+  const cur = current ?? 0;
+  const pct = total ? Math.min(100,Math.round(cur/total*100)) : 0;
+  const curControl = currentReadonly
+    ? `<span class="auto-current" title="Auto-filled from your Statistics roster">${cur} owned</span>`
+    : `<div class="mini-stepper">
+         <button type="button" onclick="bumpStat('${key}',-1)">−</button>
+         <span>${cur}</span>
+         <button type="button" onclick="bumpStat('${key}',1)">+</button>
+       </div>`;
+  return `<div class="stat-card">
+    <div class="stat-card-top">
+      <div class="stat-card-lbl"><i class="ti ${icon}"></i>${label}</div>
+      <button class="stat-edit-btn" onclick="toggleTotalEdit('${key}')" title="Set total"><i class="ti ti-pencil" style="font-size:12px"></i></button>
+    </div>
+    <div class="stat-card-val-row">${curControl}<span class="of">/ ${total??'—'}</span></div>
+    <div class="stat-card-bar"><div class="stat-card-bar-fill" style="width:${pct}%"></div></div>
+    <div class="stat-edit-form" id="totalEdit-${key}" style="display:none">
+      <input type="number" id="totalInput-${key}" value="${total??''}" placeholder="Total ${unit||''}">
+      <button onclick="saveTotal('${key}')"><i class="ti ti-check"></i></button>
+    </div>
+  </div>`;
+}
+function statCardEditableSingle(key,icon,label,value,sub){
+  const v = value ?? 0;
+  return `<div class="stat-card">
+    <div class="stat-card-top"><div class="stat-card-lbl"><i class="ti ${icon}"></i>${label}</div></div>
+    <div class="stat-card-val-row">
+      <div class="mini-stepper">
+        <button type="button" onclick="bumpStat('${key}',-1)">−</button>
+        <span>${v}</span>
+        <button type="button" onclick="bumpStat('${key}',1)">+</button>
+      </div>
+    </div>
+    ${sub?`<div style="font-size:10px;color:var(--text3);margin-top:6px">${sub}</div>`:''}
+  </div>`;
+}
+function toggleTotalEdit(key){
+  const el=document.getElementById('totalEdit-'+key);
+  const showing = el.style.display==='flex';
+  document.querySelectorAll('.stat-edit-form').forEach(f=>f.style.display='none');
+  if(!showing){ el.style.display='flex'; const inp=el.querySelector('input'); if(inp) inp.focus(); }
+}
+function saveTotal(key){
+  const v=parseInt(document.getElementById('totalInput-'+key).value,10);
+  const profile=getProfile();
+  profile[key]=profile[key]||{};
+  profile[key].total=isNaN(v)?null:v;
+  setProfile(profile);
+  renderStatGrid();
+}
+// Bumps a stat's "current" value by delta. Ratio stats (Battle Pass/Vehicles/Achievements) live at
+// profile[key].current; single-value stats (Pulls Saved, Level) live directly at profile[key].
+function bumpStat(key,delta){
+  const profile=getProfile();
+  if(key==='pullsSaved' || key==='level'){
+    profile[key]=Math.max(0,(profile[key]||0)+delta);
+  } else {
+    profile[key]=profile[key]||{current:0,total:null};
+    profile[key].current=Math.max(0,(profile[key].current||0)+delta);
+  }
+  setProfile(profile);
+  renderHero();
+  renderStatGrid();
+}
+function statCardSimpleNumber(icon,label,value,sub){
+  return `<div class="stat-card">
+    <div class="stat-card-top"><div class="stat-card-lbl"><i class="ti ${icon}"></i>${label}</div></div>
+    <div class="stat-card-val">${value}</div>
+    ${sub?`<div style="font-size:10px;color:var(--text3);margin-top:6px">${sub}</div>`:''}
+  </div>`;
+}
+function renderStatGrid(){
+  const last=latestHistory();
+  const profile=getProfile();
+  const charRoster=getCharRoster();
+  const owned=Object.values(charRoster).filter(c=>c.status==='owned').length;
+  const life=getLifetime();
+  const totalPulls=['limitedChar','standardChar','arcWeapon'].reduce((s,k)=>s+((life[k]&&life[k].pulls)||0),0);
+
+  const daily = last&&last.daily ? last.daily : {done:0,total:0};
+  const weekly = last&&last.weekly ? last.weekly : {done:0,total:0};
+  const bp = profile.battlePass || {current:null,total:null};
+  const veh = profile.vehicles || {current:null,total:null};
+  const ach = profile.achievements || {current:null,total:null};
+  const charTotal = profile.characters && profile.characters.total ? profile.characters.total : RELEASED_CHAR_COUNT;
+
+  document.getElementById('statGrid').innerHTML = [
+    statCardReadonly('ti-sun','Daily',daily.done,daily.total,true),
+    statCardReadonly('ti-calendar-week','Weekly',weekly.done,weekly.total,true),
+    statCardEditableRatio('battlePass','ti-flag-3','Battle Pass',bp.current,bp.total,'Tier'),
+    statCardEditableRatio('characters','ti-users','Character Collection',owned,charTotal,'Owned',true),
+    statCardEditableRatio('vehicles','ti-car','Vehicles',veh.current,veh.total,'Owned'),
+    statCardEditableRatio('achievements','ti-award','Achievements',ach.current,ach.total,'Done'),
+    statCardEditableSingle('pullsSaved','ti-piggy-bank','Pulls Saved',profile.pullsSaved,'Dice/keys banked for a future pull'),
+    statCardSimpleNumber('ti-dice','Pull Count',totalPulls,'Total pulls logged in Pull Tracker'),
+  ].join('');
+}
+
+// ─── Currency tracker ───────────────────────────────────────────────────────
+function renderCurrencyList(){
+  const log=getCurLog().slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const emptyEl=document.getElementById('currencyEmpty');
+  if(!log.length){ emptyEl.style.display='block'; document.getElementById('currencyList').innerHTML=''; return; }
+  emptyEl.style.display='none';
+  const names=[...new Set(log.map(c=>c.name))];
+  document.getElementById('currencyList').innerHTML = names.map(name=>{
+    const entries=log.filter(c=>c.name===name);
+    const latest=entries[entries.length-1];
+    return `<div class="currency-row">
+      <div class="cr-icon"><i class="ti ti-coin"></i></div>
+      <div style="flex:1"><div class="cr-name">${name}</div><div class="cr-sub">as of ${latest.date}</div></div>
+      <div class="cr-val">${Number(latest.amount).toLocaleString()}</div>
+    </div>`;
+  }).join('');
+}
+function addCurrencyQuick(nameId,amtId){
+  nameId=nameId||'qcurName'; amtId=amtId||'qcurAmount';
+  const name=document.getElementById(nameId).value.trim();
+  const amount=parseFloat(document.getElementById(amtId).value);
+  if(!name||isNaN(amount)) return;
+  const log=getCurLog();
+  log.push({id:'cur_'+Date.now(),name,amount,date:todayStr()});
+  setCurLog(log);
+  document.getElementById(nameId).value='';
+  document.getElementById(amtId).value='';
+  renderCurrencyList();
+  renderActivity();
+  if(nameId==='qaCurName') toggleQaForm(true);
+}
+
+// ─── Upcoming resets (Daily 02:00 / Weekly Monday 02:00, in the default BDT reference) ─────
+// Reads the same timezone preference the main tracker stores, so reset timers agree with it exactly
+function getTZOffset(){
+  const saved=parseInt(localStorage.getItem('nte_tz')||'360',10);
+  return isNaN(saved) ? 360 : saved;
+}
+function nextDailyResetUTC(){
+  const now=new Date();
+  const offsetMin=getTZOffset();
+  const nowLocal=new Date(now.getTime()+offsetMin*60000);
+  let resetLocal=new Date(Date.UTC(nowLocal.getUTCFullYear(),nowLocal.getUTCMonth(),nowLocal.getUTCDate(),2,0,0));
+  if(nowLocal>=resetLocal) resetLocal=new Date(resetLocal.getTime()+86400000);
+  return resetLocal.getTime()-offsetMin*60000;
+}
+function nextWeeklyResetUTC(){
+  const offsetMin=getTZOffset();
+  const now=new Date();
+  const nowLocal=new Date(now.getTime()+offsetMin*60000);
+  let d=new Date(Date.UTC(nowLocal.getUTCFullYear(),nowLocal.getUTCMonth(),nowLocal.getUTCDate(),2,0,0));
+  const day=d.getUTCDay(); // 0=Sun..6=Sat, Monday=1
+  let daysUntilMon=(1-day+7)%7;
+  if(daysUntilMon===0 && nowLocal>=d) daysUntilMon=7;
+  d=new Date(d.getTime()+daysUntilMon*86400000);
+  return d.getTime()-offsetMin*60000;
+}
+// Two display formats per reset timer, toggled by clicking the time — preference is remembered per card.
+// 'hms' = 00:00:00 (always shows total hours, useful when it's under a day)
+// 'dhm' = 2d 20h 36m (rolls over into days, much more readable once it's multiple days out)
+const getResetFmt = ()=>ls.get('nte_reset_fmt','{"daily":"hms","weekly":"dhm"}');
+const setResetFmt = f=>ls.set('nte_reset_fmt',f);
+function fmtHMS(ms){
+  if(ms<0) ms=0;
+  const h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000), s=Math.floor((ms%60000)/1000);
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function fmtDHM(ms){
+  if(ms<0) ms=0;
+  const d=Math.floor(ms/86400000);
+  const h=Math.floor((ms%86400000)/3600000);
+  const m=Math.floor((ms%3600000)/60000);
+  if(d>0) return `${d}d ${h}h ${m}m`;
+  const s=Math.floor((ms%60000)/1000);
+  return `${h}h ${m}m ${s}s`;
+}
+function fmtCountdown(ms,mode){
+  return mode==='dhm' ? fmtDHM(ms) : fmtHMS(ms);
+}
+function toggleResetFmt(key){
+  const fmt=getResetFmt();
+  fmt[key] = fmt[key]==='dhm' ? 'hms' : 'dhm';
+  setResetFmt(fmt);
+  tickResets();
+}
+function renderResetGrid(){
+  const dailyMs=nextDailyResetUTC()-Date.now();
+  const weeklyMs=nextWeeklyResetUTC()-Date.now();
+  const soonest = dailyMs<=weeklyMs ? 'daily' : 'weekly';
+  document.getElementById('resetGrid').innerHTML = `
+    <div class="reset-item ${soonest==='daily'?'soonest':''}"><i class="ti ti-sun"></i><div><div class="ri-lbl">Daily reset</div><div class="ri-time" id="cdDaily" onclick="toggleResetFmt('daily')" title="Click to change time format">--:--:--</div></div></div>
+    <div class="reset-item ${soonest==='weekly'?'soonest':''}"><i class="ti ti-calendar-week"></i><div><div class="ri-lbl">Weekly reset</div><div class="ri-time" id="cdWeekly" onclick="toggleResetFmt('weekly')" title="Click to change time format">--:--:--</div></div></div>
+  `;
+}
+function tickResets(){
+  const fmt=getResetFmt();
+  const dc=document.getElementById('cdDaily'), wc=document.getElementById('cdWeekly');
+  if(dc) dc.textContent=fmtCountdown(nextDailyResetUTC()-Date.now(),fmt.daily);
+  if(wc) wc.textContent=fmtCountdown(nextWeeklyResetUTC()-Date.now(),fmt.weekly);
+}
+
+// ─── Recent activity feed ───────────────────────────────────────────────────
+function renderActivity(){
+  const events=[];
+  getPulls().forEach(p=>events.push({date:p.date,icon:'ti-dice',color:'var(--gold)',text:`Logged a <b>${p.rarity}-Rank</b> pull — ${p.name}`}));
+  getCurLog().forEach(c=>events.push({date:c.date,icon:'ti-coin',color:'var(--teal)',text:`Logged <b>${Number(c.amount).toLocaleString()} ${c.name}</b>`}));
+  getHistory().forEach(h=>events.push({date:h.date,icon:'ti-checklist',color:'var(--accent)',text:`Daily progress snapshot — <b>${h.daily?h.daily.pct:0}%</b> complete`}));
+  events.sort((a,b)=>b.date.localeCompare(a.date));
+  const emptyEl=document.getElementById('activityEmpty');
+  if(!events.length){ emptyEl.style.display='block'; document.getElementById('activityList').innerHTML=''; return; }
+  emptyEl.style.display='none';
+  document.getElementById('activityList').innerHTML = events.slice(0,12).map(e=>`
+    <div class="activity-row">
+      <div class="activity-icon" style="background:${e.color}22;color:${e.color}"><i class="ti ${e.icon}"></i></div>
+      <div class="activity-text">${e.text}</div>
+      <div class="activity-date">${e.date}</div>
+    </div>
+  `).join('');
+}
+
+// ─── Quick Add bar ──────────────────────────────────────────────────────────
+function toggleQaForm(forceClose){
+  const el=document.getElementById('qaCurForm');
+  if(forceClose){ el.classList.remove('show'); return; }
+  el.classList.toggle('show');
+}
+
+// ─── Nav card mini-bars ─────────────────────────────────────────────────────
+function miniBarRow(label,pct){
+  const val = pct===null ? '—' : pct+'%';
+  const width = pct===null ? 0 : pct;
+  return `<div class="mini-bar-row"><span class="mb-lbl">${label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${width}%"></div></div><span class="mb-val">${val}</span></div>`;
+}
+function renderNavCards(){
+  const last=latestHistory();
+  document.getElementById('trackerMiniBars').innerHTML =
+    miniBarRow('Daily',pctOf(last,'daily')) +
+    miniBarRow('Weekly',pctOf(last,'weekly')) +
+    miniBarRow('Monthly',pctOf(last,'monthly'));
+  const charRoster=getCharRoster();
+  const owned=Object.values(charRoster).filter(c=>c.status==='owned').length;
+  const missing=RELEASED_CHAR_COUNT-owned;
+  const pulls=getPulls().reduce((s,p)=>s+(p.qty||1),0);
+  const curNames=[...new Set(getCurLog().map(c=>c.name))].length;
+  document.getElementById('statsMiniBars').innerHTML = `
+    <div class="mini-bar-row"><span class="mb-lbl">Chars</span><span style="color:var(--text2)">${owned} owned · ${missing} missing</span></div>
+    <div class="mini-bar-row"><span class="mb-lbl">Pulls</span><span style="color:var(--text2)">${pulls} logged</span></div>
+    <div class="mini-bar-row"><span class="mb-lbl">Currency</span><span style="color:var(--text2)">${curNames} tracked</span></div>
+  `;
+  const pity=getPity();
+  const PITY_BANNERS=[{key:'limitedChar',label:'Limited',max:90},{key:'standardChar',label:'Standard',max:90},{key:'arcWeapon',label:'Arc',max:80}];
+  document.getElementById('pullsMiniBars').innerHTML = PITY_BANNERS.map(b=>
+    miniBarRow(b.label,pity[b.key]!==undefined?Math.round((pity[b.key]/b.max)*100):null)
+  ).join('') || '<div class="mini-bar-row"><span style="color:var(--text2)">No pity data yet</span></div>';
+}
+
+// ─── Quick-jump tab cards ───────────────────────────────────────────────────
+function renderJumpCards(){
+  const last=latestHistory();
+  const tabs=[
+    {id:'daily',label:'Daily',icon:'ti-sun'},
+    {id:'weekly',label:'Weekly',icon:'ti-calendar-week'},
+    {id:'monthly',label:'Monthly',icon:'ti-calendar-month'},
+    {id:'goals',label:'Goals',icon:'ti-trophy'},
+  ];
+  document.getElementById('jumpGrid').innerHTML = tabs.map(t=>{
+    const entry = last && last[t.id];
+    const pct = entry ? entry.pct : null;
+    const sub = entry ? `${entry.done}/${entry.total} done` : 'No data yet';
+    return `<a class="jump-card" href="nte-tracker.html#${t.id}">
+      <div class="jump-card-top"><i class="ti ${t.icon}"></i><span>${t.label}</span></div>
+      <div class="jump-pct">${pct===null?'—':pct+'%'}</div>
+      <div class="jump-sub">${sub}</div>
+    </a>`;
+  }).join('');
+}
+
+// ─── Completion trend + streak ─────────────────────────────────────────────
+function lineChart(points,opts={}){
+  if(!points.length) return '';
+  const w=880,h=140,padL=30,padR=10,padT=12,padB=22;
+  const maxV = opts.maxOverride || 100;
+  const innerW=w-padL-padR, innerH=h-padT-padB;
+  const stepX = points.length>1 ? innerW/(points.length-1) : 0;
+  const xy = points.map((p,i)=>{
+    const x=padL+stepX*i;
+    const y=padT+innerH-(p.value/maxV)*innerH;
+    return {x,y,...p};
+  });
+  const path = xy.map((p,i)=>`${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const areaPath = `${path} L${xy[xy.length-1].x.toFixed(1)},${padT+innerH} L${xy[0].x.toFixed(1)},${padT+innerH} Z`;
+  const gridVals=[0,50,100];
+  const grid = gridVals.map(v=>{
+    const y=padT+innerH-(v/maxV)*innerH;
+    return `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="var(--border)" stroke-width="1"/>
+      <text x="${padL-6}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--text3)" font-family="Inter,sans-serif">${v}</text>`;
+  }).join('');
+  const labelEvery = Math.max(1,Math.ceil(xy.length/7));
+  const xLabels = xy.filter((p,i)=>i%labelEvery===0||i===xy.length-1).map(p=>
+    `<text x="${p.x.toFixed(1)}" y="${h-4}" text-anchor="middle" font-size="9" fill="var(--text3)" font-family="Inter,sans-serif">${p.label}</text>`
+  ).join('');
+  const dots = xy.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--accent)"/>`).join('');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}">
+    ${grid}
+    <path d="${areaPath}" fill="rgba(123,92,245,.12)"/>
+    <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.25"/>
+    ${dots}${xLabels}
+  </svg>`;
+}
+function renderTrend(){
+  const hist=getHistory().slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const emptyEl=document.getElementById('trendEmpty');
+  if(!hist.length){
+    emptyEl.style.display='block';
+    document.getElementById('trendChart').innerHTML='';
+    document.getElementById('streakRow').innerHTML='';
+    return;
+  }
+  emptyEl.style.display='none';
+  const pts=hist.filter(h=>h.daily).slice(-14).map(h=>({label:h.date.slice(5),value:h.daily.pct}));
+  document.getElementById('trendChart').innerHTML = pts.length ? lineChart(pts) : '';
+
+  // streak = consecutive days (from most recent) with daily pct === 100
+  let streak=0;
+  for(let i=hist.length-1;i>=0;i--){
+    if(hist[i].daily && hist[i].daily.pct===100) streak++; else break;
+  }
+  const daysTracked = hist.length;
+  const avgPct = Math.round(hist.filter(h=>h.daily).reduce((s,h)=>s+h.daily.pct,0) / Math.max(1,hist.filter(h=>h.daily).length));
+  document.getElementById('streakRow').innerHTML = `
+    <div class="streak-chip"><i class="ti ti-flame" style="color:var(--coral)"></i>&nbsp;<b>${streak}</b>&nbsp;day streak</div>
+    <div class="streak-chip"><i class="ti ti-calendar-stats"></i>&nbsp;<b>${daysTracked}</b>&nbsp;days tracked</div>
+    <div class="streak-chip"><i class="ti ti-average"></i>&nbsp;<b>${avgPct}%</b>&nbsp;avg daily</div>
+  `;
+}
+
+function renderDateSub(){
+  const d=new Date();
+  document.getElementById('dateSub').textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+}
+
+renderDateSub();
+renderHero();
+renderStatGrid();
+renderNavCards();
+renderJumpCards();
+renderTrend();
+renderCurrencyList();
+renderResetGrid();
+tickResets();
+renderActivity();
+setInterval(tickResets,1000);
+</script>
+</body>
+</html>
