@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistics — Neverness to Everness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--gold:#C98B2A;--radius:10px;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;margin:0}
+.app{max-width:920px;margin:0 auto;padding:1.25rem 1rem 3rem}
+
+.header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;flex-wrap:wrap}
+.header-text h1{font-size:clamp(19px,4vw,24px);margin:0;font-weight:600}
+.header-text p{font-size:clamp(11px,2.5vw,13px);color:var(--text2);margin:2px 0 0}
+.back-link{
+  margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 12px;color:var(--text2);text-decoration:none;font-size:clamp(11px,2.5vw,12px);
+  transition:all .15s;flex-shrink:0;
+}
+.back-link:hover{border-color:var(--accent);color:var(--text)}
+
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:1.75rem}
+.quick-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem .7rem;text-align:center}
+.quick-num{font-size:clamp(17px,4vw,21px);font-weight:700;color:var(--accent)}
+.quick-lbl{font-size:9.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.1rem 1.25rem;margin-bottom:1.1rem}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.9rem;flex-wrap:wrap}
+.card-title{display:flex;align-items:center;gap:8px;font-size:clamp(13.5px,3vw,15px);font-weight:600}
+.card-title i{color:var(--accent);font-size:16px}
+.card-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.card-empty{color:var(--text3);font-size:12.5px;padding:1rem 0;text-align:center}
+
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px}
+.bar-row .lbl{width:150px;flex-shrink:0;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:8px;background:var(--bg3);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#A997FF)}
+.bar-val{width:52px;flex-shrink:0;text-align:right;color:var(--text3);font-variant-numeric:tabular-nums;font-size:11px}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}}
+
+.roster-form,.log-form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.9rem;align-items:stretch}
+.roster-form input,.log-form input[type=text],.log-form input[type=number]{
+  background:var(--bg3);border:1px solid var(--border);border-radius:7px;color:var(--text);
+  padding:7px 10px;font-size:12.5px;font-family:'Inter',sans-serif;outline:none;color-scheme:dark;
+}
+.roster-form input{flex:1;min-width:120px}
+.log-form input[type=text]{flex:1;min-width:110px}
+.log-form input[type=number]{width:80px}
+/* strip native spinner on the currency amount field — it's a free-form number, not a small stepper */
+.log-form input[type=number]::-webkit-inner-spin-button,.log-form input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.log-form input[type=number]{-moz-appearance:textfield}
+.roster-form input:focus,.log-form input:focus{border-color:var(--accent)}
+.btn-add{
+  background:var(--accent);color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:12.5px;
+  font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:background .15s;flex-shrink:0;
+}
+.btn-add:hover{background:var(--accent2)}
+
+/* ── Custom themed select (replaces <select>) ── */
+.csel{position:relative;flex-shrink:0}
+.csel-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:7px;color:var(--text);padding:7px 10px;font-size:12.5px;
+  font-family:'Inter',sans-serif;cursor:pointer;min-width:96px;height:100%;
+}
+.csel-btn:hover{border-color:var(--accent)}
+.csel-btn i{font-size:12px;color:var(--text3);transition:transform .15s;flex-shrink:0}
+.csel.open .csel-btn{border-color:var(--accent)}
+.csel.open .csel-btn i{transform:rotate(180deg)}
+.csel-menu{
+  position:absolute;top:calc(100% + 6px);left:0;min-width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:8px;padding:4px;z-index:60;display:none;box-shadow:0 10px 28px rgba(0,0,0,.45);max-height:220px;overflow-y:auto;
+}
+.csel.open .csel-menu{display:block}
+.csel-opt{padding:7px 10px;border-radius:6px;font-size:12.5px;cursor:pointer;color:var(--text2);white-space:nowrap}
+.csel-opt:hover{background:var(--bg2);color:var(--text)}
+.csel-opt.selected{background:rgba(123,92,245,.18);color:var(--accent)}
+
+/* ── Custom themed date picker (replaces <input type=date>) ── */
+.cdate{position:relative;flex-shrink:0}
+.cdate-btn{
+  display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;
+  color:var(--text);padding:7px 10px;font-size:12.5px;font-family:'Inter',sans-serif;cursor:pointer;height:100%;white-space:nowrap;
+}
+.cdate-btn:hover{border-color:var(--accent)}
+.cdate-btn i{color:var(--text3);font-size:13px}
+.cdate.open .cdate-btn{border-color:var(--accent)}
+.cdate-panel{
+  position:absolute;top:calc(100% + 6px);left:0;background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:12px;z-index:60;display:none;width:228px;box-shadow:0 12px 32px rgba(0,0,0,.5);
+}
+.cdate.open .cdate-panel{display:block}
+.cdate-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.cdate-head span{font-size:12.5px;font-weight:600}
+.cdate-nav{background:none;border:none;color:var(--text2);cursor:pointer;padding:3px 6px;border-radius:5px;display:flex}
+.cdate-nav:hover{background:var(--bg2);color:var(--accent)}
+.cdate-weekdays,.cdate-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cdate-weekdays span{font-size:9px;color:var(--text3);text-align:center;padding:2px 0;font-weight:600}
+.cdate-day{font-size:11.5px;text-align:center;padding:6px 0;border-radius:6px;cursor:pointer;color:var(--text2)}
+.cdate-day:hover{background:var(--bg2);color:var(--text)}
+.cdate-day.other-month{color:var(--text3);opacity:.4;cursor:default;pointer-events:none}
+.cdate-day.today{box-shadow:inset 0 0 0 1px var(--accent)}
+.cdate-day.selected{background:var(--accent);color:#fff;font-weight:600}
+.cdate-foot{display:flex;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid var(--border)}
+.cdate-foot button{background:none;border:none;color:var(--accent);font-size:11.5px;cursor:pointer;font-family:'Inter',sans-serif}
+.cdate-foot button:hover{text-decoration:underline}
+
+/* ── Custom themed quantity stepper (replaces number spinner) ── */
+.qty-stepper{display:flex;align-items:stretch;background:var(--bg3);border:1px solid var(--border);border-radius:7px;overflow:hidden;flex-shrink:0}
+.qty-btn{background:none;border:none;color:var(--text2);width:26px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif}
+.qty-btn:hover{background:var(--bg2);color:var(--accent)}
+.qty-val{width:28px;text-align:center;font-size:12.5px;color:var(--text);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center}
+
+/* character roster grid */
+.char-filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:1rem 0 .9rem}
+.char-filter-btn{
+  background:var(--bg3);border:1px solid var(--border);border-radius:999px;color:var(--text2);
+  padding:5px 13px;font-size:11.5px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;
+}
+.char-filter-btn:hover{border-color:var(--accent);color:var(--text)}
+.char-filter-btn.active{background:rgba(123,92,245,.18);border-color:var(--accent);color:var(--accent);font-weight:600}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.char-card{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:.7rem .8rem;transition:border-color .15s}
+.char-card.owned{border-color:rgba(29,158,117,.4)}
+.char-card.skipped{border-color:rgba(216,90,48,.35);opacity:.75}
+.char-card.planning{border-color:rgba(201,139,42,.4)}
+.char-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.char-card-name{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.char-rarity-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-right:5px;display:inline-block}
+.char-rarity-dot.S{background:var(--gold)}
+.char-rarity-dot.A{background:var(--accent)}
+.char-card-date{font-size:9.5px;color:var(--text3);margin-top:2px}
+.char-status-row{display:flex;gap:4px;margin-top:8px}
+.char-status-btn{
+  flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text3);
+  padding:4px 0;font-size:9.5px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;
+  letter-spacing:.02em;
+}
+.char-status-btn:hover{border-color:var(--text2);color:var(--text2)}
+.char-status-btn.sel-owned{background:rgba(29,158,117,.18);border-color:rgba(29,158,117,.5);color:#5DCAA5}
+.char-status-btn.sel-skipped{background:rgba(216,90,48,.18);border-color:rgba(216,90,48,.5);color:#F0997B}
+.char-status-btn.sel-planning{background:rgba(201,139,42,.18);border-color:rgba(201,139,42,.5);color:#EF9F27}
+.char-awaken-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.char-awaken-lbl{font-size:9.5px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
+.awaken-stepper{display:flex;align-items:stretch;background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.awaken-stepper button{background:none;border:none;color:var(--text2);width:20px;height:20px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif}
+.awaken-stepper button:hover{background:var(--bg3);color:var(--accent)}
+.awaken-stepper span{min-width:22px;text-align:center;font-size:11px;font-weight:700;color:var(--gold);display:flex;align-items:center;justify-content:center}
+.char-grid.upcoming .char-card{opacity:.85}
+.char-card.upcoming-teased{border-style:dashed}
+.char-upcoming-tag{font-size:8.5px;color:var(--text3);background:var(--bg2);border-radius:999px;padding:1px 7px;margin-top:6px;display:inline-block}
+
+.chip-list{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:999px;padding:5px 6px 5px 12px;font-size:12px;
+}
+.chip.owned{border-color:rgba(29,158,117,.4)}
+.chip.missing{border-color:rgba(216,90,48,.4)}
+.chip-toggle{
+  border:none;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:600;cursor:pointer;
+  font-family:'Inter',sans-serif;letter-spacing:.02em;
+}
+.chip.owned .chip-toggle{background:rgba(29,158,117,.18);color:#5DCAA5}
+.chip.missing .chip-toggle{background:rgba(216,90,48,.18);color:#F0997B}
+.chip-del{border:none;background:none;color:var(--text3);cursor:pointer;font-size:13px;padding:0 4px;line-height:1}
+.chip-del:hover{color:var(--coral)}
+
+.log-list{max-height:190px;overflow-y:auto;margin-top:.6rem;border-top:1px solid var(--border);padding-top:.5rem}
+.log-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 2px;color:var(--text2)}
+.log-row .rname{flex:1;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log-row .rmeta{color:var(--text3);font-size:10.5px;flex-shrink:0}
+.log-row .rdel{border:none;background:none;color:var(--text3);cursor:pointer;font-size:13px;flex-shrink:0}
+.log-row .rdel:hover{color:var(--coral)}
+.rarity-pill{font-size:9.5px;font-weight:600;padding:1px 7px;border-radius:999px;flex-shrink:0}
+.rarity-pill.S{background:rgba(201,139,42,.15);color:#EF9F27}
+.rarity-pill.A{background:rgba(123,92,245,.15);color:#A997FF}
+
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+svg.donut-chart{display:block;width:auto;height:auto;flex-shrink:0}
+.axis-label{font-size:9px;fill:var(--text3);font-family:'Inter',sans-serif}
+.donut-legend{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.legend-num{margin-left:auto;color:var(--text);font-weight:600}
+.donut-wrap{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+
+.reset-note{font-size:10.5px;color:var(--text3);margin-top:.6rem;line-height:1.5}
+/* Safety net: strip native number spinners everywhere on this page. */
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-text">
+      <h1>Statistics</h1>
+      <p>Auto-generated from your tracker data — stored locally in this browser</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto">
+      <a class="back-link" href="dashboard.html"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+      <a class="back-link" href="pulltracker.html"><i class="ti ti-dice"></i><span>Pull Tracker</span></a>
+      <a class="back-link" href="nte-tracker.html"><i class="ti ti-arrow-left"></i><span>Tracker</span></a>
+    </div>
+  </div>
+
+  <div class="quick-grid" id="quickGrid"></div>
+
+  <!-- CHARACTERS -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-users"></i>Characters</div>
+        <div class="card-sub">Every currently released Esper, plus confirmed/teased upcoming ones. Mark your status and Awakening level for anyone you own.</div>
+      </div>
+    </div>
+    <div class="donut-wrap" id="charDonutWrap"></div>
+
+    <div class="char-filter-row" id="charFilterRow"></div>
+    <div class="char-grid" id="charGrid"></div>
+
+    <div class="section-lbl" style="margin-top:1.4rem">Upcoming</div>
+    <div class="card-sub" style="margin:-4px 0 .8rem">Confirmed or teased, not yet released — can't be marked owned yet</div>
+    <div class="char-grid upcoming" id="charGridUpcoming"></div>
+    <div class="mechanic-note" style="margin-top:1rem">Release dates and Awakening data are compiled from community trackers (e.g. zeroluck.gg) and may lag the live game shortly after a new patch. Roster/status/Awakening data here is separate from the "Character Level Progress" card below.</div>
+  </div>
+
+  <!-- CHARACTER LEVEL PROGRESS (bonus, ties to owned characters) -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="ti ti-trending-up"></i>Character Level Progress</div>
+    </div>
+    <div id="charLevelBars"></div>
+    <div class="card-empty" id="charLevelEmpty" style="display:none">No level-tracking data found in the tracker's Goals tab.</div>
+  </div>
+
+  <!-- MATERIAL COLLECTION -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-package"></i>Material Collection</div>
+        <div class="card-sub">Every counter-based collectible across Daily / Weekly / Monthly / Goals, current progress</div>
+      </div>
+    </div>
+    <div id="materialBars"></div>
+    <div class="card-empty" id="materialEmpty" style="display:none">No counter-based items found.</div>
+  </div>
+
+  <!-- PULL HISTORY -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-cards"></i>Pull History</div>
+        <div class="card-sub">Log gacha pulls manually — the game doesn't expose this data, so charts build up as you log. For pity tracking by banner, see the <a href="pulltracker.html" style="color:var(--accent)">Pull Tracker</a>.</div>
+      </div>
+    </div>
+    <div class="log-form">
+      <input type="text" id="pullName" placeholder="Character / item pulled…">
+      <div class="csel" id="pullRaritySel"></div>
+      <input type="hidden" id="pullRarity" value="S">
+      <div class="qty-stepper" id="pullQtyStepper"></div>
+      <input type="hidden" id="pullQty" value="1">
+      <div class="cdate" id="pullDatePicker"></div>
+      <input type="hidden" id="pullDate">
+      <button class="btn-add" onclick="addPull()"><i class="ti ti-plus"></i> Log pull</button>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="card-sub" style="margin-bottom:.5rem">Pulls per month</div>
+        <div id="pullBarChart"></div>
+      </div>
+      <div>
+        <div class="card-sub" style="margin-bottom:.5rem">Rarity breakdown</div>
+        <div class="donut-wrap" id="pullDonutWrap"></div>
+      </div>
+    </div>
+    <div class="log-list" id="pullLog"></div>
+    <div class="card-empty" id="pullEmpty" style="display:none">No pulls logged yet.</div>
+  </div>
+
+  <!-- CURRENCY GROWTH -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-coin"></i>Currency Growth</div>
+        <div class="card-sub">Log a currency total periodically to chart its growth over time</div>
+      </div>
+    </div>
+    <div class="log-form">
+      <input type="text" id="curName" placeholder="Currency name (e.g. Fons)…">
+      <input type="number" id="curAmount" placeholder="Amount" min="0">
+      <div class="cdate" id="curDatePicker"></div>
+      <input type="hidden" id="curDate">
+      <button class="btn-add" onclick="addCurrencySnapshot()"><i class="ti ti-plus"></i> Add snapshot</button>
+    </div>
+    <div class="card-head" style="margin-bottom:.5rem">
+      <div class="csel" id="curSelectWrap"></div>
+      <input type="hidden" id="curSelect">
+    </div>
+    <div id="currencyChart"></div>
+    <div class="card-empty" id="currencyEmpty" style="display:none">No currency snapshots logged yet.</div>
+  </div>
+
+  <!-- DAILY COMPLETION -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-sun"></i>Daily Completion</div>
+        <div class="card-sub">% of daily tasks done, one point logged per day you open the tracker</div>
+      </div>
+    </div>
+    <div id="dailyChart"></div>
+    <div class="card-empty" id="dailyEmpty" style="display:none">No history yet — open the main tracker on a few different days to build this chart.</div>
+  </div>
+
+  <!-- WEEKLY COMPLETION -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-calendar-week"></i>Weekly Completion</div>
+        <div class="card-sub">% of weekly tasks done, sampled once per day</div>
+      </div>
+    </div>
+    <div id="weeklyChart"></div>
+    <div class="card-empty" id="weeklyEmpty" style="display:none">No history yet — open the main tracker on a few different days to build this chart.</div>
+  </div>
+
+  <div class="reset-note">All charts read from this browser's local storage — the same storage the main tracker uses. Nothing is uploaded anywhere. Clearing your browser data or opening in a different browser/profile will lose this history.</div>
+
+</div>
+
+<script>
+// ─── Storage helpers (mirrors main tracker) ────────────────────────────────
+const ls = {
+  get:(k,def='[]')=>{try{return JSON.parse(localStorage.getItem(k)||def)}catch{return JSON.parse(def)}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+const getCounters = ()=>ls.get('nte_counters','{}');
+const getCustom = ()=>ls.get('nte_custom','{"daily":[],"weekly":[],"monthly":[],"goals":[]}');
+const getHistory = ()=>ls.get('nte_history','[]');
+const getRoster = ()=>ls.get('nte_stats_roster','[]');
+const setRoster = r=>ls.set('nte_stats_roster',r);
+const getPulls = ()=>ls.get('nte_stats_pulls','[]');
+const setPulls = p=>ls.set('nte_stats_pulls',p);
+const getCurLog = ()=>ls.get('nte_stats_currency_log','[]');
+const setCurLog = c=>ls.set('nte_stats_currency_log',c);
+
+const COLORS = ['#7B5CF5','#1D9E75','#D85A30','#C98B2A','#5DCAA5','#A997FF','#F0997B','#EF9F27'];
+const todayStr = ()=>new Date().toISOString().slice(0,10);
+
+// ─── Custom themed form components (replace native select / date / number spinner) ─────────
+function closeAllPopups(except){
+  document.querySelectorAll('.csel.open,.cdate.open').forEach(el=>{ if(el!==except) el.classList.remove('open'); });
+}
+document.addEventListener('click',()=>closeAllPopups());
+window.addEventListener('resize',()=>closeAllPopups());
+
+// Keeps a just-opened popup panel inside the viewport, flipping side/direction if it would overflow
+function positionPopup(container, panelSel){
+  const panel=container.querySelector(panelSel);
+  if(!panel) return;
+  panel.style.left=''; panel.style.right=''; panel.style.top=''; panel.style.bottom='';
+  const rect=panel.getBoundingClientRect();
+  const vw=window.innerWidth, vh=window.innerHeight, margin=8;
+  if(rect.right>vw-margin){ panel.style.left='auto'; panel.style.right='0'; }
+  if(rect.left<margin){ panel.style.left='0'; panel.style.right='auto'; }
+  // re-measure after horizontal fix in case width changed the calc, then check vertical
+  const rect2=panel.getBoundingClientRect();
+  if(rect2.bottom>vh-margin){ panel.style.top='auto'; panel.style.bottom='calc(100% + 6px)'; }
+  if(rect2.top<margin){ panel.style.top='calc(100% + 6px)'; panel.style.bottom='auto'; }
+}
+
+// options: [{value,label}]  — backed by a hidden <input id="hiddenId">
+function buildCustomSelect(containerId, hiddenId, options, onChange){
+  const container=document.getElementById(containerId);
+  const hidden=document.getElementById(hiddenId);
+  let opts=options;
+  function render(){
+    const current=opts.find(o=>o.value===hidden.value) || opts[0] || {value:'',label:'—'};
+    if(hidden.value!==current.value) hidden.value=current.value;
+    container.innerHTML=`<button type="button" class="csel-btn"><span class="csel-label"></span><i class="ti ti-chevron-down"></i></button><div class="csel-menu"></div>`;
+    container.querySelector('.csel-label').textContent=current.label;
+    const menu=container.querySelector('.csel-menu');
+    opts.forEach(o=>{
+      const opt=document.createElement('div');
+      opt.className='csel-opt'+(o.value===current.value?' selected':'');
+      opt.textContent=o.label;
+      opt.addEventListener('click',e=>{
+        e.stopPropagation();
+        hidden.value=o.value;
+        container.classList.remove('open');
+        render();
+        if(onChange) onChange(o.value);
+      });
+      menu.appendChild(opt);
+    });
+    container.querySelector('.csel-btn').addEventListener('click',e=>{
+      e.stopPropagation();
+      const isOpen=container.classList.contains('open');
+      closeAllPopups(container);
+      container.classList.toggle('open',!isOpen);
+      if(!isOpen) positionPopup(container,'.csel-menu');
+    });
+  }
+  render();
+  return {render, setOptions(newOpts){ opts=newOpts; render(); }};
+}
+
+// backed by a hidden <input id="hiddenId"> holding an ISO date string ('' = none)
+function buildDatePicker(containerId, hiddenId, onChange){
+  const container=document.getElementById(containerId);
+  const hidden=document.getElementById(hiddenId);
+  let viewDate = hidden.value ? new Date(hidden.value+'T00:00:00') : new Date();
+  function fmtLabel(iso){
+    if(!iso) return 'Select date';
+    const d=new Date(iso+'T00:00:00');
+    return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  }
+  function render(){
+    container.innerHTML=`
+      <button type="button" class="cdate-btn"><i class="ti ti-calendar"></i><span class="cdate-label"></span></button>
+      <div class="cdate-panel">
+        <div class="cdate-head">
+          <button type="button" class="cdate-nav" data-dir="-1"><i class="ti ti-chevron-left"></i></button>
+          <span class="cdate-month"></span>
+          <button type="button" class="cdate-nav" data-dir="1"><i class="ti ti-chevron-right"></i></button>
+        </div>
+        <div class="cdate-weekdays">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span>${d}</span>`).join('')}</div>
+        <div class="cdate-days"></div>
+        <div class="cdate-foot"><button type="button" class="cdate-clear">Clear</button><button type="button" class="cdate-today">Today</button></div>
+      </div>`;
+    container.querySelector('.cdate-label').textContent=fmtLabel(hidden.value);
+    container.querySelector('.cdate-month').textContent=viewDate.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    const daysEl=container.querySelector('.cdate-days');
+    const y=viewDate.getFullYear(), m=viewDate.getMonth();
+    const firstDay=new Date(y,m,1).getDay();
+    const daysInMonth=new Date(y,m+1,0).getDate();
+    const daysInPrevMonth=new Date(y,m,0).getDate();
+    const todayISO=todayStr();
+    const cells=[];
+    for(let i=firstDay-1;i>=0;i--) cells.push({day:daysInPrevMonth-i,other:true,iso:null});
+    for(let d=1; d<=daysInMonth; d++) cells.push({day:d,other:false,iso:`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`});
+    while(cells.length%7!==0) cells.push({day:cells.length,other:true,iso:null});
+    cells.forEach(c=>{
+      const el=document.createElement('div');
+      el.textContent=c.day;
+      el.className='cdate-day'+(c.other?' other-month':'')+(c.iso===todayISO?' today':'')+(c.iso&&c.iso===hidden.value?' selected':'');
+      if(c.iso) el.addEventListener('click',e=>{
+        e.stopPropagation();
+        hidden.value=c.iso;
+        container.classList.remove('open');
+        render();
+        if(onChange) onChange(c.iso);
+      });
+      daysEl.appendChild(el);
+    });
+    container.querySelectorAll('.cdate-nav').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        e.stopPropagation();
+        viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+parseInt(btn.dataset.dir,10),1);
+        render();
+        container.classList.add('open');
+        positionPopup(container,'.cdate-panel');
+      });
+    });
+    container.querySelector('.cdate-clear').addEventListener('click',e=>{
+      e.stopPropagation(); hidden.value=''; container.classList.remove('open'); render(); if(onChange) onChange('');
+    });
+    container.querySelector('.cdate-today').addEventListener('click',e=>{
+      e.stopPropagation(); hidden.value=todayStr(); viewDate=new Date(); container.classList.remove('open'); render(); if(onChange) onChange(hidden.value);
+    });
+    container.querySelector('.cdate-btn').addEventListener('click',e=>{
+      e.stopPropagation();
+      const isOpen=container.classList.contains('open');
+      closeAllPopups(container);
+      container.classList.toggle('open',!isOpen);
+      if(!isOpen) positionPopup(container,'.cdate-panel');
+    });
+  }
+  render();
+  return {render, setValue(iso){ hidden.value=iso; viewDate= iso? new Date(iso+'T00:00:00') : new Date(); render(); }};
+}
+
+// backed by a hidden <input id="hiddenId"> holding an integer
+function buildStepper(containerId, hiddenId, opts={min:1,max:999}){
+  const container=document.getElementById(containerId);
+  const hidden=document.getElementById(hiddenId);
+  function render(){
+    const v=parseInt(hidden.value,10)||opts.min||1;
+    container.innerHTML=`<button type="button" class="qty-btn qty-minus">−</button><span class="qty-val">${v}</span><button type="button" class="qty-btn qty-plus">+</button>`;
+    container.querySelector('.qty-minus').addEventListener('click',()=>{ hidden.value=Math.max(opts.min,(parseInt(hidden.value,10)||1)-1); render(); });
+    container.querySelector('.qty-plus').addEventListener('click',()=>{ hidden.value=Math.min(opts.max,(parseInt(hidden.value,10)||1)+1); render(); });
+  }
+  hidden.value=hidden.value||opts.min||1;
+  render();
+  return {render, setValue(v){ hidden.value=v; render(); }};
+}
+
+// ─── Character database ─────────────────────────────────────────────────────
+// Compiled from community trackers (zeroluck.gg / Prydwen-style NTE guides) as of the last time this
+// file was updated. New characters release roughly every patch, so this list will drift over time —
+// it isn't pulled live from the game (no public API exists for that, see the note below the grid).
+const CHARACTERS_RELEASED = [
+  {id:'hathor',name:'Hathor',rarity:'S'},
+  {id:'jiuyuan',name:'Jiuyuan',rarity:'S'},
+  {id:'nanally',name:'Nanally',rarity:'S'},
+  {id:'haniel',name:'Haniel',rarity:'S'},
+  {id:'mint',name:'Mint',rarity:'A'},
+  {id:'adler',name:'Adler',rarity:'S'},
+  {id:'sakiri',name:'Sakiri',rarity:'S'},
+  {id:'aurelia',name:'Aurelia',rarity:'A'},
+  {id:'chiz',name:'Chiz',rarity:'A'},
+  {id:'edgar',name:'Edgar',rarity:'A'},
+  {id:'skia',name:'Skia',rarity:'S'},
+  {id:'daffodill',name:'Daffodill',rarity:'A'},
+  {id:'fadia',name:'Fadia',rarity:'S'},
+  {id:'vyrn',name:'Vyrn',rarity:'A'},
+  {id:'orlok',name:'Orlok',rarity:'S'},
+  {id:'juniper',name:'Juniper',rarity:'A'},
+  {id:'brahe',name:'Brahe',rarity:'S'},
+  {id:'twain',name:'Twain',rarity:'A'},
+  {id:'roswitha',name:'Roswitha',rarity:'S'},
+];
+const CHARACTERS_UPCOMING = [
+  {id:'iroi',name:'Iroi',rarity:'S',note:'Confirmed — banner starts Jul 29, 2026'},
+  {id:'elyms',name:'Elyms',rarity:'S',note:'Teased / revealed — release window unconfirmed'},
+];
+const MAX_AWAKEN=6;
+
+// ─── Roster storage: per-character status + Awakening level ───────────────
+// nte_char_roster = { [charId]: { status:'owned'|'skipped'|'planning', awaken:0-6 } }
+const getCharRoster = ()=>ls.get('nte_char_roster','{}');
+const setCharRoster = r=>ls.set('nte_char_roster',r);
+let charFilter='all';
+
+function setCharStatus(id,status){
+  const roster=getCharRoster();
+  const cur=roster[id];
+  if(cur && cur.status===status){
+    delete roster[id]; // clicking the active status again clears it
+  } else {
+    roster[id]={status, awaken:(cur&&cur.status==='owned')?cur.awaken:0};
+  }
+  setCharRoster(roster);
+  renderCharacters();
+  renderQuickStats();
+}
+function bumpAwaken(id,delta){
+  const roster=getCharRoster();
+  if(!roster[id] || roster[id].status!=='owned') return;
+  roster[id].awaken=Math.max(0,Math.min(MAX_AWAKEN,(roster[id].awaken||0)+delta));
+  setCharRoster(roster);
+  renderCharacters();
+}
+function setCharFilter(f){
+  charFilter=f;
+  renderCharacters();
+}
+
+function charCardHTML(c,entry){
+  const status=entry?entry.status:null;
+  const awaken=entry?(entry.awaken||0):0;
+  return `<div class="char-card ${status||''}">
+    <div class="char-card-top">
+      <div class="char-card-name"><span class="char-rarity-dot ${c.rarity}"></span>${c.name}</div>
+    </div>
+    <div class="char-status-row">
+      <button class="char-status-btn ${status==='owned'?'sel-owned':''}" onclick="setCharStatus('${c.id}','owned')">Owned</button>
+      <button class="char-status-btn ${status==='skipped'?'sel-skipped':''}" onclick="setCharStatus('${c.id}','skipped')">Skipped</button>
+      <button class="char-status-btn ${status==='planning'?'sel-planning':''}" onclick="setCharStatus('${c.id}','planning')">Planning</button>
+    </div>
+    ${status==='owned'?`<div class="char-awaken-row">
+      <span class="char-awaken-lbl">Awaken</span>
+      <div class="awaken-stepper">
+        <button type="button" onclick="bumpAwaken('${c.id}',-1)">−</button>
+        <span>A${awaken}</span>
+        <button type="button" onclick="bumpAwaken('${c.id}',1)">+</button>
+      </div>
+    </div>`:''}
+  </div>`;
+}
+function upcomingCardHTML(c){
+  return `<div class="char-card upcoming-teased">
+    <div class="char-card-top"><div class="char-card-name"><span class="char-rarity-dot ${c.rarity}"></span>${c.name}</div></div>
+    <div class="char-upcoming-tag">${c.note}</div>
+  </div>`;
+}
+function renderCharacters(){
+  const roster=getCharRoster();
+  const owned=CHARACTERS_RELEASED.filter(c=>roster[c.id]&&roster[c.id].status==='owned').length;
+  const missing=CHARACTERS_RELEASED.length-owned;
+
+  document.getElementById('charDonutWrap').innerHTML = `
+    ${donutChart([{label:'Owned',value:owned,color:'#1D9E75'},{label:'Missing',value:missing,color:'#D85A30'}])}
+    ${legendHTML([{label:'Owned',value:owned,color:'#1D9E75'},{label:'Missing',value:missing,color:'#D85A30'}])}
+  `;
+
+  const filters=[
+    {key:'all',label:`All (${CHARACTERS_RELEASED.length})`},
+    {key:'owned',label:`Owned (${owned})`},
+    {key:'missing',label:`Missing (${missing})`},
+    {key:'planning',label:`Planning (${CHARACTERS_RELEASED.filter(c=>roster[c.id]&&roster[c.id].status==='planning').length})`},
+    {key:'skipped',label:`Skipped (${CHARACTERS_RELEASED.filter(c=>roster[c.id]&&roster[c.id].status==='skipped').length})`},
+  ];
+  document.getElementById('charFilterRow').innerHTML = filters.map(f=>
+    `<button class="char-filter-btn ${charFilter===f.key?'active':''}" onclick="setCharFilter('${f.key}')">${f.label}</button>`
+  ).join('');
+
+  const visible = CHARACTERS_RELEASED.filter(c=>{
+    const entry=roster[c.id];
+    if(charFilter==='all') return true;
+    if(charFilter==='owned') return entry&&entry.status==='owned';
+    if(charFilter==='missing') return !entry||entry.status!=='owned';
+    if(charFilter==='planning') return entry&&entry.status==='planning';
+    if(charFilter==='skipped') return entry&&entry.status==='skipped';
+    return true;
+  });
+  document.getElementById('charGrid').innerHTML = visible.map(c=>charCardHTML(c,roster[c.id])).join('');
+  document.getElementById('charGridUpcoming').innerHTML = CHARACTERS_UPCOMING.map(upcomingCardHTML).join('');
+}
+
+// ─── Material / counter manifests ──────────────────────────────────────────
+const MATERIALS = [
+  {id:'d15a',label:'Wallet (Bully NPC)',max:4},
+  {id:'d15b',label:'Breakfast Bag (Bully NPC)',max:4},
+  {id:'d15c',label:'Briefcase (Bully NPC)',max:4},
+  {id:'d23',label:'Stop Crime (Goodheart Cookie)',max:18},
+  {id:'w11',label:'Lost Wallet',max:100},
+  {id:'w12',label:'DSD Toy Shop Steal',max:3},
+];
+const CHAR_LEVELS = [
+  {id:'g_lvl_hathor',label:'Hathor',max:5},
+  {id:'g_lvl_jiuyuan',label:'Jiuyuan',max:5},
+  {id:'g_lvl_nanally',label:'Nanally',max:5},
+  {id:'g_lvl_haniel',label:'Haniel',max:5},
+  {id:'g_lvl_mint',label:'Mint',max:5},
+  {id:'g_lvl_adler',label:'Adler',max:5},
+  {id:'g_lvl_sakiri',label:'Sakiri',max:5},
+  {id:'g_lvl_aurelia',label:'Aurelia',max:5},
+  {id:'g_lvl_chiz',label:'Chiz',max:5},
+  {id:'g_lvl_edgar',label:'Edgar',max:5},
+];
+// Pull in any custom counter-based tasks the user has added in the main tracker
+function customCounterItems(){
+  const custom=getCustom(), out=[];
+  ['daily','weekly','monthly','goals'].forEach(tab=>{
+    (custom[tab]||[]).forEach(item=>{
+      if(item.counter && item.counter.max) out.push({id:item.id,label:item.text,max:item.counter.max});
+      if(item.subItems) item.subItems.forEach(s=>{ if(s.counter && s.counter.max) out.push({id:s.id,label:s.text,max:s.counter.max}); });
+    });
+  });
+  return out;
+}
+
+// ─── Chart helpers (inline SVG, no external deps) ──────────────────────────
+function barRow(label,val,max){
+  const pct=max?Math.min(100,Math.round(val/max*100)):0;
+  return `<div class="bar-row">
+    <div class="lbl" title="${label}">${label}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+    <div class="bar-val">${val}/${max}</div>
+  </div>`;
+}
+
+function donutChart(segments,size=120,stroke=16){
+  const total=segments.reduce((s,x)=>s+x.value,0);
+  const r=(size-stroke)/2, c=size/2, circumf=2*Math.PI*r;
+  let offset=0, paths='';
+  if(total===0){
+    paths=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--bg3)" stroke-width="${stroke}"/>`;
+  } else {
+    segments.forEach(seg=>{
+      if(seg.value<=0) return;
+      const frac=seg.value/total, len=frac*circumf;
+      paths+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${seg.color}" stroke-width="${stroke}"
+        stroke-dasharray="${len} ${circumf-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${c} ${c})" stroke-linecap="butt"/>`;
+      offset+=len;
+    });
+  }
+  return `<svg class="donut-chart" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
+    ${paths}
+    <text x="${c}" y="${c-3}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--text)" font-family="Inter,sans-serif">${total}</text>
+    <text x="${c}" y="${c+14}" text-anchor="middle" font-size="9" fill="var(--text3)" font-family="Inter,sans-serif">total</text>
+  </svg>`;
+}
+
+function legendHTML(segments){
+  return `<div class="donut-legend">${segments.map(s=>`
+    <div class="legend-row"><span class="legend-dot" style="background:${s.color}"></span>${s.label}<span class="legend-num">${s.value}</span></div>
+  `).join('')}</div>`;
+}
+
+// Line chart: points = [{label, value}], values assumed 0-100 (percent) unless maxOverride given
+function lineChart(points,opts={}){
+  if(!points.length) return '';
+  const w=680,h=170,padL=34,padR=12,padT=14,padB=26;
+  const maxV = opts.maxOverride || Math.max(100,...points.map(p=>p.value));
+  const minV = 0;
+  const innerW=w-padL-padR, innerH=h-padT-padB;
+  const stepX = points.length>1 ? innerW/(points.length-1) : 0;
+  const xy = points.map((p,i)=>{
+    const x=padL+stepX*i;
+    const y=padT+innerH-((p.value-minV)/(maxV-minV||1))*innerH;
+    return {x,y,...p};
+  });
+  const path = xy.map((p,i)=>`${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const areaPath = `${path} L${xy[xy.length-1].x.toFixed(1)},${padT+innerH} L${xy[0].x.toFixed(1)},${padT+innerH} Z`;
+  // gridlines at 0/50/100 (or 0/mid/max)
+  const gridVals=[0,Math.round(maxV/2),maxV];
+  const grid = gridVals.map(v=>{
+    const y=padT+innerH-((v-minV)/(maxV-minV||1))*innerH;
+    return `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="var(--border)" stroke-width="1"/>
+      <text x="${padL-6}" y="${y+3}" text-anchor="end" class="axis-label">${v}</text>`;
+  }).join('');
+  // x labels: show first, last, and a few in between
+  const labelEvery = Math.max(1,Math.ceil(xy.length/6));
+  const xLabels = xy.filter((p,i)=>i%labelEvery===0||i===xy.length-1).map(p=>
+    `<text x="${p.x.toFixed(1)}" y="${h-6}" text-anchor="middle" class="axis-label">${p.label}</text>`
+  ).join('');
+  const dots = xy.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--accent)"/>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}">
+    <defs><linearGradient id="lg${Math.random().toString(36).slice(2)}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7B5CF5" stop-opacity=".28"/><stop offset="100%" stop-color="#7B5CF5" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${grid}
+    <path d="${areaPath}" fill="rgba(123,92,245,.12)"/>
+    <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.25"/>
+    ${dots}
+    ${xLabels}
+  </svg>`;
+}
+
+function verticalBarChart(bars,opts={}){
+  if(!bars.length) return '<div class="card-empty">No data yet.</div>';
+  const w=Math.max(320,bars.length*56), h=160, padL=28,padR=8,padT=10,padB=26;
+  const innerW=w-padL-padR, innerH=h-padT-padB;
+  const maxV=Math.max(1,...bars.map(b=>b.value));
+  const bw = innerW/bars.length*0.6;
+  const gap = innerW/bars.length;
+  const rects = bars.map((b,i)=>{
+    const bh = (b.value/maxV)*innerH;
+    const x = padL + gap*i + (gap-bw)/2;
+    const y = padT+innerH-bh;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="3" fill="var(--accent)"/>
+      <text x="${(x+bw/2).toFixed(1)}" y="${h-6}" text-anchor="middle" class="axis-label">${b.label}</text>
+      <text x="${(x+bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" class="axis-label" fill="var(--text2)">${b.value}</text>`;
+  }).join('');
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}" style="min-width:${w}px">${rects}</svg>`;
+}
+
+// ─── Quick stats row ────────────────────────────────────────────────────────
+function renderQuickStats(){
+  const charRoster=getCharRoster();
+  const owned=CHARACTERS_RELEASED.filter(c=>charRoster[c.id]&&charRoster[c.id].status==='owned').length;
+  const missing=CHARACTERS_RELEASED.length-owned;
+  const pulls=getPulls();
+  const totalPulls=pulls.reduce((s,p)=>s+(p.qty||1),0);
+  const hist=getHistory();
+  const lastDaily=hist.length?hist[hist.length-1].daily:null;
+  const lastWeekly=hist.length?hist[hist.length-1].weekly:null;
+  const cards=[
+    {num:owned,lbl:'Owned'},
+    {num:missing,lbl:'Missing'},
+    {num:totalPulls,lbl:'Total Pulls'},
+    {num:lastDaily?lastDaily.pct+'%':'—',lbl:"Today's Daily"},
+    {num:lastWeekly?lastWeekly.pct+'%':'—',lbl:'This Week'},
+  ];
+  document.getElementById('quickGrid').innerHTML=cards.map(c=>`
+    <div class="quick-card"><div class="quick-num">${c.num}</div><div class="quick-lbl">${c.lbl}</div></div>
+  `).join('');
+}
+
+// ─── Character level progress ──────────────────────────────────────────────
+function renderCharLevels(){
+  const counters=getCounters();
+  const rows=CHAR_LEVELS.map(c=>barRow(c.label,parseInt(counters[c.id]||0,10),c.max));
+  document.getElementById('charLevelBars').innerHTML=rows.join('');
+  document.getElementById('charLevelEmpty').style.display=CHAR_LEVELS.length?'none':'block';
+}
+
+// ─── Material collection ───────────────────────────────────────────────────
+function renderMaterials(){
+  const counters=getCounters();
+  const all=[...MATERIALS,...customCounterItems()];
+  if(!all.length){ document.getElementById('materialEmpty').style.display='block'; document.getElementById('materialBars').innerHTML=''; return; }
+  document.getElementById('materialEmpty').style.display='none';
+  document.getElementById('materialBars').innerHTML = all.map(m=>barRow(m.label,parseInt(counters[m.id]||0,10),m.max)).join('');
+}
+
+// ─── Pull history ───────────────────────────────────────────────────────────
+function addPull(){
+  const name=document.getElementById('pullName').value.trim();
+  const rarity=document.getElementById('pullRarity').value;
+  const qty=parseInt(document.getElementById('pullQty').value,10)||1;
+  const date=document.getElementById('pullDate').value||todayStr();
+  if(!name) return;
+  const pulls=getPulls();
+  pulls.push({id:'p_'+Date.now(),name,rarity,qty,date});
+  setPulls(pulls);
+  document.getElementById('pullName').value='';
+  pullQtyStepperWidget.setValue(1);
+  renderPulls(); renderQuickStats();
+}
+function deletePull(id){
+  setPulls(getPulls().filter(p=>p.id!==id));
+  renderPulls(); renderQuickStats();
+}
+function renderPulls(){
+  const pulls=getPulls().slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const emptyEl=document.getElementById('pullEmpty');
+  if(!pulls.length){
+    emptyEl.style.display='block';
+    document.getElementById('pullLog').innerHTML='';
+    document.getElementById('pullBarChart').innerHTML='';
+    document.getElementById('pullDonutWrap').innerHTML='';
+    return;
+  }
+  emptyEl.style.display='none';
+  // monthly bar chart
+  const byMonth={};
+  pulls.forEach(p=>{ const m=p.date.slice(0,7); byMonth[m]=(byMonth[m]||0)+(p.qty||1); });
+  const months=Object.keys(byMonth).sort();
+  document.getElementById('pullBarChart').innerHTML=verticalBarChart(
+    months.map(m=>({label:m.slice(2),value:byMonth[m]}))
+  );
+  // rarity donut
+  const sCount=pulls.filter(p=>p.rarity==='S').reduce((s,p)=>s+(p.qty||1),0);
+  const aCount=pulls.filter(p=>p.rarity==='A').reduce((s,p)=>s+(p.qty||1),0);
+  document.getElementById('pullDonutWrap').innerHTML=`
+    ${donutChart([{label:'S-Rank',value:sCount,color:'#C98B2A'},{label:'A-Rank',value:aCount,color:'#7B5CF5'}],104,14)}
+    ${legendHTML([{label:'S-Rank',value:sCount,color:'#C98B2A'},{label:'A-Rank',value:aCount,color:'#7B5CF5'}])}
+  `;
+  // log list, most recent first
+  document.getElementById('pullLog').innerHTML=pulls.slice().reverse().slice(0,25).map(p=>`
+    <div class="log-row">
+      <span class="rarity-pill ${p.rarity}">${p.rarity}</span>
+      <span class="rname">${p.name}${p.qty>1?` ×${p.qty}`:''}</span>
+      <span class="rmeta">${p.date}</span>
+      <button class="rdel" onclick="deletePull('${p.id}')" title="Remove"><i class="ti ti-x"></i></button>
+    </div>
+  `).join('');
+}
+
+// ─── Currency growth ────────────────────────────────────────────────────────
+function addCurrencySnapshot(){
+  const name=document.getElementById('curName').value.trim();
+  const amount=parseFloat(document.getElementById('curAmount').value);
+  const date=document.getElementById('curDate').value||todayStr();
+  if(!name || isNaN(amount)) return;
+  const log=getCurLog();
+  log.push({id:'cur_'+Date.now(),name,amount,date});
+  setCurLog(log);
+  document.getElementById('curName').value='';
+  document.getElementById('curAmount').value='';
+  renderCurrencySelect();
+  renderCurrencyChart();
+}
+function renderCurrencySelect(){
+  const log=getCurLog();
+  const names=[...new Set(log.map(c=>c.name))];
+  const container=document.getElementById('curSelectWrap');
+  container.style.display = names.length ? '' : 'none';
+  const opts = names.length ? names.map(n=>({value:n,label:n})) : [{value:'',label:'No currencies logged yet'}];
+  if(!curSelectWidget){
+    curSelectWidget=buildCustomSelect('curSelectWrap','curSelect',opts,()=>renderCurrencyChart());
+  } else {
+    curSelectWidget.setOptions(opts);
+  }
+}
+function renderCurrencyChart(){
+  const log=getCurLog().slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const emptyEl=document.getElementById('currencyEmpty');
+  if(!log.length){
+    emptyEl.style.display='block';
+    document.getElementById('currencyChart').innerHTML='';
+    return;
+  }
+  emptyEl.style.display='none';
+  const chosen=document.getElementById('curSelect').value || log[log.length-1].name;
+  const points=log.filter(c=>c.name===chosen).map(c=>({label:c.date.slice(5),value:c.amount}));
+  const maxV = Math.max(...points.map(p=>p.value),1);
+  document.getElementById('currencyChart').innerHTML = points.length ? lineChart(points,{maxOverride:Math.ceil(maxV*1.15)}) : '<div class="card-empty">No entries for this currency.</div>';
+}
+
+// ─── Daily / Weekly completion trend ───────────────────────────────────────
+function renderCompletionCharts(){
+  const hist=getHistory().slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const dailyEmpty=document.getElementById('dailyEmpty');
+  const weeklyEmpty=document.getElementById('weeklyEmpty');
+  if(!hist.length){
+    dailyEmpty.style.display='block'; weeklyEmpty.style.display='block';
+    document.getElementById('dailyChart').innerHTML=''; document.getElementById('weeklyChart').innerHTML='';
+    return;
+  }
+  dailyEmpty.style.display='none'; weeklyEmpty.style.display='none';
+  const dailyPts=hist.filter(h=>h.daily).slice(-30).map(h=>({label:h.date.slice(5),value:h.daily.pct}));
+  const weeklyPts=hist.filter(h=>h.weekly).slice(-30).map(h=>({label:h.date.slice(5),value:h.weekly.pct}));
+  document.getElementById('dailyChart').innerHTML = dailyPts.length ? lineChart(dailyPts,{maxOverride:100}) : '<div class="card-empty">No daily history yet.</div>';
+  document.getElementById('weeklyChart').innerHTML = weeklyPts.length ? lineChart(weeklyPts,{maxOverride:100}) : '<div class="card-empty">No weekly history yet.</div>';
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────────
+let pullRaritySelWidget, pullQtyStepperWidget, pullDatePickerWidget, curDatePickerWidget, curSelectWidget;
+function initWidgets(){
+  document.getElementById('pullDate').value=todayStr();
+  document.getElementById('curDate').value=todayStr();
+  pullRaritySelWidget = buildCustomSelect('pullRaritySel','pullRarity',[{value:'S',label:'S-Rank'},{value:'A',label:'A-Rank'}]);
+  pullQtyStepperWidget = buildStepper('pullQtyStepper','pullQty',{min:1,max:999});
+  pullDatePickerWidget = buildDatePicker('pullDatePicker','pullDate');
+  curDatePickerWidget = buildDatePicker('curDatePicker','curDate');
+}
+function renderAll(){
+  renderQuickStats();
+  renderCharacters();
+  renderCharLevels();
+  renderMaterials();
+  renderPulls();
+  renderCurrencySelect();
+  renderCurrencyChart();
+  renderCompletionCharts();
+}
+initWidgets();
+renderAll();
+</script>
+</body>
+</html>
