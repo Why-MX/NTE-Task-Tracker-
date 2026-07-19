@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTE Item Database — Neverness to Everness</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--pink:#E85D9E;
+  --green:#3BB37E;--gold:#D9A93C;--blue:#4E8FE8;
+  --radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+.app{max-width:1200px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+.header{display:flex;align-items:center;gap:14px;margin-bottom:1rem;flex-wrap:wrap;row-gap:10px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 24px rgba(123,92,245,.25)}
+.logo i{font-size:22px;color:#fff}
+.header-text h1{font-size:clamp(17px,4vw,22px);font-weight:700;letter-spacing:-.3px}
+.header-text p{font-size:12px;color:var(--text2);margin-top:2px}
+.sub{color:var(--text2);font-size:13px;max-width:720px;margin:0 0 18px;line-height:1.6}
+
+.note-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:20px;font-size:12.5px;color:var(--text2);line-height:1.6;display:flex;gap:12px}
+.note-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.stat-chip{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;text-align:center}
+.stat-chip .val{font-size:18px;font-weight:800;color:var(--pink)}
+.stat-chip .lbl{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--text3);margin-top:2px;text-transform:uppercase}
+
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px}
+.search-input{width:100%;padding:10px 12px 10px 36px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:13px;font-family:inherit}
+.search-input:focus{outline:none;border-color:var(--accent)}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap}
+.fpill{padding:9px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;font-size:11.5px;font-weight:700;color:var(--text2);cursor:pointer;white-space:nowrap;transition:all .15s}
+.fpill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.fpill:not(.active):hover{border-color:var(--text3);color:var(--text)}
+
+.result-count{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.4px;margin:14px 0;text-transform:uppercase}
+
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.icard{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:15px 16px;transition:border-color .15s}
+.icard:hover{border-color:var(--accent2)}
+.icard.unconfirmed{opacity:.6}
+.icard-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.icard-icon{width:38px;height:38px;border-radius:9px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--accent);flex-shrink:0}
+.icard-name{font-size:13.5px;font-weight:700;flex:1;line-height:1.3}
+.icard-types{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+.type-tag{font-size:8.5px;font-weight:800;letter-spacing:.4px;padding:3px 7px;border-radius:5px;text-transform:uppercase}
+.type-tag.gift{background:rgba(232,93,158,.14);color:var(--pink)}
+.type-tag.furniture{background:rgba(78,143,232,.14);color:var(--blue)}
+
+.icard-price{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#4EC8D9;font-weight:600;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);gap:8px}
+.icard-price .src{color:var(--text3);font-weight:500;font-size:10.5px;text-align:right}
+
+.stat-row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:6px}
+.stat-row .lbl{color:var(--text3);font-weight:600}
+.stat-row .v{font-weight:700}
+.v.comfort{color:var(--blue)}
+.v.collection{color:var(--gold)}
+.v.universal-ap{color:var(--green)}
+
+.fav-list{margin-top:8px}
+.fav-list-label{font-size:9.5px;font-weight:700;letter-spacing:.4px;color:var(--text3);text-transform:uppercase;margin-bottom:6px}
+.fav-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0}
+.fav-row .char{color:var(--pink);font-weight:600}
+.fav-row .ap{color:var(--green);font-weight:700}
+
+.unconfirmed-note{font-size:11px;color:var(--text3);font-style:italic;display:flex;align-items:center;gap:6px;margin-top:4px}
+.unconfirmed-note i{font-size:12px}
+
+.effect-note{font-size:11px;color:var(--text2);line-height:1.5;background:var(--bg3);border-radius:7px;padding:8px 10px;margin-top:8px}
+
+.empty-msg{grid-column:1/-1;text-align:center;padding:40px;color:var(--text3);font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo"><i class="ti ti-package"></i></div>
+    <div class="header-text">
+      <h1>Item Database</h1>
+      <p>Neverness to Everness — every gift &amp; furniture item, its price, and its effect</p>
+    </div>
+  </div>
+  <p class="sub">Covers both item systems: <b style="color:var(--text)">Gift items</b> (raise a character's Bond, measured in Affinity Points/AP) and <b style="color:var(--text)">Furniture items</b> (raise House Comfort and Collection value). Some items do both.</p>
+
+  <div class="note-box"><i class="ti ti-info-circle"></i><div>
+    <b style="color:var(--text)">How the gift math works:</b> every gift has a base Affinity value that <i>any</i> character gets (Food items are usually 50–100 AP). If a character specifically favorites that item, they get a fixed higher amount instead — 100, 200, or 400 AP — shown per character below. I haven't found a confirmed case where the <i>same</i> item gives two different favorited characters different AP amounts (shared favorites always match each other exactly in every source I found) — but I can't rule it out, since the full 231-item catalog isn't fully public. Items below with a dimmed "not yet confirmed" tag are real items I could identify by name/icon, but couldn't find an exact price or AP value for.
+  </div></div>
+
+  <div class="stats-row">
+    <div class="stat-chip"><div class="val" id="statTotal">—</div><div class="lbl">Items Listed</div></div>
+    <div class="stat-chip"><div class="val" id="statConfirmed">—</div><div class="lbl">Fully Confirmed</div></div>
+    <div class="stat-chip"><div class="val" id="statGift">—</div><div class="lbl">Gift Items</div></div>
+    <div class="stat-chip"><div class="val" id="statFurniture">—</div><div class="lbl">Furniture Items</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <i class="ti ti-search"></i>
+      <input id="searchInput" class="search-input" placeholder="Search items or characters…" oninput="render()">
+    </div>
+  </div>
+  <div class="filter-pills" id="typeFilters"></div>
+
+  <div class="result-count" id="resultCount"></div>
+  <div class="item-grid" id="itemGrid"></div>
+
+</div>
+
+<script>
+const ITEMS=[
+  {name:'A Handwritten Letter',icon:'ti-mail',types:['gift'],confirmed:true,price:null,src:'Not sold — Warp Terminal exchange or Battle Pass reward',
+    gift:{universal:2000,favorites:[],noLimit:true,effect:'Every character treats this as a top favorite. Does not count against the daily 3-gifts-per-character limit.'}},
+  {name:'Tomato Family Bucket',icon:'ti-gift-card',types:['gift'],confirmed:true,price:null,src:'Not sold — story/event reward',
+    gift:{universal:300,favorites:[{char:'Lacrimosa',ap:1200}],noLimit:true,effect:'No daily gifting limit.'}},
+  {name:'Fluffy Cotton',icon:'ti-cloud',types:['gift'],confirmed:true,price:0,priceLabel:'Free',src:'Compressed Boom Boom Cloud (apartment anomaly)',
+    gift:{universal:400,favorites:[]}},
+  {name:'Ebisu Royal Tower',icon:'ti-building-castle',types:['gift'],confirmed:true,price:0,priceLabel:'Free',src:'Ebisu Auction story scene (~40 given)',
+    gift:{universal:100,favorites:[]}},
+
+  {name:'Golden Dawn',icon:'ti-sun',types:['gift'],confirmed:true,price:3600,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Adler',ap:200}]}},
+  {name:'Fantasia',icon:'ti-flower',types:['gift'],confirmed:true,price:3000,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Aurelia',ap:200},{char:'Haniel',ap:200}]}},
+  {name:'Refulgent Agreement',icon:'ti-certificate',types:['gift'],confirmed:true,price:4500,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Baicang',ap:200}]}},
+  {name:'Flourish',icon:'ti-flower',types:['gift'],confirmed:true,price:3000,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Chiz',ap:200}]}},
+  {name:'Promise',icon:'ti-home-heart',types:['gift','furniture'],confirmed:true,price:10000,src:'Shop: Oops! Chest Gift Shop (Bridge Crossings)',
+    gift:{universal:null,favorites:[{char:'Daffodill',ap:400}]},
+    furniture:{comfort:null,collection:null}},
+  {name:"Boss's Approval",icon:'ti-briefcase',types:['gift'],confirmed:true,price:4000,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Edgar',ap:200}]}},
+  {name:'Glimmering Ice',icon:'ti-glass',types:['gift','furniture'],confirmed:true,price:5400,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Fadia',ap:400}]},furniture:{comfort:null,collection:null}},
+  {name:'Fever Dream',icon:'ti-cloud-storm',types:['gift','furniture'],confirmed:true,price:5000,src:'Shop: Oops! Chest Gift Shop (Bridge Crossings)',
+    gift:{universal:null,favorites:[{char:'Hathor',ap:200},{char:'Sakiri',ap:200}],effect:'A decorative painting. Also increases café Popularity by 50 when displayed there.'},
+    furniture:{comfort:null,collection:null}},
+  {name:'Vase Yellow',icon:'ti-flask',types:['gift','furniture'],confirmed:true,price:3600,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Hotori',ap:200}]},furniture:{comfort:null,collection:null}},
+  {name:'Moon Vase',icon:'ti-flask',types:['gift','furniture'],confirmed:true,price:3000,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Jiuyuan',ap:200}]},furniture:{comfort:null,collection:null}},
+  {name:'Chill Out',icon:'ti-photo',types:['gift','furniture'],confirmed:true,price:4000,src:'Shop: Moby-Dick Bookstore',
+    gift:{universal:null,favorites:[{char:'Lacrimosa',ap:200}]},furniture:{comfort:null,collection:null}},
+  {name:'Waltz',icon:'ti-music',types:['gift'],confirmed:true,price:3000,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Mint',ap:200}]}},
+  {name:'Blazing Crimson',icon:'ti-flame',types:['gift'],confirmed:true,price:5400,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Nanally',ap:200}]}},
+  {name:'Chill Girl',icon:'ti-book',types:['gift'],confirmed:true,price:4000,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Skia',ap:200}]}},
+  {name:'Blue Fable',icon:'ti-book-2',types:['gift'],confirmed:true,price:null,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Aurelia',ap:200},{char:'Edgar',ap:200},{char:'Sakiri',ap:200}]}},
+  {name:'Floe Cinema Ticket',icon:'ti-ticket',types:['gift'],confirmed:true,price:null,src:"Not sold — Esper Zero's Companion event",
+    gift:{universal:null,favorites:[{char:'Mint',ap:400},{char:'Daffodill',ap:400},{char:'Chiz',ap:400},{char:'Baicang',ap:400}]}},
+
+  {name:'Purification Guard Lozenges',icon:'ti-pill',types:['gift'],confirmed:true,price:420,src:'Shop: Bamboo Pharmacy',
+    gift:{universal:null,favorites:[{char:'Adler',ap:100}]}},
+  {name:'Bigmouth Custard Baozi',icon:'ti-bread',types:['gift'],confirmed:true,price:300,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Aurelia',ap:100},{char:'Edgar',ap:100}]}},
+  {name:'Kids Energy Meal',icon:'ti-bowl',types:['gift'],confirmed:true,price:450,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Baicang',ap:100}]}},
+  {name:'Nyanko Punch Taro Pudding Milktea',icon:'ti-cup',types:['gift'],confirmed:true,price:450,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Chiz',ap:100}]}},
+  {name:'Nyanko Cozy Uji Matcha',icon:'ti-cup',types:['gift'],confirmed:true,price:450,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Daffodill',ap:100}]}},
+  {name:'Grilled Corn',icon:'ti-corn',types:['gift'],confirmed:true,price:240,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Fadia',ap:50}]}},
+  {name:'Classic Trio',icon:'ti-soup',types:['gift'],confirmed:true,price:660,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Fadia',ap:100}]}},
+  {name:'Cool-lala Spicy Snack',icon:'ti-pepper',types:['gift'],confirmed:true,price:300,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Haniel',ap:100},{char:'Nanally',ap:100}]}},
+  {name:'Colorful Light Salad',icon:'ti-salad',types:['gift'],confirmed:true,price:450,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Hathor',ap:100}]}},
+  {name:'Chiyo Family Brew',icon:'ti-coffee',types:['gift'],confirmed:true,price:300,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Hotori',ap:100}]}},
+  {name:'Magi-Puff Whole Wheat Bread',icon:'ti-bread',types:['gift'],confirmed:true,price:360,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Jiuyuan',ap:100}]}},
+  {name:'Tomato 100',icon:'ti-soup',types:['gift'],confirmed:true,price:300,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Lacrimosa',ap:100}],effect:'Also increases Team Stamina Recovery Speed by 10% for 900s when eaten.'}},
+  {name:'Gubicrisp',icon:'ti-cookie',types:['gift'],confirmed:true,price:300,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Mint',ap:100}]}},
+  {name:'Crave Bites! Milk Flavor',icon:'ti-candy',types:['gift'],confirmed:true,price:360,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Sakiri',ap:100}]}},
+  {name:"Bob's Tea Garden",icon:'ti-cup',types:['gift'],confirmed:true,price:300,src:'Shop',
+    gift:{universal:null,favorites:[{char:'Skia',ap:100}]}},
+
+  {name:'Clicky Fries',icon:'ti-french-fries',types:['gift'],confirmed:true,price:300,src:'Shop: Clicky Fast Food Restaurant',
+    gift:{universal:100,favorites:[],effect:'Also increases Team CRIT Rate by 4% for 180s when eaten (multiplayer only).'}},
+  {name:'Snowy Tofu Pudding',icon:'ti-bowl',types:['gift'],confirmed:true,price:450,src:'Shop: Shigezou Tofu',
+    gift:{universal:100,favorites:[],effect:'Also heals the current character for 10% Max HP, then 377 HP every 5s for 30s when eaten.'}},
+
+  {name:'Commuter Briefcase',icon:'ti-briefcase',types:['furniture'],confirmed:true,price:null,src:'Claw Machine',
+    furniture:{comfort:20,collection:100}},
+  {name:'Celebrations to Kapé',icon:'ti-award',types:['furniture'],confirmed:true,price:null,src:'B-Rank Rare — obtain method not confirmed',
+    furniture:{comfort:840,collection:null}},
+  {name:'Blues Piano',icon:'ti-piano',types:['furniture'],confirmed:true,price:100000,src:'Shop: DeLuxur Decor',
+    furniture:{comfort:200,collection:1000}},
+  {name:'Exercise Mat',icon:'ti-stretching',types:['furniture'],confirmed:true,price:null,src:'Shop: DeLuxur Decor',
+    furniture:{comfort:60,collection:300}},
+  {name:'Ink Traces',icon:'ti-notebook',types:['furniture'],confirmed:true,price:null,src:'Shop: Moby-Dick Bookstore',
+    furniture:{comfort:null,collection:40}},
+  {name:'Clean Table Lamp',icon:'ti-lamp',types:['furniture'],confirmed:true,price:null,src:'Shop: Brown Electronics',
+    furniture:{comfort:null,collection:100}},
+  {name:'Azure Strings',icon:'ti-guitar-pick',types:['furniture'],confirmed:true,price:null,src:'Auction House',
+    furniture:{comfort:null,collection:4800}},
+
+  {name:'Seasonal Sushi Boat',icon:'ti-fish',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Crunchy Tempura Rice Bowl',icon:'ti-bowl',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Honey Chicken Skewers',icon:'ti-meat',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Charcoal Grilled Mackerel',icon:'ti-fish',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Rich and Savory Ham Pizza',icon:'ti-pizza',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Tomato Basil Macaroni',icon:'ti-soup',types:['gift'],confirmed:false,typeNote:'Food',src:'Also a redeem-code reward (LACRIMOSA0603)'},
+  {name:'Lasagna alla Bolognese',icon:'ti-soup',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Acqua Frizzante al Limone',icon:'ti-glass',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Premium Tofu Steak',icon:'ti-meat',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Fried Tofu',icon:'ti-bowl',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Hand-ground Pure Soy Milk',icon:'ti-glass-full',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Clicky Lavaburger',icon:'ti-burger',types:['gift'],confirmed:true,price:450,src:'Shop: Clicky Fast Food Restaurant',
+    gift:{universal:100,favorites:[],effect:'Also increases Team DEF by 75 for 180s when eaten (multiplayer only).'}},
+  {name:'Clicky Fireburger',icon:'ti-burger',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Clicky Honey Wings',icon:'ti-meat',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Modern Alchemy',icon:'ti-flask',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Hot Chocolate Energy Bomb',icon:'ti-cup',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Whitebeard',icon:'ti-coffee',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Cold Brew',icon:'ti-coffee',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Seaside White',icon:'ti-glass',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'DynamiK Zero',icon:'ti-bolt',types:['gift'],confirmed:false,typeNote:'Food',src:'Also a redeem-code reward (NTENENE)'},
+  {name:'Refreshing Fruity',icon:'ti-bottle',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Refreshing Glacier',icon:'ti-bottle',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Refreshing Mystery',icon:'ti-bottle',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Gubichi Original Flavor Chips',icon:'ti-package',types:['gift'],confirmed:true,price:360,src:'Shop: 2-Four Convenience Store, or Gubichi Vending Machine (citywide)',
+    gift:{universal:100,favorites:[],effect:'Also heals the current character for 24% of their Max HP when eaten.'}},
+  {name:'Gubichi Cucumber Flavor Chips',icon:'ti-package',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Gubichi Butter Flavor Chips',icon:'ti-package',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:"Crave Bites! Chocolate Flavor",icon:'ti-candy',types:['gift'],confirmed:false,typeNote:'Food'},
+  {name:'Song of the Gladiator',icon:'ti-microphone',types:['gift'],confirmed:true,price:1800,src:'Shop: A.R.P.T.S Bar',
+    gift:{universal:100,favorites:[]}},
+];
+
+const TYPE_DEFS=[
+  {key:'all',label:'All Items'},
+  {key:'gift',label:'Gift Only'},
+  {key:'furniture',label:'Furniture Only'},
+  {key:'both',label:'Both Types'},
+  {key:'confirmed',label:'Confirmed Data Only'},
+];
+let activeFilter='all';
+
+function renderFilters(){
+  document.getElementById('typeFilters').innerHTML = TYPE_DEFS.map(t=>
+    `<div class="fpill${activeFilter===t.key?' active':''}" onclick="setFilter('${t.key}')">${t.label}</div>`
+  ).join('');
+}
+function setFilter(key){ activeFilter=key; renderFilters(); render(); }
+
+function typeTagsHTML(item){
+  return item.types.map(t=>`<span class="type-tag ${t}">${t}</span>`).join('');
+}
+
+function priceHTML(item){
+  if(!item.confirmed) return `<div class="icard-price"><span>Price not confirmed</span></div>`;
+  const priceText = item.priceLabel || (item.price!=null ? item.price.toLocaleString()+' Fons' : 'Not sold');
+  return `<div class="icard-price"><span>${priceText}</span><span class="src">${item.src||''}</span></div>`;
+}
+
+function giftBlockHTML(item){
+  if(!item.gift) return '';
+  let html='';
+  if(item.gift.universal){
+    html+=`<div class="stat-row"><span class="lbl">Universal Affinity</span><span class="v universal-ap">+${item.gift.universal} AP</span></div>`;
+  }
+  if(item.gift.favorites && item.gift.favorites.length){
+    html+=`<div class="fav-list"><div class="fav-list-label">Favorited By</div>`;
+    html+=item.gift.favorites.map(f=>`<div class="fav-row"><span class="char">${f.char}</span><span class="ap">+${f.ap} AP</span></div>`).join('');
+    html+=`</div>`;
+  }
+  if(item.gift.noLimit){
+    html+=`<div class="unconfirmed-note"><i class="ti ti-infinity"></i>No daily gift-limit restriction</div>`;
+  }
+  if(item.gift.effect){
+    html+=`<div class="effect-note">${item.gift.effect}</div>`;
+  }
+  return html;
+}
+
+function furnitureBlockHTML(item){
+  if(!item.furniture) return '';
+  const c=item.furniture;
+  let html='';
+  if(c.comfort!=null) html+=`<div class="stat-row"><span class="lbl">Comfort</span><span class="v comfort">+${c.comfort}</span></div>`;
+  if(c.collection!=null) html+=`<div class="stat-row"><span class="lbl">Collection</span><span class="v collection">+${c.collection}</span></div>`;
+  if(c.comfort==null && c.collection==null) html+=`<div class="unconfirmed-note"><i class="ti ti-question-mark"></i>Comfort/Collection values not confirmed</div>`;
+  return html;
+}
+
+function cardHTML(item){
+  const favChars=(item.gift && item.gift.favorites) ? item.gift.favorites.map(f=>f.char.toLowerCase()).join(',') : '';
+  return `<div class="icard${item.confirmed?'':' unconfirmed'}" data-name="${item.name.toLowerCase()}" data-chars="${favChars}">
+    <div class="icard-top">
+      <div class="icard-icon"><i class="ti ${item.icon}"></i></div>
+      <div class="icard-name">${item.name}</div>
+    </div>
+    <div class="icard-types">${typeTagsHTML(item)}</div>
+    ${priceHTML(item)}
+    ${giftBlockHTML(item)}
+    ${furnitureBlockHTML(item)}
+    ${!item.confirmed?`<div class="unconfirmed-note"><i class="ti ti-alert-triangle"></i>Confirmed ${item.typeNote?item.typeNote+'-type ':''}gift item — exact price/AP not yet confirmed</div>`:''}
+  </div>`;
+}
+
+function matchesFilter(item){
+  if(activeFilter==='all') return true;
+  if(activeFilter==='gift') return item.types.includes('gift') && item.types.length===1;
+  if(activeFilter==='furniture') return item.types.includes('furniture') && item.types.length===1;
+  if(activeFilter==='both') return item.types.length>1;
+  if(activeFilter==='confirmed') return item.confirmed;
+  return true;
+}
+
+function render(){
+  const q=document.getElementById('searchInput').value.toLowerCase().trim();
+  const filtered=ITEMS.filter(item=>{
+    const favChars=(item.gift && item.gift.favorites) ? item.gift.favorites.map(f=>f.char.toLowerCase()) : [];
+    const matchesQ = !q || item.name.toLowerCase().includes(q) || favChars.some(c=>c.includes(q));
+    return matchesQ && matchesFilter(item);
+  });
+  document.getElementById('resultCount').textContent=`Showing ${filtered.length} of ${ITEMS.length} items`;
+  const grid=document.getElementById('itemGrid');
+  grid.innerHTML = filtered.length ? filtered.map(cardHTML).join('') : `<div class="empty-msg">No items match your filters.</div>`;
+}
+
+function renderStats(){
+  document.getElementById('statTotal').textContent=ITEMS.length;
+  document.getElementById('statConfirmed').textContent=ITEMS.filter(i=>i.confirmed).length;
+  document.getElementById('statGift').textContent=ITEMS.filter(i=>i.types.includes('gift')).length;
+  document.getElementById('statFurniture').textContent=ITEMS.filter(i=>i.types.includes('furniture')).length;
+}
+
+renderFilters();
+renderStats();
+render();
+</script>
+</body>
+</html>
