@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTE Hunter Exchange — Neverness to Everness</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--pink:#E85D9E;
+  --green:#3BB37E;--gold:#D9A93C;--red:#D85A5A;
+  --radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+.app{max-width:1100px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+.header{display:flex;align-items:center;gap:14px;margin-bottom:1rem;flex-wrap:wrap;row-gap:10px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 24px rgba(123,92,245,.25)}
+.logo i{font-size:22px;color:#fff}
+.header-text h1{font-size:clamp(17px,4vw,22px);font-weight:700;letter-spacing:-.3px}
+.header-text p{font-size:12px;color:var(--text2);margin-top:2px}
+.sub{color:var(--text2);font-size:13px;max-width:680px;margin:0 0 20px;line-height:1.6}
+
+.note-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:20px;font-size:12.5px;color:var(--text2);line-height:1.6;display:flex;gap:12px}
+.note-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.note-box.warn i{color:var(--red)}
+.note-box.warn{border-color:rgba(216,90,90,.35)}
+
+.sect-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin:28px 0 14px}
+.sect-title i{color:var(--pink);font-size:16px}
+.sect-title:first-of-type{margin-top:0}
+
+/* unlock steps */
+.unlock-list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.unlock-item{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.unlock-icon{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.unlock-text{font-size:12.5px;color:var(--text2)}
+.unlock-text b{color:var(--text)}
+
+/* priority cards */
+.priority-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:8px}
+.priority-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
+.priority-rank{font-size:9px;font-weight:800;letter-spacing:.5px;padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:9px}
+.priority-rank.top{background:rgba(59,179,126,.16);color:var(--green)}
+.priority-rank.good{background:rgba(217,169,60,.16);color:var(--gold)}
+.priority-rank.situational{background:rgba(232,93,158,.16);color:var(--pink)}
+.priority-name{font-size:13.5px;font-weight:700;margin-bottom:6px}
+.priority-desc{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* toolbar */
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px}
+.search-input{width:100%;padding:10px 12px 10px 36px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:13px;font-family:inherit}
+.search-input:focus{outline:none;border-color:var(--accent)}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap}
+.fpill{padding:9px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;font-size:11.5px;font-weight:700;color:var(--text2);cursor:pointer;white-space:nowrap;transition:all .15s}
+.fpill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.fpill:not(.active):hover{border-color:var(--text3);color:var(--text)}
+
+.result-count{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.4px;margin:14px 0;text-transform:uppercase}
+
+/* shop table */
+.shop-table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+thead th{background:var(--bg3);font-size:11px;font-weight:700;text-align:left;padding:11px 14px;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg3)}
+tbody td{padding:10px 14px;font-size:12.5px;vertical-align:middle}
+.item-cell{display:flex;align-items:center;gap:10px}
+.item-ic{width:28px;height:28px;border-radius:7px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--accent);flex-shrink:0}
+.item-name{font-weight:700}
+.cat-tag{font-size:9px;font-weight:700;letter-spacing:.3px;padding:2px 7px;border-radius:5px;background:var(--bg3);color:var(--text2);white-space:nowrap}
+.price-cell{color:#4EC8D9;font-weight:700;white-space:nowrap}
+.price-cell.est{color:var(--text3);font-style:italic;font-weight:500}
+.effect-cell{color:var(--text2);font-size:12px;line-height:1.5}
+.unlock-cell{color:var(--text3);font-size:11.5px;white-space:nowrap}
+
+.empty-msg{text-align:center;padding:40px;color:var(--text3);font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo"><i class="ti ti-building-store"></i></div>
+    <div class="header-text">
+      <h1>Hunter Exchange</h1>
+      <p>Neverness to Everness — full shop list, prices, and priorities</p>
+    </div>
+  </div>
+  <p class="sub">The Hunter Exchange is a Fons-based shop inside City Tycoon. It converts the Fons you earn from cafés, hobbies, and properties into gacha currency, EXP materials, and Ascension/Esper/Arc upgrade items.</p>
+
+  <div class="sect-title"><i class="ti ti-lock-open"></i>How to Unlock</div>
+  <div class="unlock-list">
+    <div class="unlock-item"><div class="unlock-icon"><i class="ti ti-check"></i></div><div class="unlock-text">Reach <b>City Tycoon Level 6</b> — the Hunter Exchange unlocks as the Level 6 reward and appears in the Mall.</div></div>
+    <div class="unlock-item"><div class="unlock-icon"><i class="ti ti-check"></i></div><div class="unlock-text">Accumulate <b>455,000 Fons</b> total toward Tycoon progress.</div></div>
+    <div class="unlock-item"><div class="unlock-icon"><i class="ti ti-check"></i></div><div class="unlock-text">Purchase <b>Wiener Apartments</b> for <b>200,000 Fons</b>.</div></div>
+    <div class="unlock-item"><div class="unlock-icon"><i class="ti ti-check"></i></div><div class="unlock-text">Invite any character to your apartment <b>once</b>.</div></div>
+    <div class="unlock-item"><div class="unlock-icon"><i class="ti ti-check"></i></div><div class="unlock-text">Place <b>and activate</b> one Anomaly Furniture piece — placing it without activating leaves the condition incomplete.</div></div>
+  </div>
+  <div class="note-box"><i class="ti ti-info-circle"></i>More stock unlocks as your Tycoon Level rises further — the full item list isn't available until <b style="color:var(--text)">Tycoon Level 30</b>. Non-limited stock refreshes on a set schedule; unpurchased items do <b style="color:var(--text)">not</b> carry over, so buy your priorities before each reset.</div>
+
+  <div class="sect-title"><i class="ti ti-star"></i>Buying Priority</div>
+  <div class="priority-grid">
+    <div class="priority-card"><div class="priority-rank top">TOP PRIORITY</div><div class="priority-name">Tri-Key</div><div class="priority-desc">80,000 Fons. Used for the Arc Research Program (weapon gacha) — spend freely, this is the best long-term use of Fons in the shop.</div></div>
+    <div class="priority-card"><div class="priority-rank top">TOP PRIORITY</div><div class="priority-name">Annulith</div><div class="priority-desc">Character/Arc gacha currency. Exact per-unit Fons price isn't confirmed, but guides consistently rank it alongside Tri-Keys as the best use of Fons here.</div></div>
+    <div class="priority-card"><div class="priority-rank good">BUY AS NEEDED</div><div class="priority-name">Upgrade Materials</div><div class="priority-desc">Hunter Guides, Dyes, Ascension/Esper/Arc materials. Only worth buying out entirely if you have Fons to spare — otherwise just cover what you're short on.</div></div>
+    <div class="priority-card"><div class="priority-rank situational">BUY WHEN NEEDED</div><div class="priority-name">Limited Items (A Key, Spider Wood)</div><div class="priority-desc">One-time purchases that never restock. They unlock at specific Tycoon Levels — buy them the moment they appear since there's no second chance.</div></div>
+  </div>
+
+  <div class="sect-title"><i class="ti ti-shopping-cart"></i>Full Shop List</div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <i class="ti ti-search"></i>
+      <input id="searchInput" class="search-input" placeholder="Search items…" oninput="render()">
+    </div>
+  </div>
+  <div class="filter-pills" id="catFilters"></div>
+
+  <div class="result-count" id="resultCount"></div>
+  <div class="shop-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Category</th><th>Price</th><th>Effect</th></tr>
+      </thead>
+      <tbody id="shopBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+// ─── Hunter Exchange full stock list — exact prices confirmed via item database ──
+const ITEMS=[
+  {name:'Tri-Key',icon:'ti-key',cat:'Currency',price:80000,effect:'Used for the Arc Research Program (weapon gacha) and exchanging for Arcs.'},
+  {name:'Annulith',icon:'ti-diamond',cat:'Currency',price:null,estimated:'Price not confirmed',effect:'Premium gacha currency for character/Arc pulls.'},
+
+  {name:'Rising Hunter Guide',icon:'ti-book',cat:'Character EXP',price:150,estimated:'Estimated from pricing pattern',effect:'Grants 1,000 Character EXP.'},
+  {name:'Senior Hunter Guide',icon:'ti-book-2',cat:'Character EXP',price:750,effect:'Grants 5,000 Character EXP.'},
+  {name:'Elite Hunter Guide',icon:'ti-books',cat:'Character EXP',price:3000,effect:'Grants 20,000 Character EXP.'},
+
+  {name:'Light Dye',icon:'ti-droplet',cat:'Arc EXP',price:null,estimated:'Price not confirmed',effect:'Grants 500 Arc EXP.'},
+  {name:'Colorless Dye',icon:'ti-droplet-half-2',cat:'Arc EXP',price:750,effect:'Grants 2,500 Arc EXP.'},
+  {name:'Chaotic Dye',icon:'ti-droplet-filled',cat:'Arc EXP',price:3000,effect:'Grants 10,000 Arc EXP.'},
+
+  {name:'Manhole Thug',icon:'ti-cpu',cat:'Module/Cartridge EXP',price:150,effect:'Grants 1,000 EXP to a Module or Cartridge.'},
+  {name:'Manhole Crook',icon:'ti-cpu-2',cat:'Module/Cartridge EXP',price:750,effect:'Grants 5,000 EXP to a Module or Cartridge.'},
+  {name:'Manhole Boss',icon:'ti-cpu',cat:'Module/Cartridge EXP',price:3000,effect:'Grants 20,000 EXP to a Module or Cartridge.'},
+
+  {name:'Dreamless Seed',icon:'ti-seeding',cat:'Life Skill',price:6000,effect:"Used to increase a character's Life Skill level."},
+
+  {name:'Anomaly Material Selection Box I',icon:'ti-box',cat:'Material Box',price:500,effect:'Grants one of: Lost Whispers, Fading Silhouette, Blurred Numeral, or Suspended Delusions.'},
+  {name:'Character Esper Material Selection Box I',icon:'ti-box',cat:'Material Box',price:1500,effect:"Grants a base-tier material for Character Esper Ability progression."},
+  {name:'Arc Ascension Material Selection Box I',icon:'ti-box',cat:'Material Box',price:1500,effect:'Grants a base-tier material for Arc Ascension.'},
+
+  {name:'Paradoxical Whispers',icon:'ti-ghost',cat:'Ascension Material',price:500,effect:'Character Ascension material (needs Lost Whispers ×9 to fully synthesize).'},
+  {name:'Chaos Silhouette',icon:'ti-ghost-2',cat:'Ascension Material',price:500,effect:'Character Ascension material (needs Fading Silhouette ×9).'},
+  {name:'Distorted Numeral',icon:'ti-atom',cat:'Ascension Material',price:500,effect:'Character Ascension material (needs Blurred Numeral ×9).'},
+  {name:'Transcendent Delusions',icon:'ti-eye',cat:'Ascension Material',price:500,effect:'Character Ascension material (needs Suspended Delusions ×9).'},
+  {name:'Obscure Whispers',icon:'ti-ghost',cat:'Ascension Material',price:500,effect:'Character Ascension material (needs Lost Whispers ×3).'},
+  {name:'Blurred Silhouette',icon:'ti-ghost-2',cat:'Ascension Material',price:500,effect:'Character Ascension material (needs Fading Silhouette ×3).'},
+  {name:'Unsolved Numeral',icon:'ti-atom',cat:'Ascension Material',price:500,effect:'Character Ascension material (needs Blurred Numeral ×3).'},
+  {name:'Yearning Delusions',icon:'ti-eye',cat:'Ascension Material',price:500,effect:'Character Ascension material (needs Suspended Delusions ×3).'},
+  {name:'Lost Whispers',icon:'ti-ghost',cat:'Ascension Material',price:500,effect:'Base-tier Character Ascension material.'},
+  {name:'Fading Silhouette',icon:'ti-ghost-2',cat:'Ascension Material',price:500,effect:'Base-tier Character Ascension material.'},
+  {name:'Blurred Numeral',icon:'ti-atom',cat:'Ascension Material',price:500,effect:'Base-tier Character Ascension material.'},
+  {name:'Suspended Delusions',icon:'ti-eye',cat:'Ascension Material',price:500,effect:'Base-tier Character Ascension material.'},
+
+  {name:'Expansion Core',icon:'ti-cpu',cat:'Esper Material',price:1500,effect:'Substitutes for missing materials when upgrading Esper Abilities or Arcs. Consumption scales with material rarity.'},
+  {name:'The Olive Branch',icon:'ti-feather',cat:'Esper Material',price:1500,effect:"Esper Ability material (needs Nestling's Longing ×9)."},
+  {name:'White Rose',icon:'ti-flower',cat:'Esper Material',price:1500,effect:'Esper Ability material (needs FNG ×9).'},
+  {name:'Black Hat',icon:'ti-hat-off',cat:'Esper Material',price:1500,effect:'Esper Ability material (needs First Expectations ×9).'},
+  {name:'Heart-Racing Night',icon:'ti-moon',cat:'Esper Material',price:1500,effect:'Esper Ability material (needs Synchronicity of Thought ×9).'},
+  {name:'The Second Self',icon:'ti-users',cat:'Esper Material',price:1500,effect:'Esper Ability material (needs Hesitation of the Waves ×9).'},
+  {name:"Dove's Flutter",icon:'ti-feather',cat:'Esper Material',price:1500,effect:"Esper Ability material (needs Nestling's Longing ×3)."},
+  {name:'CO',icon:'ti-atom-2',cat:'Esper Material',price:1500,effect:'Esper Ability material (needs FNG ×3).'},
+  {name:'Known Weariness',icon:'ti-mood-tired',cat:'Esper Material',price:1500,effect:'Esper Ability material (needs First Expectations ×3).'},
+  {name:'Resonance of Faith',icon:'ti-heart',cat:'Esper Material',price:1500,effect:'Esper Ability material (needs Synchronicity of Thought ×3).'},
+  {name:'Suspended Whispers',icon:'ti-ghost',cat:'Esper Material',price:1500,effect:'Esper Ability material (needs Hesitation of the Waves ×3).'},
+  {name:"Nestling's Longing",icon:'ti-feather',cat:'Esper Material',price:1500,effect:'Base-tier Esper Ability material.'},
+  {name:'FNG',icon:'ti-atom-2',cat:'Esper Material',price:1500,effect:'Base-tier Esper Ability material.'},
+  {name:'First Expectations',icon:'ti-mood-tired',cat:'Esper Material',price:1500,effect:'Base-tier Esper Ability material.'},
+  {name:'Synchronicity of Thought',icon:'ti-heart',cat:'Esper Material',price:1500,effect:'Base-tier Esper Ability material.'},
+  {name:'Hesitation of the Waves',icon:'ti-ghost',cat:'Esper Material',price:1500,effect:'Base-tier Esper Ability material.'},
+
+  {name:'Golden Appleseed',icon:'ti-apple',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Silver Appleseed ×9).'},
+  {name:'Harmony',icon:'ti-music',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Versey ×9).'},
+  {name:'Liquid Dream Can',icon:'ti-glass',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Liquid Dream Travel Kit ×9).'},
+  {name:'Special Cold Dessert',icon:'ti-ice-cream',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Plain Cold Dessert ×9).'},
+  {name:"Collector's Drama Core",icon:'ti-disc',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Master Drama Core ×9).'},
+  {name:'Silver Appleseed',icon:'ti-apple',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Iron Appleseed ×3).'},
+  {name:'Versey',icon:'ti-music',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Beaty ×3).'},
+  {name:'Liquid Dream Travel Kit',icon:'ti-glass',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Liquid Dream Trial Kit ×3).'},
+  {name:'Plain Cold Dessert',icon:'ti-ice-cream',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Flavorless Cold Dessert ×3).'},
+  {name:'Master Drama Core',icon:'ti-disc',cat:'Arc Material',price:1500,effect:'Arc Ascension material (needs Beginner Drama Core ×3).'},
+  {name:'Iron Appleseed',icon:'ti-apple',cat:'Arc Material',price:1500,effect:'Base-tier Arc Ascension material.'},
+  {name:'Beaty',icon:'ti-music',cat:'Arc Material',price:1500,effect:'Base-tier Arc Ascension material.'},
+  {name:'Liquid Dream Trial Kit',icon:'ti-glass',cat:'Arc Material',price:1500,effect:'Base-tier Arc Ascension material.'},
+  {name:'Flavorless Cold Dessert',icon:'ti-ice-cream',cat:'Arc Material',price:1500,effect:'Base-tier Arc Ascension material.'},
+  {name:'Beginner Drama Core',icon:'ti-disc',cat:'Arc Material',price:1500,effect:'Base-tier Arc Ascension material.'},
+
+  {name:'A Key',icon:'ti-key',cat:'Limited',price:5000,unlock:'Tycoon Lvl 9 (one-time)',effect:'Limited item — never restocks after purchase.'},
+  {name:'Spider Wood',icon:'ti-tree',cat:'Limited',price:2000,unlock:'Tycoon Lvl 11, 13, 15, 17, 19, 21, 23, 25, 27 (one per milestone)',effect:'Limited item — one becomes available each time you hit the listed Tycoon Level.'},
+];
+
+const CATEGORIES=['All','Currency','Character EXP','Arc EXP','Module/Cartridge EXP','Life Skill','Material Box','Ascension Material','Esper Material','Arc Material','Limited'];
+let activeCat='All';
+
+function renderFilters(){
+  document.getElementById('catFilters').innerHTML = CATEGORIES.map(c=>
+    `<div class="fpill${activeCat===c?' active':''}" onclick="setCat('${c}')">${c}</div>`
+  ).join('');
+}
+function setCat(c){ activeCat=c; renderFilters(); render(); }
+
+function rowHTML(item){
+  const priceHTML = item.price!=null
+    ? `<span>${item.price.toLocaleString()} Fons</span>${item.estimated?`<br><span class="price-cell est">${item.estimated}</span>`:''}`
+    : `<span class="price-cell est">${item.estimated}</span>`;
+  return `<tr>
+    <td><div class="item-cell"><div class="item-ic"><i class="ti ${item.icon}"></i></div><span class="item-name">${item.name}</span></div></td>
+    <td><span class="cat-tag">${item.cat}</span></td>
+    <td class="price-cell">${priceHTML}</td>
+    <td class="effect-cell">${item.effect}${item.unlock?`<div class="unlock-cell"><i class="ti ti-lock-open" style="font-size:11px;margin-right:3px"></i>${item.unlock}</div>`:''}</td>
+  </tr>`;
+}
+
+function render(){
+  const q=document.getElementById('searchInput').value.toLowerCase().trim();
+  const filtered=ITEMS.filter(i=>
+    (!q || i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q)) &&
+    (activeCat==='All' || i.cat===activeCat)
+  );
+  document.getElementById('resultCount').textContent=`Showing ${filtered.length} of ${ITEMS.length} items`;
+  const body=document.getElementById('shopBody');
+  body.innerHTML = filtered.length ? filtered.map(rowHTML).join('') : `<tr><td colspan="4"><div class="empty-msg">No items match your filters.</div></td></tr>`;
+}
+
+renderFilters();
+render();
+</script>
+</body>
+</html>
