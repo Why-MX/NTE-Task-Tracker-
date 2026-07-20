@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quest Tracker — Neverness to Everness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+  --gap: clamp(8px, 2vw, 14px);
+}
+
+/* ── Base ── */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+.app{max-width:860px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+/* ── Header ── */
+.header{
+  display:flex;align-items:center;gap:var(--gap);
+  margin-bottom:clamp(1.25rem,4vw,2rem);
+  flex-wrap:wrap;row-gap:10px;
+}
+.logo{
+  width:clamp(40px,8vw,52px);height:clamp(40px,8vw,52px);
+  border-radius:clamp(10px,2vw,14px);
+  background:linear-gradient(135deg,#7B5CF5,#3B2FA0);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 0 24px rgba(123,92,245,.25);
+  overflow:hidden;
+}
+.logo i{font-size:clamp(20px,4vw,26px);color:#fff}
+.header-text{flex:1;min-width:0}
+.header-text h1{font-size:clamp(16px,4vw,22px);font-weight:600;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-text p{font-size:clamp(11px,2.5vw,13px);color:var(--text2);margin-top:2px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.stats-link{
+  display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 11px;color:var(--text2);text-decoration:none;font-size:clamp(11px,2.5vw,12px);
+  transition:all .15s;flex-shrink:0;
+}
+.stats-link:hover{border-color:var(--accent);color:var(--text)}
+.stats-link i{font-size:14px}
+@media(max-width:520px){.stats-link span{display:none}.stats-link{padding:7px 9px}}
+
+/* ── Stats ── */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(6px,2vw,10px);margin-bottom:clamp(1rem,3vw,2rem);
+}
+.stat-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:clamp(10px,3vw,14px) clamp(8px,2vw,12px);text-align:center;
+}
+.stat-num{font-size:clamp(18px,5vw,24px);font-weight:600}
+.stat-num span{font-size:clamp(11px,2.5vw,14px);font-weight:400;color:var(--text3)}
+.stat-lbl{font-size:clamp(9px,2vw,11px);color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.stat-pct{display:block;font-size:clamp(9px,2vw,11px);color:var(--accent);margin-top:2px;font-weight:500}
+@media(max-width:480px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ── Tabs ── */
+.tab-bar{
+  display:flex;gap:4px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;padding:4px;margin-bottom:1.25rem;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
+  cursor:grab;-webkit-user-select:none;user-select:none;
+}
+.tab-bar::-webkit-scrollbar{display:none;height:0;width:0}
+.tab-bar.dragging{cursor:grabbing;scroll-behavior:auto}
+.tab-btn{
+  flex:1;background:none;border:none;padding:clamp(8px,2vw,10px) 6px;
+  font-size:clamp(11px,2.6vw,12.5px);color:var(--text2);cursor:pointer;border-radius:9px;
+  transition:all .15s;font-family:'Inter',sans-serif;white-space:nowrap;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  min-height:40px;-webkit-tap-highlight-color:transparent;
+}
+.tab-btn i{font-size:clamp(13px,3vw,14px)}
+.tab-btn.active{background:var(--accent);color:#fff;font-weight:500}
+.tab-btn:hover:not(.active){background:var(--bg3);color:var(--text)}
+
+/* ── Progress ── */
+.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:clamp(11px,2.5vw,12px);color:var(--text2);margin-bottom:6px}
+.progress-row .pct{color:var(--accent);font-weight:600}
+.progress-wrap{background:var(--bg3);border-radius:999px;height:5px;overflow:hidden;margin-bottom:1.25rem}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#A997FF);transition:width .35s ease}
+.progress-fill.done{background:linear-gradient(90deg,#1D9E75,#5DCAA5)}
+
+/* ── Panel ── */
+.panel{display:none}.panel.active{display:block}
+
+/* ── Tip box ── */
+.tip-box{
+  background:rgba(123,92,245,.08);border-left:3px solid var(--accent);
+  border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:1.25rem;
+  font-size:clamp(11.5px,2.5vw,12.5px);color:var(--text2);line-height:1.65;
+  word-break:break-word;display:flex;gap:8px;align-items:flex-start;
+}
+.tip-box i{color:var(--accent);font-size:15px;margin-top:1px;flex-shrink:0}
+.tip-box b{color:var(--text);font-weight:500}
+
+/* ── Section label ── */
+.section-label{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);
+  margin:0 0 .6rem;padding-left:2px;
+}
+.section-label .cat-count{color:var(--text2);font-weight:500;letter-spacing:normal;text-transform:none;font-size:11px}
+
+/* ── Tasks (quest items) ── */
+.task-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:clamp(8px,2.5vw,10px) clamp(6px,2vw,10px);
+  border-radius:8px;cursor:pointer;transition:background .12s;
+  user-select:none;position:relative;-webkit-tap-highlight-color:transparent;
+  min-height:44px;
+}
+.task-item:hover{background:var(--bg2)}
+@media(hover:none){.delete-btn{opacity:1 !important}}
+.task-item:hover .delete-btn{opacity:1}
+.task-item.done .task-text{text-decoration:line-through;color:var(--text3)}
+.cb{
+  width:clamp(16px,4vw,18px);height:clamp(16px,4vw,18px);
+  border-radius:5px;border:1.5px solid var(--border);background:transparent;
+  flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.task-item.done .cb{background:var(--accent);border-color:var(--accent)}
+.cb i{font-size:11px;color:#fff;display:none}
+.task-item.done .cb i{display:block}
+.task-text{font-size:clamp(13px,3vw,13.5px);color:var(--text);line-height:1.5;flex:1;word-break:break-word}
+.delete-btn{
+  opacity:0;background:none;border:none;cursor:pointer;color:var(--text3);
+  font-size:15px;padding:4px 6px;border-radius:4px;flex-shrink:0;
+  transition:all .12s;line-height:1;
+  min-width:28px;min-height:28px;display:flex;align-items:center;justify-content:center;
+}
+.delete-btn:hover{color:#F0997B;background:rgba(216,90,48,.1)}
+
+.empty-hint{
+  font-size:12px;color:var(--text3);padding:14px 6px;text-align:center;
+  border:1px dashed var(--border);border-radius:8px;line-height:1.6;
+}
+
+/* ── Add quest row ── */
+.add-row{display:flex;gap:6px;margin-top:10px}
+.add-row input{
+  flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:9px 12px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;
+  outline:none;transition:border-color .15s;
+}
+.add-row input:focus{border-color:var(--accent)}
+.add-row input::placeholder{color:var(--text3)}
+.add-row button{
+  background:var(--accent);border:none;border-radius:8px;padding:0 16px;
+  color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;
+  transition:opacity .15s;display:flex;align-items:center;gap:5px;flex-shrink:0;
+}
+.add-row button:hover{opacity:.85}
+
+/* ── panel head w/ reset ── */
+.panel-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.btn-secondary{background:none;border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:11.5px;color:var(--text2);cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.btn-secondary:hover{background:var(--bg3);color:var(--text);border-color:var(--coral,#D85A30)}
+
+/* ── info box ── */
+.info-box{
+  display:flex;gap:10px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:10px;padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.5;margin-top:1.5rem;
+}
+.info-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.info-box a{color:#A997FF;text-decoration:none}
+.info-box a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo"><i class="ti ti-book-2"></i></div>
+    <div class="header-text">
+      <h1>Quest Tracker</h1>
+      <p>Episodes, side, spinoff, guide, bond &amp; daily quests</p>
+    </div>
+    <div class="header-right">
+      <a class="stats-link" href="nte-tracker.html" title="Tracker"><i class="ti ti-layout-dashboard"></i><span>Tracker</span></a>
+      <a class="stats-link" href="nte-bagel-calculator.html" title="Bagel Calculator"><i class="ti ti-coin"></i><span>Bagel</span></a>
+    </div>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <div class="tab-bar" id="tabBar"></div>
+
+  <div id="panels"></div>
+
+  <div class="info-box">
+    <i class="ti ti-info-circle"></i>
+    <div>
+      Main Story, Spinoff, and 17 of 21 Side Quests are seeded from community references
+      (<a href="https://gmtreks.com/nte/main-story" target="_blank" rel="noopener">GameTrek</a>,
+      <a href="https://www.powerpyx.com/nte-neverness-to-everness-walkthrough-all-quests/" target="_blank" rel="noopener">PowerPyx</a>,
+      <a href="https://game8.co/games/Neverness-to-Everness" target="_blank" rel="noopener">Game8</a>). <b>Lost Tales</b> now
+      has 23 confirmed entries pulled from
+      <a href="https://gamewith.net/nte/75467" target="_blank" rel="noopener">GameWith's dedicated Lost Tales database</a> —
+      the actual "hidden quest" system, triggered by picking the Lost Tales result from Blackbird's daily fortune at the
+      Witch's House. <b>Bond</b> is seeded one line per confirmed bondable character (17 total) since each has their own
+      quest series gating Bond Level 3/6/9 — no official quest-by-quest name list exists, so break each character's line
+      into individual quests as you clear them. <b>Daily Quests</b> are described consistently across multiple independent
+      guides as an official tab unlocked after clearing Prologue II — if it's not showing up for you, you likely haven't
+      hit that point yet. <b>Anomaly Commissions</b> (38 Common + 12 High-Risk) and <b>Guide</b> quests are confirmed to
+      exist too, but clean name lists weren't reliably available, so check your in-game Anomagram/Tycoon menus and add
+      them as you go. Everything here is fully editable and saved to this browser only, same as the
+      <a href="https://nte.stardb.gg/quests" target="_blank" rel="noopener">StarDB quest tracker</a> it's modeled after.
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STORE_KEY='nte_quest_tracker';
+
+const CATEGORY_META=[
+  {id:'mainstory', label:'Main Story', icon:'ti-book-2',        tip:'Prologue + Tutorial missions plus the numbered Episodes that carry the main plot. Sources disagree on the exact "Episode" count (5\u20139 depending on whether onboarding missions are counted) \u2014 these 9 are the full main-story chain through the current patch.'},
+  {id:'side',      label:'Side',       icon:'ti-map-pin',       tip:'21 Side Quests confirmed to exist as of v1.0 (PowerPyx, Game8); 17 confirmed names are pre-filled below. Add the last few as you discover them \u2014 some only appear as follow-ups after finishing an earlier one.'},
+  {id:'spinoff',   label:'Spinoff',    icon:'ti-star',          tip:'Character-focused Spinoff quests — complete list for the current patch (4/4).'},
+  {id:'anomaly',   label:'Anomaly',    icon:'ti-alert-hexagon', tip:'38 Common + 12 High-Risk Anomaly Commissions exist, but a clean name-by-name list wasn\u2019t reliably extractable from sources — check your in-game Anomagram menu and add them here as you clear them.'},
+  {id:'losttales', label:'Lost Tales', icon:'ti-ghost',         tip:'The "hidden quest" section: unmarked mini-quests you find by picking the Lost Tales result from Blackbird\u2019s daily fortune at the Witch\u2019s House, then exploring the pinned spot yourself \u2014 they never appear in your normal quest log. 23 are confirmed and pre-filled below (via GameWith\u2019s dedicated Lost Tales database); a few more may still be undiscovered by the community.'},
+  {id:'guide',     label:'Guide',      icon:'ti-compass',       tip:'Confirmed real and tied directly to raising your Tycoon Level \u2014 short, 1-step quests. No official master list of names is published anywhere, so add them here as they show up in your quest log.'},
+  {id:'bond',      label:'Bond',       icon:'ti-heart',         tip:'Every bondable character (17 currently, Aurelia capped at Level 2) has their own dedicated Bond Quest line that gates progress at tiers 3, 6, and 9 \u2014 seeded below one per character. Break each into the individual quests you get as you play, or just check the whole line off once you\u2019ve cleared it.'},
+  {id:'daily',     label:'Daily',      icon:'ti-calendar-event',tip:'Multiple independent guides (GameWith, the game\u2019s own Fandom wiki, TheGamer) describe an official Daily Quests tab, accessed via the Exploration Guide, that only unlocks after you clear Prologue II \u2014 if you haven\u2019t reached that point yet, that\u2019s almost certainly why you\u2019re not seeing it. Log yours here once it appears, and hit Reset once they refresh.'},
+];
+
+const SEED={
+  mainstory:[
+    'Unforeseen Yet Foretold (Prologue)',
+    'Good Business, Better Treasure (Prologue II)',
+    'Good Morning, Hethereau (Tutorial)',
+    'New Commission (Tutorial)',
+    'Legendary Driver (Tutorial)',
+    'Love that Begins with Lies',
+    'Deal? Deal!',
+    'Debt Collector',
+    'Dreamwalk Corridor',
+  ],
+  side:[
+    "Seeing and Believing (Disappearance Incident)",
+    "Transform! Huhehaha! (Flipped Phone Booth?)",
+    "In the Reflection (The Vintage Shop's Mirror)",
+    "Miles Apart (Lights On)",
+    "A Retrograde Poem For You (Collect Cold Air?)",
+    "We! Are! One! (Return)",
+    "The Records Collector (Record Shop Disturbance)",
+    "Hethereau's Rising Star (Taygedo's Distress Message)",
+    "Fluffed Away?! (Fluffy Incident)",
+    "Norms on the Anomaly Express",
+    "Let's Go, Delicious Investigators! (Professional Oddity Language Interpreter)",
+    "No-Name Hospital",
+    "Lonely Player",
+    "Whose Leak Is This?",
+    "Iron Cavalry Assault",
+    "Calling the Lone Home",
+    "Pink Paws Heist",
+  ],
+  spinoff:[
+    'Pawn Moonlight',
+    'Where Worlds Sprout, Fall Unfolds (Baicang)',
+    'Tomato Jelly Rampage: Live Report! (Lacrimosa)',
+    "A Legendary (?) Band's First Page (Akane Rin)",
+  ],
+  anomaly:[],
+  losttales:[
+    'Vehicle Killer (Vehicle Destroyer)',
+    'Anomaly and, Say Cheese (Photo Op with Anomalies)',
+    'Danzaburou Will Never Be Enslaved!',
+    'Multi-Location Check-in Expert',
+    "Pet's Secret Cafeteria",
+    'A Pack of Spicy Sticks Promise',
+    'Fake Car Owner Chronicles',
+    'Next Time For Sure!',
+    'Omnic Crisis...?',
+    'Devoured Melody',
+    'Honest Body, Lying Lips',
+    'Witness Journal',
+    "Broken Machine's Generosity",
+    "The Dart's Fantastic Journey",
+    'Non-Intrusive Documentation',
+    'Hmm! Hmm! Observation Log',
+    'Sprightly Grandfather',
+    "Devil's Shadow",
+    'Talkative Old Man',
+    'World Changer (requires Day Off Arc)',
+    'Anomaly Tracker (requires Skia)',
+    'Gangster Dreams (requires Nanally)',
+    'The Other Side of the Legend (requires Nanally)',
+  ],
+  guide:[],
+  bond:[
+    'Mint — Bond Quest Line',
+    'Nanally — Bond Quest Line',
+    'Adler — Bond Quest Line',
+    'Daffodill — Bond Quest Line',
+    'Hathor — Bond Quest Line',
+    'Jiuyuan — Bond Quest Line',
+    'Baicang — Bond Quest Line',
+    'Fadia — Bond Quest Line',
+    'Edgar — Bond Quest Line',
+    'Skia — Bond Quest Line',
+    'Haniel — Bond Quest Line',
+    'Chiz — Bond Quest Line',
+    'Sakiri — Bond Quest Line',
+    'Aurelia — Bond Quest Line (capped at Level 2)',
+    'Hotori — Bond Quest Line',
+    'Lacrimosa — Bond Quest Line',
+    'Chaos — Bond Quest Line',
+  ],
+  daily:[],
+};
+
+const store={
+  get:(k,def='{}')=>{try{return JSON.parse(localStorage.getItem(k)||def)}catch{return JSON.parse(def)}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+
+let idCounter=1;
+function nextId(){ return 'q'+(idCounter++)+'_'+Date.now().toString(36); }
+
+function buildSeedState(){
+  const cats={};
+  for(const meta of CATEGORY_META){
+    cats[meta.id]=SEED[meta.id].map(name=>({id:nextId(),name,done:false}));
+  }
+  return cats;
+}
+
+let state=store.get(STORE_KEY,'null');
+if(!state || !state.cats){
+  state={cats:buildSeedState(), activeTab: CATEGORY_META[0].id};
+}
+// make sure any newly-added categories in code exist even for returning users
+for(const meta of CATEGORY_META){
+  if(!state.cats[meta.id]) state.cats[meta.id]=[];
+}
+
+function save(){ store.set(STORE_KEY,state); }
+
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+
+function catStats(id){
+  const items=state.cats[id];
+  const done=items.filter(i=>i.done).length;
+  return {done, total:items.length, pct: items.length? done/items.length*100 : 0};
+}
+
+function overallStats(){
+  let done=0,total=0,catsComplete=0;
+  for(const meta of CATEGORY_META){
+    const s=catStats(meta.id);
+    done+=s.done; total+=s.total;
+    if(s.total>0 && s.done===s.total) catsComplete++;
+  }
+  return {done,total,pct: total? done/total*100 : 0, catsComplete};
+}
+
+function renderTabs(){
+  const bar=document.getElementById('tabBar');
+  bar.innerHTML=CATEGORY_META.map(meta=>{
+    const s=catStats(meta.id);
+    const active=state.activeTab===meta.id;
+    return `<button class="tab-btn ${active?'active':''}" data-tab="${meta.id}">
+      <i class="ti ${meta.icon}"></i><span>${meta.label} (${s.done}/${s.total})</span>
+    </button>`;
+  }).join('');
+  bar.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{ state.activeTab=btn.dataset.tab; save(); renderAll(); });
+  });
+}
+
+function renderStats(){
+  const o=overallStats();
+  const grid=document.getElementById('statsGrid');
+  grid.innerHTML=`
+    <div class="stat-card">
+      <div class="stat-num">${o.pct.toFixed(0)}<span>%</span></div>
+      <div class="stat-lbl">Overall</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${o.done}<span>/${o.total}</span></div>
+      <div class="stat-lbl">Completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${o.total-o.done}</div>
+      <div class="stat-lbl">Remaining</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${o.catsComplete}<span>/${CATEGORY_META.length}</span></div>
+      <div class="stat-lbl">Categories Done</div>
+    </div>
+  `;
+}
+
+function renderPanels(){
+  const wrap=document.getElementById('panels');
+  wrap.innerHTML=CATEGORY_META.map(meta=>{
+    const items=state.cats[meta.id];
+    const s=catStats(meta.id);
+    const rows = items.length ? items.map(item=>`
+      <div class="task-item ${item.done?'done':''}" data-cat="${meta.id}" data-id="${item.id}">
+        <div class="cb"><i class="ti ti-check"></i></div>
+        <div class="task-text">${escapeHtml(item.name)}</div>
+        <button class="delete-btn" data-del="${item.id}" data-cat="${meta.id}"><i class="ti ti-trash"></i></button>
+      </div>
+    `).join('') : `<div class="empty-hint">No quests yet — add one below to start tracking ${meta.label.toLowerCase()} quests.</div>`;
+
+    return `
+      <div class="panel ${state.activeTab===meta.id?'active':''}" id="panel-${meta.id}">
+        <div class="tip-box"><i class="ti ti-info-circle"></i><div>${meta.tip}</div></div>
+        <div class="panel-head-row">
+          <div class="section-label">${meta.label}<span class="cat-count">${s.done}/${s.total}</span></div>
+          ${meta.id==='daily' ? `<button class="btn-secondary" data-reset="${meta.id}"><i class="ti ti-refresh"></i>Reset Today</button>` : ''}
+        </div>
+        <div class="progress-wrap"><div class="progress-fill ${s.pct>=100 && s.total>0?'done':''}" style="width:${s.pct}%"></div></div>
+        ${rows}
+        <div class="add-row">
+          <input type="text" placeholder="Add a ${meta.label.toLowerCase()} quest…" data-add-input="${meta.id}">
+          <button data-add-btn="${meta.id}"><i class="ti ti-plus"></i>Add</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  wrap.querySelectorAll('.task-item').forEach(row=>{
+    row.addEventListener('click',e=>{
+      if(e.target.closest('.delete-btn')) return;
+      toggleQuest(row.dataset.cat, row.dataset.id);
+    });
+  });
+  wrap.querySelectorAll('[data-del]').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      deleteQuest(btn.dataset.cat, btn.dataset.del);
+    });
+  });
+  wrap.querySelectorAll('[data-add-btn]').forEach(btn=>{
+    btn.addEventListener('click',()=>addQuest(btn.dataset.addBtn));
+  });
+  wrap.querySelectorAll('[data-add-input]').forEach(input=>{
+    input.addEventListener('keydown',e=>{
+      if(e.key==='Enter') addQuest(input.dataset.addInput);
+    });
+  });
+  wrap.querySelectorAll('[data-reset]').forEach(btn=>{
+    btn.addEventListener('click',()=>resetCategory(btn.dataset.reset));
+  });
+}
+
+function escapeHtml(str){
+  const div=document.createElement('div');
+  div.textContent=str;
+  return div.innerHTML;
+}
+
+function toggleQuest(cat,id){
+  const item=state.cats[cat].find(i=>i.id===id);
+  if(!item) return;
+  item.done=!item.done;
+  save();
+  renderAll();
+}
+
+function deleteQuest(cat,id){
+  state.cats[cat]=state.cats[cat].filter(i=>i.id!==id);
+  save();
+  renderAll();
+}
+
+function addQuest(cat){
+  const input=document.querySelector(`[data-add-input="${cat}"]`);
+  const name=input.value.trim();
+  if(!name) return;
+  state.cats[cat].push({id:nextId(), name, done:false});
+  input.value='';
+  save();
+  renderAll();
+}
+
+function resetCategory(cat){
+  state.cats[cat].forEach(i=>i.done=false);
+  save();
+  renderAll();
+}
+
+function renderAll(){
+  renderTabs();
+  renderStats();
+  renderPanels();
+}
+
+renderAll();
+
+// ── grab-to-scroll for the tab bar (no visible scrollbar, drag with mouse) ──
+(function setupTabDrag(){
+  const bar=document.getElementById('tabBar');
+  let isDown=false, moved=false, startX=0, startScroll=0;
+
+  bar.addEventListener('mousedown', e=>{
+    isDown=true; moved=false;
+    bar.classList.add('dragging');
+    startX=e.pageX; startScroll=bar.scrollLeft;
+  });
+  window.addEventListener('mouseup', ()=>{
+    isDown=false;
+    bar.classList.remove('dragging');
+  });
+  window.addEventListener('mousemove', e=>{
+    if(!isDown) return;
+    const dx=e.pageX-startX;
+    if(Math.abs(dx)>4) moved=true;
+    bar.scrollLeft=startScroll-dx;
+  });
+  // suppress the click that follows a drag so it doesn't accidentally switch tabs
+  bar.addEventListener('click', e=>{
+    if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; }
+  }, true);
+})();
+</script>
+</body>
+</html>
