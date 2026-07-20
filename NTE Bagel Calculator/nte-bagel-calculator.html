@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bagel Calculator — Neverness to Everness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+  --gap: clamp(8px, 2vw, 14px);
+}
+
+/* ── Base ── */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+.app{max-width:860px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+/* ── Header ── */
+.header{
+  display:flex;align-items:center;gap:var(--gap);
+  margin-bottom:clamp(1.25rem,4vw,2rem);
+  flex-wrap:wrap;row-gap:10px;
+}
+.logo{
+  width:clamp(40px,8vw,52px);height:clamp(40px,8vw,52px);
+  border-radius:clamp(10px,2vw,14px);
+  background:linear-gradient(135deg,#D85A30,#7B5CF5);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 0 24px rgba(216,90,48,.25);
+  font-size:clamp(20px,4vw,26px);
+  overflow:hidden;
+}
+.header-text{flex:1;min-width:0}
+.header-text h1{font-size:clamp(16px,4vw,22px);font-weight:600;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-text p{font-size:clamp(11px,2.5vw,13px);color:var(--text2);margin-top:2px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.stats-link{
+  display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 11px;color:var(--text2);text-decoration:none;font-size:clamp(11px,2.5vw,12px);
+  transition:all .15s;flex-shrink:0;
+}
+.stats-link:hover{border-color:var(--accent);color:var(--text)}
+.stats-link i{font-size:14px}
+@media(max-width:520px){.stats-link span{display:none}.stats-link{padding:7px 9px}}
+
+/* ── Stats ── */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(6px,2vw,10px);margin-bottom:clamp(1rem,3vw,2rem);
+}
+.stat-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:clamp(10px,3vw,14px) clamp(8px,2vw,12px);text-align:center;
+}
+.stat-num{font-size:clamp(18px,5vw,24px);font-weight:600}
+.stat-num span{font-size:clamp(11px,2.5vw,14px);font-weight:400;color:var(--text3)}
+.stat-lbl{font-size:clamp(9px,2vw,11px);color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.stat-pct{display:block;font-size:clamp(9px,2vw,11px);color:var(--accent);margin-top:2px;font-weight:500}
+@media(max-width:480px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ── Card / section ── */
+.card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:clamp(14px,3vw,18px);margin-bottom:clamp(1rem,3vw,1.25rem);
+}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.card-head i{font-size:16px;color:var(--accent)}
+.card-title{font-size:14px;font-weight:600}
+.card-sub{font-size:11.5px;color:var(--text3);margin-top:2px}
+
+.section-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:1.25rem 0 .4rem;padding-left:2px}
+.section-label:first-child{margin-top:0}
+
+/* ── badge pills (preset selector) ── */
+.badge-pills{display:flex;gap:6px;flex-wrap:wrap}
+.badge-pill{
+  padding:6px 13px;border-radius:999px;font-size:12px;font-weight:500;
+  cursor:pointer;border:1px solid var(--border);color:var(--text3);
+  background:transparent;transition:all .15s;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.badge-pill:hover{border-color:var(--text3);color:var(--text2)}
+.badge-pill.active-opt{background:rgba(123,92,245,.2);color:#A997FF;border-color:rgba(123,92,245,.5)}
+
+/* ── interaction rows w/ steppers ── */
+.interaction-row{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 4px;border-bottom:1px solid var(--border);
+}
+.interaction-row:last-child{border-bottom:none}
+.interaction-icon{
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  background:var(--bg3);color:var(--text2);
+}
+.interaction-icon.i-view{color:#5DCAA5;background:rgba(29,158,117,.15)}
+.interaction-icon.i-like{color:#F0997B;background:rgba(216,90,48,.15)}
+.interaction-icon.i-comment{color:#A997FF;background:rgba(123,92,245,.15)}
+.interaction-info{flex:1;min-width:0}
+.interaction-name{font-size:13px;color:var(--text)}
+.interaction-cap{font-size:11px;color:var(--text3)}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg3);flex-shrink:0}
+.step-btn{
+  width:30px;height:30px;background:var(--bg2);border:none;color:var(--text2);
+  font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .12s;flex-shrink:0;-webkit-tap-highlight-color:transparent;
+}
+.step-btn:hover{background:var(--accent);color:#fff}
+.step-btn:active{opacity:.7}
+.step-val{
+  width:34px;text-align:center;font-size:13px;font-weight:600;color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ── manual field ── */
+.field{margin-bottom:14px}
+.field-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:6px;display:block}
+.num-wrap{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg3)}
+.num-wrap input[type=number]{
+  border:none;border-radius:0;background:transparent;flex:1;text-align:center;padding:10px 4px;
+  font-size:14px;color:var(--text);font-family:'Inter',sans-serif;outline:none;
+  -moz-appearance:textfield;
+}
+.num-wrap input[type=number]::-webkit-inner-spin-button,
+.num-wrap input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num-step{background:var(--bg2);border:none;border-left:1px solid var(--border);color:var(--text2);font-size:16px;width:36px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.num-step:first-child{border-left:none;border-right:1px solid var(--border)}
+.num-step:hover{background:var(--accent);color:#fff}
+.num-step:active{opacity:.7}
+
+/* ── daily rate readout ── */
+.rate-readout{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;margin-top:12px;
+}
+.rate-readout-label{font-size:12px;color:var(--text2)}
+.rate-readout-val{font-size:20px;font-weight:600;color:var(--accent)}
+.rate-readout-val span{font-size:11px;font-weight:400;color:var(--text3)}
+.cap-note{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--coral,#D85A30);margin-top:8px}
+.cap-note i{font-size:13px;flex-shrink:0}
+
+/* ── goal rows ── */
+.goal-item{padding:12px 4px;border-bottom:1px solid var(--border)}
+.goal-item:last-child{border-bottom:none}
+.goal-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.goal-icon{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+  background:rgba(123,92,245,.15);color:#A997FF;
+}
+.goal-icon.done{background:rgba(29,158,117,.18);color:#5DCAA5}
+.goal-info{flex:1;min-width:0}
+.goal-name{font-size:13.5px;font-weight:500;color:var(--text)}
+.goal-cost{font-size:11.5px;color:var(--text3)}
+.goal-eta{text-align:right;flex-shrink:0}
+.goal-eta-val{font-size:13px;font-weight:600;color:var(--accent)}
+.goal-eta-val.done{color:#5DCAA5}
+.goal-eta-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.goal-progress-wrap{background:var(--bg3);border-radius:999px;height:6px;overflow:hidden}
+.goal-progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#A997FF);transition:width .35s ease}
+.goal-progress-fill.done{background:linear-gradient(90deg,#1D9E75,#5DCAA5)}
+.goal-progress-pct{font-size:10.5px;color:var(--text3);margin-top:4px;text-align:right}
+
+/* ── info / disclaimer box ── */
+.info-box{
+  display:flex;gap:10px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.5;
+}
+.info-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.info-box a{color:#A997FF;text-decoration:none}
+.info-box a:hover{text-decoration:underline}
+
+/* ── reset btn ── */
+.btn-row{display:flex;justify-content:flex-end;margin-top:4px}
+.btn-secondary{background:none;border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;color:var(--text2);cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;display:flex;align-items:center;gap:5px}
+.btn-secondary:hover{background:var(--bg3);color:var(--text);border-color:var(--coral,#D85A30)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo">🥯</div>
+    <div class="header-text">
+      <h1>Bagel Calculator</h1>
+      <p>Praise Jam planner for NTE</p>
+    </div>
+    <div class="header-right">
+      <a class="stats-link" href="nte-tracker.html" title="Back to Tracker"><i class="ti ti-arrow-back-up"></i><span>Tracker</span></a>
+    </div>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <!-- DAILY ROUTINE -->
+  <div class="card">
+    <div class="card-head">
+      <i class="ti ti-flame"></i>
+      <div>
+        <div class="card-title">Daily Interaction Routine</div>
+        <div class="card-sub">Views, likes &amp; comments guarantee Praise Jam regardless of your own posts' performance</div>
+      </div>
+    </div>
+
+    <div class="badge-pills" id="presetPills">
+      <div class="badge-pill" data-preset="casual">Casual (5/3/3 → 2,000/day)</div>
+      <div class="badge-pill" data-preset="custom">Custom</div>
+    </div>
+
+    <div style="margin-top:14px">
+      <div class="interaction-row">
+        <div class="interaction-icon i-view"><i class="ti ti-eye"></i></div>
+        <div class="interaction-info">
+          <div class="interaction-name">Posts viewed</div>
+          <div class="interaction-cap">cap: 5 / day</div>
+        </div>
+        <div class="stepper">
+          <button class="step-btn" onclick="adjustInteraction('views',-1)">−</button>
+          <div class="step-val" id="viewsVal">5</div>
+          <button class="step-btn" onclick="adjustInteraction('views',1)">+</button>
+        </div>
+      </div>
+      <div class="interaction-row">
+        <div class="interaction-icon i-like"><i class="ti ti-heart"></i></div>
+        <div class="interaction-info">
+          <div class="interaction-name">Posts liked</div>
+          <div class="interaction-cap">cap: 3 / day</div>
+        </div>
+        <div class="stepper">
+          <button class="step-btn" onclick="adjustInteraction('likes',-1)">−</button>
+          <div class="step-val" id="likesVal">3</div>
+          <button class="step-btn" onclick="adjustInteraction('likes',1)">+</button>
+        </div>
+      </div>
+      <div class="interaction-row">
+        <div class="interaction-icon i-comment"><i class="ti ti-message-circle"></i></div>
+        <div class="interaction-info">
+          <div class="interaction-name">Comments left</div>
+          <div class="interaction-cap">cap: 3 / day</div>
+        </div>
+        <div class="stepper">
+          <button class="step-btn" onclick="adjustInteraction('comments',-1)">−</button>
+          <div class="step-val" id="commentsVal">3</div>
+          <button class="step-btn" onclick="adjustInteraction('comments',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label class="field-label">Extra daily Praise Jam from your own posts (optional)</label>
+      <div class="num-wrap">
+        <button class="num-step" onclick="adjustExtra(-50)">−</button>
+        <input type="number" id="extraPJ" value="0" min="0" step="10" oninput="recalc()">
+        <button class="num-step" onclick="adjustExtra(50)">+</button>
+      </div>
+    </div>
+
+    <div class="rate-readout">
+      <span class="rate-readout-label">Estimated daily Praise Jam</span>
+      <span class="rate-readout-val" id="dailyRateVal">2,000<span> / day</span></span>
+    </div>
+    <div class="cap-note" id="capNote" style="display:none">
+      <i class="ti ti-alert-triangle"></i>
+      <span>Base interactions alone cap around 2,000/day — extra comes from your own post engagement.</span>
+    </div>
+  </div>
+
+  <!-- BALANCE -->
+  <div class="card">
+    <div class="card-head">
+      <i class="ti ti-coin"></i>
+      <div>
+        <div class="card-title">Praise Jam Balance</div>
+        <div class="card-sub">Your current total, used to project each goal below</div>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label class="field-label">Current Praise Jam</label>
+      <div class="num-wrap">
+        <button class="num-step" onclick="adjustBalance(-500)">−</button>
+        <input type="number" id="currentPJ" value="0" min="0" step="100" oninput="recalc()">
+        <button class="num-step" onclick="adjustBalance(500)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOALS -->
+  <div class="card">
+    <div class="card-head">
+      <i class="ti ti-trophy"></i>
+      <div>
+        <div class="card-title">Goals &amp; ETA</div>
+        <div class="card-sub">Days remaining at your current daily rate</div>
+      </div>
+    </div>
+    <div id="goalsList"></div>
+  </div>
+
+  <div class="info-box">
+    <i class="ti ti-info-circle"></i>
+    <div>
+      Post performance (views/likes/comments/follows/saves on your own posts) feeds a hidden score with
+      diminishing returns that Hotta Studios hasn't published exactly — so this calculator treats it as an
+      optional flat daily bonus rather than guessing at a formula. The daily-interaction numbers (view 5,
+      like 3, comment 3 → ~2,000 Praise Jam) come from community testing and are the reliable, guaranteed part.
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="resetAll()"><i class="ti ti-refresh"></i>Reset</button>
+  </div>
+
+</div>
+
+<script>
+const STORE_KEY='nte_bagel_calc';
+const GOALS=[
+  {id:'event',   name:"What's Baking event",           icon:'ti-gift',        cost:10000},
+  {id:'mats',    name:'Bagel Shop — materials &amp; dice', icon:'ti-dice',   cost:19380},
+  {id:'cosmetic',name:'Bagel Shop — cosmetics only',    icon:'ti-shirt',       cost:36000},
+  {id:'shop',    name:'Bagel Shop — full buyout',       icon:'ti-shopping-cart',cost:55380},
+  {id:'ach',     name:'Long-term achievement',          icon:'ti-medal',       cost:100000},
+];
+
+const store={
+  get:(k,def='{}')=>{try{return JSON.parse(localStorage.getItem(k)||def)}catch{return JSON.parse(def)}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+
+let state=Object.assign({
+  views:5, likes:3, comments:3, extra:0, current:0, preset:'casual'
+}, store.get(STORE_KEY,'{}'));
+
+function save(){ store.set(STORE_KEY,state); }
+
+function calcBaseFromInteractions(v,l,c){
+  // Community-verified guarantee: 5 views + 3 likes + 3 comments -> ~2000 PJ/day cap.
+  // Weighted so each channel contributes proportionally, capped at 2000.
+  const vCap=5,lCap=3,cCap=3;
+  const vw=800,lw=700,cw=500; // relative weight of each guaranteed channel toward the 2000 cap
+  const vScore=Math.min(v,vCap)/vCap*vw;
+  const lScore=Math.min(l,lCap)/lCap*lw;
+  const cScore=Math.min(c,cCap)/cCap*cw;
+  return Math.round(vScore+lScore+cScore);
+}
+
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+
+function renderInteractions(){
+  document.getElementById('viewsVal').textContent=state.views;
+  document.getElementById('likesVal').textContent=state.likes;
+  document.getElementById('commentsVal').textContent=state.comments;
+  document.getElementById('extraPJ').value=state.extra;
+  document.getElementById('currentPJ').value=state.current;
+
+  document.querySelectorAll('#presetPills .badge-pill').forEach(p=>{
+    p.classList.toggle('active-opt', p.dataset.preset===state.preset);
+  });
+}
+
+function recalc(){
+  state.extra=Math.max(0,parseInt(document.getElementById('extraPJ').value)||0);
+  state.current=Math.max(0,parseInt(document.getElementById('currentPJ').value)||0);
+
+  const base=calcBaseFromInteractions(state.views,state.likes,state.comments);
+  const dailyRate=base+state.extra;
+
+  document.getElementById('dailyRateVal').innerHTML=fmt(dailyRate)+'<span> / day</span>';
+  document.getElementById('capNote').style.display = state.extra>0 ? 'flex':'none';
+
+  renderStats(dailyRate);
+  renderGoals(dailyRate);
+  save();
+}
+
+function renderStats(dailyRate){
+  const grid=document.getElementById('statsGrid');
+  const remainingList=GOALS.map(g=>({...g, remain:Math.max(0,g.cost-state.current)}));
+  const nextGoal=remainingList.find(g=>g.remain>0);
+  const doneCount=remainingList.filter(g=>g.remain<=0).length;
+  const daysToNext = nextGoal && dailyRate>0 ? Math.ceil(nextGoal.remain/dailyRate) : (nextGoal? '∞':0);
+
+  grid.innerHTML=`
+    <div class="stat-card">
+      <div class="stat-num">${fmt(state.current)}</div>
+      <div class="stat-lbl">Praise Jam</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${fmt(dailyRate)}</div>
+      <div class="stat-lbl">Per Day</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${nextGoal? daysToNext : '—'}<span>${nextGoal?' d':''}</span></div>
+      <div class="stat-lbl">Next Goal</div>
+      <span class="stat-pct">${nextGoal? nextGoal.name.replace(/&amp;/g,'&') : 'All done'}</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${doneCount}<span>/${GOALS.length}</span></div>
+      <div class="stat-lbl">Goals Met</div>
+    </div>
+  `;
+}
+
+function renderGoals(dailyRate){
+  const list=document.getElementById('goalsList');
+  list.innerHTML=GOALS.map(g=>{
+    const pct=Math.min(100, state.current/g.cost*100);
+    const done=state.current>=g.cost;
+    const remain=Math.max(0,g.cost-state.current);
+    const days = done ? 0 : (dailyRate>0 ? Math.ceil(remain/dailyRate) : null);
+    return `
+      <div class="goal-item">
+        <div class="goal-top">
+          <div class="goal-icon ${done?'done':''}"><i class="ti ${g.icon}"></i></div>
+          <div class="goal-info">
+            <div class="goal-name">${g.name}</div>
+            <div class="goal-cost">${fmt(g.cost)} Praise Jam</div>
+          </div>
+          <div class="goal-eta">
+            <div class="goal-eta-val ${done?'done':''}">${done? '<i class="ti ti-check"></i>' : (days===null? '—' : days+'d')}</div>
+            <div class="goal-eta-lbl">${done?'Complete':'Remaining'}</div>
+          </div>
+        </div>
+        <div class="goal-progress-wrap"><div class="goal-progress-fill ${done?'done':''}" style="width:${pct}%"></div></div>
+        <div class="goal-progress-pct">${pct.toFixed(1)}%</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function adjustInteraction(key,delta){
+  const caps={views:5,likes:3,comments:3};
+  state[key]=Math.max(0, Math.min(caps[key]*4, state[key]+delta)); // allow going beyond cap a bit for flexibility, weighting still clamps to cap internally
+  state.preset='custom';
+  renderInteractions();
+  recalc();
+}
+
+function adjustExtra(delta){
+  const el=document.getElementById('extraPJ');
+  el.value=Math.max(0, (parseInt(el.value)||0)+delta);
+  recalc();
+}
+
+function adjustBalance(delta){
+  const el=document.getElementById('currentPJ');
+  el.value=Math.max(0, (parseInt(el.value)||0)+delta);
+  recalc();
+}
+
+function applyPreset(name){
+  state.preset=name;
+  if(name==='casual'){ state.views=5; state.likes=3; state.comments=3; state.extra=0; document.getElementById('extraPJ').value=0; }
+  renderInteractions();
+  recalc();
+}
+
+function resetAll(){
+  state={views:5,likes:3,comments:3,extra:0,current:0,preset:'casual'};
+  renderInteractions();
+  recalc();
+}
+
+document.getElementById('presetPills').addEventListener('click',e=>{
+  const pill=e.target.closest('.badge-pill');
+  if(!pill) return;
+  applyPreset(pill.dataset.preset);
+});
+
+renderInteractions();
+recalc();
+</script>
+</body>
+</html>
