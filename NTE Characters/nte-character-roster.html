@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character Roster — Neverness to Everness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--radius:10px;
+  --incant:#D85A5A;--psyche:#4E8FE8;--cosmos:#B7B3D6;--chaos:#9B6BE0;--anima:#3BB37E;--lakshana:#D9A93C;
+  --r4-a:#5A1D78;--r4-b:#8B2FA8;--r5-a:#B5721E;--r5-b:#D9962E;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.tip-box,.info-box{-webkit-user-select:text;user-select:text}
+.app{max-width:1000px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+/* header */
+.header{display:flex;align-items:center;gap:14px;margin-bottom:1.5rem;flex-wrap:wrap;row-gap:10px}
+.logo{width:clamp(40px,8vw,52px);height:clamp(40px,8vw,52px);border-radius:clamp(10px,2vw,14px);background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 24px rgba(123,92,245,.25)}
+.logo i{font-size:clamp(20px,4vw,24px);color:#fff}
+.header-text{flex:1;min-width:0}
+.header-text h1{font-size:clamp(16px,4vw,21px);font-weight:700;letter-spacing:-.3px}
+.header-text p{font-size:12px;color:var(--text2);margin-top:2px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.stats-link{display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 11px;color:var(--text2);text-decoration:none;font-size:12px;transition:all .15s}
+.stats-link:hover{border-color:var(--accent);color:var(--text)}
+.stats-link i{font-size:14px}
+@media(max-width:560px){.stats-link span{display:none}.stats-link{padding:7px 9px}}
+
+/* stats */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,2vw,10px);margin-bottom:1.25rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(10px,3vw,14px) clamp(8px,2vw,12px);text-align:center}
+.stat-num{font-size:clamp(18px,5vw,24px);font-weight:700}
+.stat-num span{font-size:clamp(11px,2.5vw,14px);font-weight:400;color:var(--text3)}
+.stat-lbl{font-size:clamp(9px,2vw,11px);color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:480px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* toolbar */
+.toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:180px}
+.search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px}
+.search-input{width:100%;padding:9px 12px 9px 34px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:13px;font-family:inherit}
+.search-input:focus{outline:none;border-color:var(--accent)}
+.filter-select{padding:9px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:12.5px;font-family:inherit;cursor:pointer}
+.filter-select:focus{outline:none;border-color:var(--accent)}
+.toggle-pill{display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;font-size:12.5px;color:var(--text2);cursor:pointer;user-select:none;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.toggle-pill.active{background:rgba(123,92,245,.18);border-color:var(--accent);color:#A997FF}
+.toggle-pill i{font-size:14px}
+
+/* roster grid */
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin-bottom:1.5rem}
+.rcard{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.rcard:hover{transform:translateY(-3px)}
+.rcard.r4{background:linear-gradient(160deg,var(--r4-b),var(--r4-a) 70%)}
+.rcard.r5{background:linear-gradient(160deg,var(--r5-b),var(--r5-a) 70%)}
+.rcard.unowned{filter:grayscale(.85) brightness(.55)}
+.rcard-badges{position:absolute;top:7px;left:7px;right:7px;display:flex;justify-content:space-between;z-index:2}
+.rcard-icon{width:20px;height:20px;border-radius:50%;background:rgba(15,14,23,.65);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.rcard-owned-badge{position:absolute;top:7px;right:7px;width:22px;height:22px;border-radius:50%;background:rgba(15,14,23,.7);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--teal);z-index:3}
+.rcard-owned-badge.off{color:var(--text3)}
+.rcard-avatar{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:rgba(255,255,255,.28);letter-spacing:-1px}
+.rcard-foot{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 8px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent)}
+.rcard-name{color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard-stars{font-size:9px;margin-top:1px;color:#FFE1A8}
+.rcard.r4 .rcard-stars{color:#E4C5F5}
+.rcard-lvl{position:absolute;bottom:7px;right:7px;background:rgba(15,14,23,.75);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:2px 6px;font-size:10px;font-weight:700;color:#fff;z-index:3}
+
+.empty-msg{padding:24px;text-align:center;color:var(--text3);font-size:13px}
+
+/* info box */
+.info-box{display:flex;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.55;margin-top:1.5rem}
+.info-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.info-box a{color:#A997FF;text-decoration:none}
+.info-box a:hover{text-decoration:underline}
+
+/* ── Detail modal ── */
+.detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:clamp(0.75rem,4vw,2.5rem) clamp(0.5rem,3vw,1rem);overflow-y:auto}
+.detail-overlay.active{display:flex}
+.detail-panel{background:#111113;border:1px solid #232329;border-radius:16px;width:100%;max-width:520px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.detail-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(10,10,12,.55);backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:15px;z-index:5}
+.detail-close:hover{background:rgba(0,0,0,.75)}
+.dposter{position:relative;height:130px;overflow:hidden}
+.dposter.r4{background:radial-gradient(circle at 30% 20%,var(--r4-b),var(--r4-a) 75%)}
+.dposter.r5{background:radial-gradient(circle at 30% 20%,var(--r5-b),var(--r5-a) 75%)}
+.dposter-glow{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 70%);top:-60px;right:-40px}
+.dposter-foot{position:absolute;left:18px;right:18px;bottom:14px}
+.dposter-stars{font-size:12px;margin-bottom:3px;letter-spacing:1px}
+.dposter.r4 .dposter-stars{color:#E4C5F5}
+.dposter.r5 .dposter-stars{color:#FFE1A8}
+.dposter-name{font-size:21px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4);letter-spacing:-.3px}
+.dposter-sub{font-size:11.5px;color:rgba(255,255,255,.8);margin-top:2px;font-weight:600;display:flex;align-items:center;gap:6px}
+.detail-body{padding:16px 20px 22px;max-height:70vh;overflow-y:auto}
+
+.owned-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg3,#18181c);border:1px solid var(--border,#232329);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.owned-row-label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.owned-row-label i{font-size:16px;color:var(--accent)}
+.switch{position:relative;width:44px;height:25px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch-track{position:absolute;inset:0;background:#2E2A44;border-radius:999px;cursor:pointer;transition:background .15s}
+.switch-track::before{content:'';position:absolute;width:19px;height:19px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .15s}
+.switch input:checked + .switch-track{background:var(--accent)}
+.switch input:checked + .switch-track::before{transform:translateX(19px)}
+
+.owned-fields{display:none}
+.owned-fields.show{display:block}
+
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.field-grid.g3{grid-template-columns:1fr 1fr 1fr}
+.field{margin-bottom:0}
+.field-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.num-wrap{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg3,#18181c)}
+.num-wrap input[type=number]{border:none;background:transparent;flex:1;min-width:0;text-align:center;padding:9px 2px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;-moz-appearance:textfield}
+.num-wrap input[type=number]::-webkit-inner-spin-button,.num-wrap input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num-step{background:var(--bg2);border:none;color:var(--text2);font-size:15px;width:28px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.num-step:hover{background:var(--accent);color:#fff}
+.select-wrap select{width:100%;padding:9px 10px;background:var(--bg3,#18181c);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12.5px;font-family:inherit;cursor:pointer}
+.select-wrap select:focus{outline:none;border-color:var(--accent)}
+
+.section-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:1.1rem 0 .55rem;padding-left:2px;display:flex;align-items:center;gap:6px}
+.section-label:first-child{margin-top:0}
+
+.dot-row{display:flex;gap:6px;align-items:center}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);background:transparent;cursor:pointer;transition:all .12s;flex-shrink:0}
+.dot.filled{background:var(--accent);border-color:var(--accent)}
+.dot:hover{border-color:var(--accent)}
+
+.tip-box{background:rgba(123,92,245,.08);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:12px;font-size:11.5px;color:var(--text2);line-height:1.6;display:flex;gap:7px;align-items:flex-start}
+.tip-box i{color:var(--accent);font-size:14px;margin-top:1px;flex-shrink:0}
+
+.mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mat-field{background:var(--bg3,#18181c);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.mat-field-label{font-size:10.5px;color:var(--text2);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.mat-field-label i{font-size:12px;color:var(--text3)}
+.mat-field input{width:100%;background:transparent;border:none;color:var(--text);font-size:13px;font-family:inherit;outline:none;-moz-appearance:textfield}
+.mat-field input::-webkit-inner-spin-button,.mat-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+@media(max-width:640px){.field-grid.g3{grid-template-columns:1fr 1fr}.mat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo"><i class="ti ti-users"></i></div>
+    <div class="header-text">
+      <h1>Character Roster</h1>
+      <p>Owned status, levels, skills, arc &amp; awakening tracker</p>
+    </div>
+    <div class="header-right">
+      <a class="stats-link" href="nte-tracker.html" title="Tracker"><i class="ti ti-layout-dashboard"></i><span>Tracker</span></a>
+      <a class="stats-link" href="nte-bagel-calculator.html" title="Bagel Calculator"><i class="ti ti-coin"></i><span>Bagel</span></a>
+      <a class="stats-link" href="nte-quest-tracker.html" title="Quests"><i class="ti ti-book-2"></i><span>Quests</span></a>
+    </div>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <div class="toolbar">
+    <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" id="searchInput" placeholder="Search character or faction…"></div>
+    <select class="filter-select" id="esperFilter"><option value="">Esper: All</option></select>
+    <select class="filter-select" id="arcFilter"><option value="">Arc: All</option></select>
+    <select class="filter-select" id="rarityFilter"><option value="">Rarity: All</option><option value="5">★★★★★</option><option value="4">★★★★</option></select>
+    <div class="toggle-pill" id="ownedOnlyToggle"><i class="ti ti-check"></i><span>Owned only</span></div>
+  </div>
+
+  <div class="roster-grid" id="rosterGrid"></div>
+  <div class="empty-msg" id="emptyMsg" style="display:none">No characters match your filters.</div>
+
+  <div class="info-box">
+    <i class="ti ti-info-circle"></i>
+    <div>
+      Level cap, skill caps, and exact per-level material costs vary by source and keep shifting with patches
+      (some guides say 80, others reference higher caps for newer characters) — rather than guess, this tracker
+      leaves Level, Skill, Life Skill, Arc, Esper Ability, and Awakening as open fields you set yourself, and a
+      manual "materials still needed" section using the real material categories confirmed to exist (Hunter Guides,
+      Beetle Coins, Ascension materials, character-exclusive boss drops, Esper Ability materials, Arc Ascension
+      materials) — fill in whatever your in-game upgrade screen shows as missing. Everything is saved to this
+      browser only.
+    </div>
+  </div>
+
+</div>
+
+<!-- Detail Modal -->
+<div class="detail-overlay" id="detailOverlay" onclick="if(event.target===this) closeDetail()">
+  <div class="detail-panel">
+    <button class="detail-close" onclick="closeDetail()"><i class="ti ti-x"></i></button>
+    <div class="dposter" id="dPoster">
+      <div class="dposter-glow"></div>
+      <div class="dposter-foot">
+        <div class="dposter-stars" id="dStars"></div>
+        <div class="dposter-name" id="dName"></div>
+        <div class="dposter-sub" id="dSub"></div>
+      </div>
+    </div>
+    <div class="detail-body" id="dBody"></div>
+  </div>
+</div>
+
+<script>
+// ─── Esper / Arc visuals (matches character directory) ──────────────────────
+const ESPER_SVG={
+  Anima:'<path d="M12 3c-2.2 3-4.2 6-4.2 9.2A4.2 4.2 0 0 0 12 16.4a4.2 4.2 0 0 0 4.2-4.2C16.2 9 14.2 6 12 3z"/>',
+  Chaos:'<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14.6 5.8A7.5 7.5 0 1 0 14.6 18.2 6 6 0 0 1 14.6 5.8z"/>',
+  Cosmos:'<circle cx="12" cy="12" r="2" /><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21"/><path d="M5.6 5.6l2.3 2.3M16.1 16.1l2.3 2.3M18.4 5.6l-2.3 2.3M7.9 16.1l-2.3 2.3"/></g>',
+  Incantation:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  Lakshana:'<path d="M12 2c0 4-1.3 6.7-3.5 8.5S3 12.9 3 12.9 5.7 13 8.5 14.8 12 20 12 22c0-2 1.3-6.7 3.5-8.5S21 12.9 21 12.9 18.3 12.7 15.5 10.9 12 5 12 2z"/>',
+  Psyche:'<path d="M12 3c1.8 2.6 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-1 .3-1.8.9-2.6.2.9.7 1.4 1.4 1.4-.6-1.9.4-3.7 1.3-6.2z"/>',
+};
+const ARC_SVG={
+  Condensate:'<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10M7 19.5h10"/><path d="M8 4.5c0 3.5 4 5.5 4 7.5s-4 4-4 7.5M16 4.5c0 3.5-4 5.5-4 7.5s4 4 4 7.5"/></g>',
+  Gas:'<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 4a8 8 0 0 1 8 8"/><path d="M12 4a8 8 0 0 0-8 8"/><path d="M4 12a8 8 0 0 0 8 8"/><path d="M20 12a8 8 0 0 1-8 8"/></g><circle cx="12" cy="12" r="1.8"/>',
+  Plasma:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13.2 5.8 8.4 13h3.6l-1 5.2 5-7.4h-3.7z"/>',
+  Liquid:'<path d="M4 12a8 8 0 0 1 8-8 4 4 0 0 1 0 8 4 4 0 0 0 0 8 8 8 0 0 1-8-8z"/>',
+  Solid:'<path d="M12 2.2 20 7v10l-8 4.8L4 17V7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m12 8 4 4-4 4-4-4z"/>',
+};
+function svgIcon(markup,size=14){ return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:block">${markup}</svg>`; }
+const ESPER_META={Incantation:{color:'var(--incant)'},Psyche:{color:'var(--psyche)'},Cosmos:{color:'var(--cosmos)'},Chaos:{color:'var(--chaos)'},Anima:{color:'var(--anima)'},Lakshana:{color:'var(--lakshana)'}};
+const ARC_TYPES=['Condensate','Gas','Plasma','Liquid','Solid'];
+
+// ─── Roster (matches the character directory) ────────────────────────────────
+const CHARACTERS=[
+  {name:"Adler",rarity:4,esper:"Incantation",arc:"Condensate",faction:"Eibon Antique Shop"},
+  {name:"Aurelia",rarity:4,esper:"Psyche",arc:"Plasma",faction:"Tamamochi Street Resident Association"},
+  {name:"Baicang",rarity:5,esper:"Incantation",arc:"Condensate",faction:"Bureau of Anomaly Control"},
+  {name:"Chaos",rarity:5,esper:"Lakshana",arc:"Condensate",faction:"Bureau of Anomaly Control"},
+  {name:"Chiz",rarity:5,esper:"Cosmos",arc:"Gas",faction:"Dvořák Family"},
+  {name:"Daffodill",rarity:5,esper:"Chaos",arc:"Liquid",faction:"Eibon Antique Shop"},
+  {name:"Edgar",rarity:4,esper:"Cosmos",arc:"Liquid",faction:"Eibon Antique Shop"},
+  {name:"Esper Zero",rarity:5,esper:"Cosmos",arc:"Solid",faction:"Eibon Antique Shop"},
+  {name:"Fadia",rarity:5,esper:"Psyche",arc:"Condensate",faction:"Bureau of Anomaly Control"},
+  {name:"Haniel",rarity:4,esper:"Psyche",arc:"Solid",faction:"Sterry Express"},
+  {name:"Hathor",rarity:5,esper:"Lakshana",arc:"Plasma",faction:"Sterry Express"},
+  {name:"Hotori",rarity:5,esper:"Cosmos",arc:"Solid",faction:"Eibon Antique Shop"},
+  {name:"Jiuyuan",rarity:5,esper:"Anima",arc:"Solid",faction:"Sterry Express"},
+  {name:"Lacrimosa",rarity:5,esper:"Chaos",arc:"Liquid",faction:"Bureau of Anomaly Control"},
+  {name:"Mint",rarity:4,esper:"Anima",arc:"Liquid",faction:"Bureau of Anomaly Control"},
+  {name:"Nanally",rarity:5,esper:"Anima",arc:"Plasma",faction:"Eibon Antique Shop"},
+  {name:"Sakiri",rarity:5,esper:"Incantation",arc:"Gas",faction:"Eibon Antique Shop"},
+  {name:"Skia",rarity:4,esper:"Lakshana",arc:"Gas",faction:"Bureau of Anomaly Control"},
+  {name:"Iroi",rarity:5,esper:"Anima",arc:"Liquid",faction:"Bureau of Anomaly Control"},
+  {name:"Shinku",rarity:5,esper:"Cosmos",arc:"Condensate",faction:"Bureau of Anomaly Control"},
+];
+
+const STORE_KEY='nte_char_roster';
+const store={
+  get:(k,def='{}')=>{try{return JSON.parse(localStorage.getItem(k)||def)}catch{return JSON.parse(def)}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+function defaultRecord(c){
+  return {
+    owned:false, level:1, arc:c.arc, arcLevel:1,
+    skillBasic:1, skillSkill:1, skillUltimate:1, skillPassive:1,
+    lifeSkill:1, esperAbility:1, awakening:0,
+    matHunterGuide:0, matBeetleCoin:0, matAscension:0, matBossDrop:0, matEsperMat:0, matArcMat:0,
+    notes:''
+  };
+}
+let data=store.get(STORE_KEY,'{}');
+CHARACTERS.forEach(c=>{ if(!data[c.name]) data[c.name]=defaultRecord(c); });
+function save(){ store.set(STORE_KEY,data); }
+
+function initials(name){ return name.split(' ').map(w=>w[0]).slice(0,2).join(''); }
+
+// ─── Filters ──────────────────────────────────────────────────────────────
+let ownedOnly=false;
+function populateFilters(){
+  const espers=[...new Set(CHARACTERS.map(c=>c.esper))].sort();
+  const arcs=[...new Set(CHARACTERS.map(c=>c.arc))].sort();
+  document.getElementById('esperFilter').innerHTML='<option value="">Esper: All</option>'+espers.map(e=>`<option value="${e}">${e}</option>`).join('');
+  document.getElementById('arcFilter').innerHTML='<option value="">Arc: All</option>'+arcs.map(a=>`<option value="${a}">${a}</option>`).join('');
+}
+
+function cardHTML(c){
+  const rec=data[c.name];
+  const m=ESPER_META[c.esper]||{color:'#fff'};
+  const esperSvg=ESPER_SVG[c.esper]?svgIcon(ESPER_SVG[c.esper],12):'';
+  const arcSvg=ARC_SVG[c.arc]?svgIcon(ARC_SVG[c.arc],12):'';
+  return `<div class="rcard r${c.rarity} ${rec.owned?'':'unowned'}" data-name="${c.name.toLowerCase()}" data-esper="${c.esper}" data-arc="${c.arc}" data-rarity="${c.rarity}" data-faction="${c.faction.toLowerCase()}" data-owned="${rec.owned}" onclick="openDetail('${c.name}')">
+    <div class="rcard-avatar">${initials(c.name)}</div>
+    <div class="rcard-badges">
+      <div class="rcard-icon" style="color:${m.color}">${esperSvg}</div>
+      <div class="rcard-icon">${arcSvg}</div>
+    </div>
+    <div class="rcard-owned-badge ${rec.owned?'':'off'}"><i class="ti ${rec.owned?'ti-check':'ti-lock'}"></i></div>
+    ${rec.owned?`<div class="rcard-lvl">Lv.${rec.level}</div>`:''}
+    <div class="rcard-foot">
+      <div class="rcard-name">${c.name}</div>
+      <div class="rcard-stars">${'★'.repeat(c.rarity)}</div>
+    </div>
+  </div>`;
+}
+
+function renderStats(){
+  const owned=CHARACTERS.filter(c=>data[c.name].owned);
+  const avgLevel = owned.length ? Math.round(owned.reduce((s,c)=>s+(parseInt(data[c.name].level)||0),0)/owned.length) : 0;
+  const avgArc = owned.length ? Math.round(owned.reduce((s,c)=>s+(parseInt(data[c.name].arcLevel)||0),0)/owned.length) : 0;
+  const fiveStarOwned = owned.filter(c=>c.rarity===5).length;
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-num">${owned.length}<span>/${CHARACTERS.length}</span></div><div class="stat-lbl">Owned</div></div>
+    <div class="stat-card"><div class="stat-num">${avgLevel}</div><div class="stat-lbl">Avg Level</div></div>
+    <div class="stat-card"><div class="stat-num">${avgArc}</div><div class="stat-lbl">Avg Arc Lv</div></div>
+    <div class="stat-card"><div class="stat-num">${fiveStarOwned}<span>/${CHARACTERS.filter(c=>c.rarity===5).length}</span></div><div class="stat-lbl">5★ Owned</div></div>
+  `;
+}
+
+function renderRoster(){
+  const q=document.getElementById('searchInput').value.toLowerCase().trim();
+  const esper=document.getElementById('esperFilter').value;
+  const arc=document.getElementById('arcFilter').value;
+  const rarity=document.getElementById('rarityFilter').value;
+
+  const filtered=CHARACTERS.filter(c=>{
+    const rec=data[c.name];
+    const matchesQ=!q || c.name.toLowerCase().includes(q) || c.faction.toLowerCase().includes(q);
+    const matchesEsper=!esper || c.esper===esper;
+    const matchesArc=!arc || c.arc===arc;
+    const matchesRarity=!rarity || String(c.rarity)===rarity;
+    const matchesOwned=!ownedOnly || rec.owned;
+    return matchesQ && matchesEsper && matchesArc && matchesRarity && matchesOwned;
+  });
+
+  document.getElementById('rosterGrid').innerHTML=filtered.map(cardHTML).join('');
+  document.getElementById('emptyMsg').style.display=filtered.length===0?'block':'none';
+  renderStats();
+}
+
+document.getElementById('searchInput').addEventListener('input',renderRoster);
+document.getElementById('esperFilter').addEventListener('change',renderRoster);
+document.getElementById('arcFilter').addEventListener('change',renderRoster);
+document.getElementById('rarityFilter').addEventListener('change',renderRoster);
+document.getElementById('ownedOnlyToggle').addEventListener('click',function(){
+  ownedOnly=!ownedOnly;
+  this.classList.toggle('active',ownedOnly);
+  renderRoster();
+});
+
+// ─── Detail modal ─────────────────────────────────────────────────────────
+let currentChar=null;
+function openDetail(name){
+  currentChar=CHARACTERS.find(c=>c.name===name);
+  const rec=data[name];
+  document.getElementById('dPoster').className='dposter r'+currentChar.rarity;
+  document.getElementById('dStars').textContent='★'.repeat(currentChar.rarity);
+  document.getElementById('dName').textContent=currentChar.name;
+  document.getElementById('dSub').innerHTML=`${svgIcon(ESPER_SVG[currentChar.esper]||'',12)} ${currentChar.esper} · ${currentChar.faction}`;
+  renderDetailBody();
+  document.getElementById('detailOverlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){
+  document.getElementById('detailOverlay').classList.remove('active');
+  document.body.style.overflow='';
+  renderRoster();
+}
+
+function renderDetailBody(){
+  const c=currentChar, rec=data[c.name];
+  const body=document.getElementById('dBody');
+  body.innerHTML=`
+    <div class="owned-row">
+      <div class="owned-row-label"><i class="ti ti-user-check"></i>Owned</div>
+      <label class="switch">
+        <input type="checkbox" id="ownedToggle" ${rec.owned?'checked':''} onchange="setOwned(this.checked)">
+        <span class="switch-track"></span>
+      </label>
+    </div>
+
+    <div class="owned-fields ${rec.owned?'show':''}" id="ownedFields">
+      <div class="section-label"><i class="ti ti-arrow-up-bar"></i>Level</div>
+      <div class="field-grid">
+        <div class="field">
+          <div class="field-label">Character Level</div>
+          <div class="num-wrap">
+            <button class="num-step" onclick="adjustNum('level',-1)">−</button>
+            <input type="number" min="1" id="f_level" value="${rec.level}" oninput="setNum('level',this.value)">
+            <button class="num-step" onclick="adjustNum('level',1)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Life Skill Level</div>
+          <div class="num-wrap">
+            <button class="num-step" onclick="adjustNum('lifeSkill',-1)">−</button>
+            <input type="number" min="1" id="f_lifeSkill" value="${rec.lifeSkill}" oninput="setNum('lifeSkill',this.value)">
+            <button class="num-step" onclick="adjustNum('lifeSkill',1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><i class="ti ti-sword"></i>Skill Levels</div>
+      <div class="field-grid g3">
+        <div class="field">
+          <div class="field-label">Basic ATK</div>
+          <div class="num-wrap"><button class="num-step" onclick="adjustNum('skillBasic',-1)">−</button><input type="number" min="1" id="f_skillBasic" value="${rec.skillBasic}" oninput="setNum('skillBasic',this.value)"><button class="num-step" onclick="adjustNum('skillBasic',1)">+</button></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Skill</div>
+          <div class="num-wrap"><button class="num-step" onclick="adjustNum('skillSkill',-1)">−</button><input type="number" min="1" id="f_skillSkill" value="${rec.skillSkill}" oninput="setNum('skillSkill',this.value)"><button class="num-step" onclick="adjustNum('skillSkill',1)">+</button></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Ultimate</div>
+          <div class="num-wrap"><button class="num-step" onclick="adjustNum('skillUltimate',-1)">−</button><input type="number" min="1" id="f_skillUltimate" value="${rec.skillUltimate}" oninput="setNum('skillUltimate',this.value)"><button class="num-step" onclick="adjustNum('skillUltimate',1)">+</button></div>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <div class="field-label">Passive</div>
+          <div class="num-wrap"><button class="num-step" onclick="adjustNum('skillPassive',-1)">−</button><input type="number" min="1" id="f_skillPassive" value="${rec.skillPassive}" oninput="setNum('skillPassive',this.value)"><button class="num-step" onclick="adjustNum('skillPassive',1)">+</button></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Esper Ability Lv.</div>
+          <div class="num-wrap"><button class="num-step" onclick="adjustNum('esperAbility',-1)">−</button><input type="number" min="1" id="f_esperAbility" value="${rec.esperAbility}" oninput="setNum('esperAbility',this.value)"><button class="num-step" onclick="adjustNum('esperAbility',1)">+</button></div>
+        </div>
+      </div>
+
+      <div class="section-label"><i class="ti ti-hexagon"></i>Arc</div>
+      <div class="field-grid">
+        <div class="field">
+          <div class="field-label">Equipped Arc</div>
+          <div class="select-wrap"><select id="f_arc" onchange="setArc(this.value)">
+            ${ARC_TYPES.map(a=>`<option value="${a}" ${rec.arc===a?'selected':''}>${a}</option>`).join('')}
+          </select></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Arc Level</div>
+          <div class="num-wrap"><button class="num-step" onclick="adjustNum('arcLevel',-1)">−</button><input type="number" min="1" id="f_arcLevel" value="${rec.arcLevel}" oninput="setNum('arcLevel',this.value)"><button class="num-step" onclick="adjustNum('arcLevel',1)">+</button></div>
+        </div>
+      </div>
+
+      <div class="section-label"><i class="ti ti-sparkles"></i>Awakening</div>
+      <div class="dot-row" id="awakeningDots"></div>
+
+      <div class="section-label" style="margin-top:1.3rem"><i class="ti ti-package"></i>Materials Still Needed</div>
+      <div class="tip-box">
+        <i class="ti ti-info-circle"></i>
+        <div>Exact per-level costs vary by character and patch, so these are manual — check your in-game upgrade
+        screen's "missing materials" list and enter the totals here to track your farming.</div>
+      </div>
+      <div class="mat-grid">
+        <div class="mat-field"><div class="mat-field-label"><i class="ti ti-book"></i>Hunter Guides</div><input type="number" min="0" id="f_matHunterGuide" value="${rec.matHunterGuide}" oninput="setNum('matHunterGuide',this.value)"></div>
+        <div class="mat-field"><div class="mat-field-label"><i class="ti ti-coin"></i>Beetle Coins</div><input type="number" min="0" id="f_matBeetleCoin" value="${rec.matBeetleCoin}" oninput="setNum('matBeetleCoin',this.value)"></div>
+        <div class="mat-field"><div class="mat-field-label"><i class="ti ti-stairs-up"></i>Ascension Materials</div><input type="number" min="0" id="f_matAscension" value="${rec.matAscension}" oninput="setNum('matAscension',this.value)"></div>
+        <div class="mat-field"><div class="mat-field-label"><i class="ti ti-skull"></i>Exclusive Boss Drop</div><input type="number" min="0" id="f_matBossDrop" value="${rec.matBossDrop}" oninput="setNum('matBossDrop',this.value)"></div>
+        <div class="mat-field"><div class="mat-field-label"><i class="ti ti-atom"></i>Esper Ability Materials</div><input type="number" min="0" id="f_matEsperMat" value="${rec.matEsperMat}" oninput="setNum('matEsperMat',this.value)"></div>
+        <div class="mat-field"><div class="mat-field-label"><i class="ti ti-hexagon"></i>Arc Ascension Materials</div><input type="number" min="0" id="f_matArcMat" value="${rec.matArcMat}" oninput="setNum('matArcMat',this.value)"></div>
+      </div>
+    </div>
+  `;
+  renderAwakeningDots();
+}
+
+function renderAwakeningDots(){
+  const rec=data[currentChar.name];
+  const wrap=document.getElementById('awakeningDots');
+  if(!wrap) return;
+  let html='';
+  for(let i=1;i<=6;i++){
+    html+=`<div class="dot ${rec.awakening>=i?'filled':''}" onclick="setAwakening(${i})"></div>`;
+  }
+  html+=`<span style="font-size:11.5px;color:var(--text3);margin-left:4px">${rec.awakening}/6</span>`;
+  wrap.innerHTML=html;
+}
+
+function setOwned(val){
+  data[currentChar.name].owned=val;
+  document.getElementById('ownedFields').classList.toggle('show',val);
+  save();
+}
+function setNum(key,val){
+  data[currentChar.name][key]=Math.max(0,parseInt(val)||0);
+  save();
+}
+function adjustNum(key,delta){
+  const rec=data[currentChar.name];
+  const floor = (key==='level'||key==='arcLevel'||key.startsWith('skill')||key==='lifeSkill'||key==='esperAbility') ? 1 : 0;
+  rec[key]=Math.max(floor,(parseInt(rec[key])||0)+delta);
+  const el=document.getElementById('f_'+key);
+  if(el) el.value=rec[key];
+  save();
+}
+function setArc(val){
+  data[currentChar.name].arc=val;
+  save();
+}
+function setAwakening(level){
+  const rec=data[currentChar.name];
+  rec.awakening = rec.awakening===level ? level-1 : level; // click same dot again to reduce by one
+  renderAwakeningDots();
+  save();
+}
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDetail(); });
+
+populateFilters();
+renderRoster();
+</script>
+</body>
+</html>
