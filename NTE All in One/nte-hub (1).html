@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTE Codex — Neverness to Everness Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0c12;
+    --panel:#11141c;
+    --panel-2:#161a24;
+    --line:rgba(233,231,240,0.09);
+    --text:#e9e7f0;
+    --text-dim:#8b8fa3;
+    --text-faint:#565b6e;
+
+    --anima:#5fd6a0;
+    --chaos:#ff4d6d;
+    --cosmos:#5b7fff;
+    --incantation:#9d6bff;
+    --lakshana:#f5b942;
+    --psyche:#4fe0c8;
+
+    --rift: radial-gradient(circle at 50% 50%, rgba(157,107,255,0.55), rgba(91,127,255,0.25) 35%, rgba(10,12,18,0) 70%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--incantation);color:#0a0c12;}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ---------- scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,12,18,0.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:0.02em;}
+  .logo-mark{
+    width:30px;height:30px;border-radius:8px;
+    background:var(--rift), linear-gradient(135deg,#161a24,#0a0c12);
+    position:relative;flex-shrink:0;
+    box-shadow:0 0 18px rgba(157,107,255,0.5);
+  }
+  .logo-sub{color:var(--text-dim);font-weight:400;font-size:0.72rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.05em;}
+  .navlinks{display:flex;gap:2px;list-style:none;}
+  .navlinks a{
+    padding:9px 14px;font-size:0.86rem;color:var(--text-dim);
+    border-radius:6px;transition:color .2s, background .2s;
+    font-weight:500;
+  }
+  .navlinks a:hover{color:var(--text);background:rgba(255,255,255,0.04);}
+  .navlinks a.active{color:var(--incantation);background:rgba(157,107,255,0.1);}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:8px;font-size:1.1rem;cursor:pointer;}
+  @media(max-width:900px){
+    .navlinks{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:rgba(10,12,18,0.98);border-bottom:1px solid var(--line);padding:8px;gap:0;transform:translateY(-130%);transition:transform .3s ease;}
+    .navlinks.open{transform:translateY(0);}
+    .navlinks a{padding:14px 16px;}
+    .menu-btn{display:block;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;
+    padding:120px 24px 80px;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(91,127,255,0.18), transparent 60%),
+      radial-gradient(circle at 20% 85%, rgba(157,107,255,0.14), transparent 50%),
+      radial-gradient(circle at 82% 78%, rgba(255,77,109,0.10), transparent 45%),
+      var(--ink);
+  }
+  .rift-glow{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);
+    width:640px;height:640px;border-radius:50%;
+    background:var(--rift);
+    filter:blur(10px);
+    animation:pulse 6s ease-in-out infinite;
+    z-index:0;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:0.55;transform:translate(-50%,-58%) scale(1);}
+    50%{opacity:0.85;transform:translate(-50%,-58%) scale(1.08);}
+  }
+  .skyline{
+    position:absolute;bottom:0;left:0;right:0;height:38vh;z-index:1;
+    display:flex;align-items:flex-end;justify-content:center;gap:2px;
+    opacity:0.85;mask-image:linear-gradient(to top, black 30%, transparent 95%);
+  }
+  .bldg{background:linear-gradient(180deg,#161a24,#0a0c12);flex-shrink:0;position:relative;border-top:1px solid rgba(255,255,255,0.06);}
+  .bldg::before{content:'';position:absolute;top:6px;left:0;right:0;bottom:0;
+    background-image:repeating-linear-gradient(to bottom, rgba(157,107,255,0.14) 0 2px, transparent 2px 12px);
+    opacity:0.5;}
+  .grid-lines{position:absolute;inset:0;z-index:0;opacity:0.35;
+    background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+  }
+  .hero-content{position:relative;z-index:2;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.12em;
+    color:var(--incantation);text-transform:uppercase;
+    border:1px solid rgba(157,107,255,0.35);border-radius:999px;
+    padding:6px 14px;margin-bottom:28px;background:rgba(157,107,255,0.06);
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--incantation);box-shadow:0 0 8px var(--incantation);animation:blink 2s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,5.4rem);font-weight:700;line-height:0.98;
+    background:linear-gradient(180deg,#ffffff 20%, #b9b4d4 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    letter-spacing:-0.02em;
+  }
+  .hero-cn{
+    font-size:1.1rem;color:var(--text-faint);letter-spacing:0.4em;margin-top:14px;font-family:'JetBrains Mono',monospace;
+  }
+  .hero p.tagline{
+    max-width:560px;margin:26px auto 0;color:var(--text-dim);font-size:1.05rem;
+  }
+  .fact-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:38px;}
+  .pill{
+    font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--text-dim);
+    border:1px solid var(--line);background:rgba(255,255,255,0.02);
+    padding:8px 14px;border-radius:8px;
+  }
+  .pill b{color:var(--text);font-weight:600;}
+  .scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-faint);font-size:0.7rem;
+    font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;}
+  .scroll-cue .line{width:1px;height:30px;background:linear-gradient(var(--incantation),transparent);animation:drop 1.8s infinite;}
+  @keyframes drop{0%{opacity:0;transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0;transform:translateY(10px);}}
+
+  /* ---------- sections ---------- */
+  section{padding:110px 0;position:relative;}
+  .section-head{margin-bottom:52px;max-width:680px;}
+  .section-num{font-family:'JetBrains Mono',monospace;color:var(--incantation);font-size:0.78rem;letter-spacing:0.1em;margin-bottom:12px;display:block;}
+  .section-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:600;margin-bottom:14px;}
+  .section-head p{color:var(--text-dim);font-size:1.02rem;}
+
+  /* ---------- overview ---------- */
+  .overview-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:start;}
+  @media(max-width:860px){.overview-grid{grid-template-columns:1fr;}}
+  .lede{font-size:1.14rem;color:#cfcde0;margin-bottom:20px;}
+  .body-text p{color:var(--text-dim);margin-bottom:16px;}
+  .facts-table{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);}
+  .facts-table .row{display:flex;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--line);font-size:0.9rem;gap:16px;}
+  .facts-table .row:last-child{border-bottom:none;}
+  .facts-table .row span:first-child{color:var(--text-faint);font-family:'JetBrains Mono',monospace;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;}
+  .facts-table .row span:last-child{text-align:right;color:var(--text);font-weight:500;}
+
+  /* ---------- world / feature cards ---------- */
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:860px){.feature-grid{grid-template-columns:1fr;}}
+  .feature-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .feature-card:hover{transform:translateY(-4px);border-color:rgba(157,107,255,0.35);}
+  .feature-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:1.2rem;}
+  .feature-card h3{font-size:1.15rem;margin-bottom:10px;font-weight:600;}
+  .feature-card p{color:var(--text-dim);font-size:0.93rem;}
+
+  /* ---------- gameplay ---------- */
+  .gp-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  @media(max-width:860px){.gp-layout{grid-template-columns:1fr;}}
+  .gp-list{list-style:none;}
+  .gp-list li{
+    display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .gp-list li:last-child{border-bottom:none;}
+  .gp-tag{
+    font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--incantation);
+    background:rgba(157,107,255,0.1);border:1px solid rgba(157,107,255,0.3);
+    padding:4px 9px;border-radius:6px;height:fit-content;white-space:nowrap;
+  }
+  .gp-list strong{display:block;margin-bottom:4px;font-weight:600;}
+  .gp-list span.desc{color:var(--text-dim);font-size:0.9rem;}
+
+  .arc-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;}
+  .arc-panel h3{font-size:1.05rem;margin-bottom:6px;}
+  .arc-panel > p{color:var(--text-dim);font-size:0.88rem;margin-bottom:22px;}
+  .arc-chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .arc-chip{
+    flex:1 1 calc(33.333% - 10px);min-width:130px;
+    border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;
+    background:rgba(255,255,255,0.015);
+  }
+  .arc-chip .sw{width:20px;height:20px;border-radius:6px;margin:0 auto 10px;}
+  .arc-chip span{display:block;font-size:0.82rem;font-weight:600;}
+
+  /* ---------- characters ---------- */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;align-items:center;}
+  .filter-group{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip-btn{
+    font-family:'JetBrains Mono',monospace;font-size:0.74rem;
+    border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+    padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .2s;
+  }
+  .chip-btn:hover{color:var(--text);}
+  .chip-btn.active{color:#0a0c12;border-color:transparent;font-weight:700;}
+  .search-input{
+    margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+    min-width:190px;
+  }
+  .search-input:focus{outline:none;border-color:var(--incantation);}
+  .char-count{color:var(--text-faint);font-size:0.82rem;margin-bottom:20px;font-family:'JetBrains Mono',monospace;}
+  .char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
+  .char-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 16px;
+    cursor:pointer;transition:transform .25s ease, border-color .25s ease;position:relative;overflow:hidden;
+  }
+  .char-card:hover{transform:translateY(-3px);}
+  .char-card .glow{
+    position:absolute;top:-30%;right:-30%;width:90px;height:90px;border-radius:50%;
+    background:var(--el-color,var(--incantation));opacity:0.13;filter:blur(20px);
+  }
+  .char-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.02rem;margin-bottom:10px;position:relative;}
+  .char-badges{display:flex;flex-wrap:wrap;gap:6px;position:relative;}
+  .char-badge{
+    font-family:'JetBrains Mono',monospace;font-size:0.66rem;padding:3px 8px;border-radius:5px;
+    background:rgba(255,255,255,0.05);color:var(--text-dim);
+  }
+  .char-badge.el{color:var(--el-color,var(--incantation));background:color-mix(in srgb, var(--el-color,var(--incantation)) 15%, transparent);}
+  .no-results{color:var(--text-faint);padding:40px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.85rem;}
+
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);}
+  .legend-item{display:flex;align-items:center;gap:7px;font-size:0.78rem;color:var(--text-dim);}
+  .legend-dot{width:9px;height:9px;border-radius:50%;}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;padding-left:32px;}
+  .timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--incantation),var(--cosmos),transparent);}
+  .t-item{position:relative;padding-bottom:38px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:'';position:absolute;left:-32px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--ink);border:2px solid var(--incantation);
+  }
+  .t-date{font-family:'JetBrains Mono',monospace;color:var(--incantation);font-size:0.78rem;margin-bottom:6px;display:block;}
+  .t-item h4{font-size:1.05rem;margin-bottom:6px;font-weight:600;}
+  .t-item p{color:var(--text-dim);font-size:0.92rem;}
+
+  /* ---------- platforms ---------- */
+  .plat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media(max-width:760px){.plat-grid{grid-template-columns:repeat(2,1fr);}}
+  .plat-card{
+    border:1px solid var(--line);border-radius:12px;padding:20px 16px;text-align:center;background:var(--panel);
+  }
+  .plat-card .ic{font-size:1.4rem;margin-bottom:10px;}
+  .plat-card span{font-size:0.85rem;font-weight:500;}
+  .stat-strip{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--panel);}
+  .stat{flex:1;min-width:150px;}
+  .stat b{display:block;font-size:1.9rem;font-family:'Space Grotesk',sans-serif;color:var(--text);}
+  .stat span{color:var(--text-faint);font-size:0.78rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.05em;}
+
+  /* ---------- note / controversy ---------- */
+  .note-box{
+    border:1px solid rgba(255,77,109,0.3);background:rgba(255,77,109,0.05);
+    border-radius:14px;padding:26px 28px;
+  }
+  .note-box h3{color:#ff8299;font-size:1rem;margin-bottom:10px;}
+  .note-box p{color:var(--text-dim);font-size:0.93rem;}
+
+  /* ---------- tools ---------- */
+  .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:900px){.tools-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.tools-grid{grid-template-columns:1fr;}}
+  .tool-card{
+    display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:24px;position:relative;overflow:hidden;transition:transform .25s ease, border-color .25s ease;
+    color:inherit;
+  }
+  .tool-card:hover{transform:translateY(-4px);border-color:rgba(157,107,255,0.35);}
+  .tool-icon{
+    width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:1.05rem;margin-bottom:16px;background:color-mix(in srgb, var(--tool-color,var(--incantation)) 16%, transparent);
+    color:var(--tool-color,var(--incantation));
+  }
+  .tool-card h3{font-size:1.02rem;font-weight:600;margin-bottom:8px;color:var(--text);}
+  .tool-card p{color:var(--text-dim);font-size:0.85rem;}
+  .tool-cat{
+    display:inline-block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:0.66rem;
+    letter-spacing:0.06em;text-transform:uppercase;color:var(--text-faint);
+  }
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:48px 0 60px;color:var(--text-faint);font-size:0.82rem;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  footer a.src{color:var(--text-dim);text-decoration:underline;text-underline-offset:3px;}
+  footer a.src:hover{color:var(--incantation);}
+
+  /* ---------- modal ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(6,7,11,0.75);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;z-index:200;
+    opacity:0;pointer-events:none;transition:opacity .25s ease;padding:20px;
+  }
+  .modal-backdrop.show{opacity:1;pointer-events:auto;}
+  .modal{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:18px;padding:32px;
+    max-width:380px;width:100%;position:relative;transform:translateY(12px);transition:transform .25s ease;
+  }
+  .modal-backdrop.show .modal{transform:translateY(0);}
+  .modal .top-bar{height:4px;border-radius:4px;margin:-32px -32px 24px;background:var(--el-color,var(--incantation));}
+  .modal h3{font-size:1.5rem;margin-bottom:14px;}
+  .modal-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:0.88rem;}
+  .modal-row:last-of-type{border-bottom:none;}
+  .modal-row span:first-child{color:var(--text-faint);font-family:'JetBrains Mono',monospace;font-size:0.75rem;text-transform:uppercase;}
+  .modal-close{
+    position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.06);border:none;color:var(--text);
+    width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="logo-mark"></span>NTE CODEX <span class="logo-sub">/ FAN HUB</span></div>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#world">World</a></li>
+      <li><a href="#gameplay">Gameplay</a></li>
+      <li><a href="#characters">Characters</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#release">Release</a></li>
+      <li><a href="#tools">Tools</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="rift-glow"></div>
+  <div class="skyline" id="skyline"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="dot"></span>Anomaly detected — Hethereau sector</div>
+    <h1>NEVERNESS<br>TO EVERNESS</h1>
+    <div class="hero-cn">异 环 · YÌ HUÁN</div>
+    <p class="tagline">An open-world supernatural action RPG where a modern city and its hidden anomalies collide. Explore Hethereau as an Appraiser, recruit Esper companions, and pull back the layers of a city that isn't what it seems.</p>
+    <div class="fact-pills">
+      <div class="pill">Developer <b>Hotta Studio</b></div>
+      <div class="pill">Engine <b>Unreal Engine 5</b></div>
+      <div class="pill">Genre <b>Action RPG · Gacha</b></div>
+      <div class="pill">Launched <b>Apr 23–29, 2026</b></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<main class="wrap">
+
+  <section id="overview">
+    <div class="section-head reveal">
+      <span class="section-num">01 / OVERVIEW</span>
+      <h2>What is NTE?</h2>
+      <p>The essentials, at a glance.</p>
+    </div>
+    <div class="overview-grid">
+      <div class="body-text reveal">
+        <p class="lede">Neverness to Everness (NTE) is an open-world, third-person action RPG built in Unreal Engine 5 by Hotta Studio, the Suzhou-based team behind Tower of Fantasy.</p>
+        <p>Players control a customizable Appraiser who runs, sprints, climbs, swims and drives through Hethereau, a fictional Japanese-inspired metropolis where everyday city life sits alongside supernatural "anomalies." Movement abilities beyond sprinting draw from a regenerating stamina bar, keeping traversal grounded even as the world gets stranger.</p>
+        <p>Along the way, the Appraiser recruits a rotating cast of companions, each wielding a distinct Esper ability. These companions aren't just combat tools — their personal stories gradually reveal how the anomalies are reshaping different corners of the city.</p>
+        <p>The project grew out of Hotta Studio's experience building Mirroria, the cyberpunk city in Tower of Fantasy. Positive player response to that urban environment pushed the studio to build a full open world around the concept, completing NTE in under two years.</p>
+      </div>
+      <div class="facts-table reveal">
+        <div class="row"><span>Developer</span><span>Hotta Studio</span></div>
+        <div class="row"><span>Publisher</span><span>Perfect World Games</span></div>
+        <div class="row"><span>Director</span><span>Kee Zhang</span></div>
+        <div class="row"><span>Producer</span><span>Yang Lei</span></div>
+        <div class="row"><span>Engine</span><span>Unreal Engine 5</span></div>
+        <div class="row"><span>Genres</span><span>Action RPG, Gacha, Hack &amp; Slash</span></div>
+        <div class="row"><span>Modes</span><span>Single-player &amp; Multiplayer</span></div>
+        <div class="row"><span>Camera</span><span>3rd-person</span></div>
+        <div class="row"><span>Platforms</span><span>PC, Mobile, PS5</span></div>
+        <div class="row"><span>CN Release</span><span>Apr 23, 2026</span></div>
+        <div class="row"><span>Worldwide Release</span><span>Apr 29, 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="section-head reveal">
+      <span class="section-num">02 / THE WORLD</span>
+      <h2>Hethereau</h2>
+      <p>A city built on the fault line between the ordinary and the anomalous.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(157,107,255,0.12);color:var(--incantation);">◈</div>
+        <h3>The City</h3>
+        <p>Hethereau is a dense, fictional metropolis drawing visual inspiration from megacities like Tokyo and Seoul — billboards, skyscrapers, and street-level life layered with something stranger just beneath the surface.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(255,77,109,0.12);color:var(--chaos);">⚠</div>
+        <h3>Anomalies</h3>
+        <p>Supernatural manifestations ranging from minor disturbances to genuinely dangerous phenomena, appearing across the city and disrupting the lives of everyday residents.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(79,224,200,0.12);color:var(--psyche);">✧</div>
+        <h3>Espers</h3>
+        <p>Individuals — including the companions you recruit — who wield unique supernatural abilities used to investigate, contain, or neutralize anomalies out in the field.</p>
+      </div>
+    </div>
+    <div class="body-text reveal" style="margin-top:32px;max-width:720px;">
+      <p>As the player-controlled Appraiser, your job is to investigate anomalies directly, using your own Esper ability alongside your companions'. Every investigation peels back another layer of the mystery running underneath Hethereau — how the anomalies started, why they cluster where they do, and what they mean for the people living around them.</p>
+    </div>
+  </section>
+
+  <section id="gameplay">
+    <div class="section-head reveal">
+      <span class="section-num">03 / GAMEPLAY</span>
+      <h2>How you play</h2>
+      <p>Traversal, combat, and the Arc system that ties builds together.</p>
+    </div>
+    <div class="gp-layout">
+      <ul class="gp-list reveal">
+        <li><span class="gp-tag">MOVE</span><div><strong>Open-world traversal</strong><span class="desc">Run, sprint, jump, climb and swim freely through the city; non-sprint movement draws from a regenerating stamina bar.</span></div></li>
+        <li><span class="gp-tag">DRIVE</span><div><strong>Vehicles</strong><span class="desc">Drive customizable, upgradeable vehicles around Hethereau as an alternate way to cover ground and express your style.</span></div></li>
+        <li><span class="gp-tag">FIGHT</span><div><strong>Esper combat</strong><span class="desc">Each recruitable character brings a distinct Esper Ability; abilities are built to synergize with your active party.</span></div></li>
+        <li><span class="gp-tag">BUILD</span><div><strong>Property &amp; upgrades</strong><span class="desc">Beyond combat, invest in vehicle customization and other upgrade systems to build out your presence in the city.</span></div></li>
+        <li><span class="gp-tag">TEAM</span><div><strong>Companion roster</strong><span class="desc">Recruit a rotating cast of companions whose personal arcs and abilities open up new ways to tackle anomalies.</span></div></li>
+      </ul>
+      <div class="arc-panel reveal">
+        <h3>The Arc system</h3>
+        <p>Characters and builds are organized around five phase-of-matter "Arcs" — a thematic framework the community uses when comparing kits and teams.</p>
+        <div class="arc-chips">
+          <div class="arc-chip"><div class="sw" style="background:#9ca6b8;"></div><span>Solid</span></div>
+          <div class="arc-chip"><div class="sw" style="background:#7fd6e0;"></div><span>Gas</span></div>
+          <div class="arc-chip"><div class="sw" style="background:#5b7fff;"></div><span>Liquid</span></div>
+          <div class="arc-chip"><div class="sw" style="background:#ff8a5c;"></div><span>Plasma</span></div>
+          <div class="arc-chip"><div class="sw" style="background:#9d6bff;"></div><span>Synthesis</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="characters">
+    <div class="section-head reveal">
+      <span class="section-num">04 / ROSTER</span>
+      <h2>Characters</h2>
+      <p>22 recruitable Espers, filterable by element and combat role.</p>
+    </div>
+
+    <div class="filter-bar reveal">
+      <div class="filter-group" id="elFilters"></div>
+      <div class="filter-group" id="roleFilters"></div>
+      <input class="search-input" id="searchBox" type="text" placeholder="⌕ search a name…">
+    </div>
+    <div class="char-count reveal" id="charCount"></div>
+    <div class="char-grid reveal" id="charGrid"></div>
+    <div class="no-results" id="noResults" style="display:none;">No Espers match those filters.</div>
+
+    <div class="legend reveal">
+      <div class="legend-item"><span class="legend-dot" style="background:var(--anima);"></span>Anima</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--chaos);"></span>Chaos</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--cosmos);"></span>Cosmos</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--incantation);"></span>Incantation</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--lakshana);"></span>Lakshana</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--psyche);"></span>Psyche</div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="section-head reveal">
+      <span class="section-num">05 / DEVELOPMENT</span>
+      <h2>Road to launch</h2>
+      <p>From reveal trailer to worldwide release.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <span class="t-date">JUL 16, 2024</span>
+        <h4>Official announcement</h4>
+        <p>NTE is revealed via a promotional trailer, immediately drawing comparisons to Genshin Impact's exploration and GTA's open-world city life.</p>
+      </div>
+      <div class="t-item reveal">
+        <span class="t-date">NOV 2024</span>
+        <h4>First closed beta (China)</h4>
+        <p>The first closed beta test runs in China, giving an early look at features and lore.</p>
+      </div>
+      <div class="t-item reveal">
+        <span class="t-date">JUL 2025</span>
+        <h4>Global closed beta</h4>
+        <p>The first beta open to a worldwide audience follows on PC.</p>
+      </div>
+      <div class="t-item reveal">
+        <span class="t-date">FEB 2026</span>
+        <h4>Second global closed beta</h4>
+        <p>A final global closed beta test rolls out with further improvements ahead of launch.</p>
+      </div>
+      <div class="t-item reveal">
+        <span class="t-date">APR 23–29, 2026</span>
+        <h4>Launch — China, then worldwide</h4>
+        <p>NTE launches in China on April 23, followed by a worldwide release on April 29 across mobile, PC, and PS5.</p>
+      </div>
+      <div class="t-item reveal">
+        <span class="t-date">JUL 2026</span>
+        <h4>Steam, Epic Games Store &amp; Samsung Galaxy Store</h4>
+        <p>NTE arrives on additional storefronts, widening access beyond the original launch platforms.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="release">
+    <div class="section-head reveal">
+      <span class="section-num">06 / RELEASE &amp; PLATFORMS</span>
+      <h2>Where to play</h2>
+      <p>NTE is free-to-play across mobile, PC and console.</p>
+    </div>
+    <div class="plat-grid reveal">
+      <div class="plat-card"><div class="ic">📱</div><span>Android</span></div>
+      <div class="plat-card"><div class="ic">📱</div><span>iOS</span></div>
+      <div class="plat-card"><div class="ic">🖥️</div><span>Windows</span></div>
+      <div class="plat-card"><div class="ic">🖥️</div><span>macOS</span></div>
+      <div class="plat-card"><div class="ic">🎮</div><span>PlayStation 5</span></div>
+      <div class="plat-card"><div class="ic">🌀</div><span>Steam</span></div>
+      <div class="plat-card"><div class="ic">🎯</div><span>Epic Games Store</span></div>
+      <div class="plat-card"><div class="ic">🔷</div><span>Samsung Galaxy Store</span></div>
+    </div>
+    <div class="stat-strip reveal">
+      <div class="stat"><b>¥100M+</b><span>Global revenue on launch day</span></div>
+      <div class="stat"><b>2</b><span>Global closed betas held</span></div>
+      <div class="stat"><b>22</b><span>Recruitable Espers at launch</span></div>
+      <div class="stat"><b>6</b><span>Elemental affinities</span></div>
+    </div>
+
+    <div class="note-box reveal" style="margin-top:44px;">
+      <h3>⚠ On the AI-art discussion</h3>
+      <p>Shortly after launch, players raised concerns that NTE used AI-generated art and video in some assets. VTuber Ironmouse, who had produced sponsored content for the game, ended her partnership afterward, saying she had been told no generative-AI assets would be used. Hotta Studio responded via NTE's official account, stating that AI-assisted tools were limited to a small number of background and environmental assets, and were not used for characters or story content.</p>
+    </div>
+  </section>
+
+</main>
+
+<section id="tools" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-num">07 / COMMUNITY TOOLS</span>
+    <h2>Player tools</h2>
+    <p>A set of trackers and reference sheets for running your own NTE account — pity, quests, shops, furniture and more. All data stays local in your browser.</p>
+  </div>
+  <div class="tools-grid reveal">
+    <a class="tool-card" href="dashboard.html" style="--tool-color:var(--cosmos);"><div class="tool-icon">▦</div><h3>Dashboard</h3><p>Central overview linking out to every tracker below.</p><span class="tool-cat">Utility</span></a>
+    <a class="tool-card" href="pulltracker.html" style="--tool-color:var(--chaos);"><div class="tool-icon">🎲</div><h3>Pull Tracker</h3><p>Scarborough Fair pity tracking, modeled on the real dice-board mechanics.</p><span class="tool-cat">Tracker</span></a>
+    <a class="tool-card" href="statistics.html" style="--tool-color:var(--psyche);"><div class="tool-icon">📊</div><h3>Statistics</h3><p>Auto-generated stats pulled from your own tracker data.</p><span class="tool-cat">Utility</span></a>
+    <a class="tool-card" href="nte-character-roster.html" style="--tool-color:var(--incantation);"><div class="tool-icon">◆</div><h3>Character Roster</h3><p>Owned status, levels, skills, Arc and awakening tracking per Esper.</p><span class="tool-cat">Tracker</span></a>
+    <a class="tool-card" href="characters.html" style="--tool-color:var(--incantation);"><div class="tool-icon">👤</div><h3>Character Directory</h3><p>Every released and upcoming character in one browsable directory.</p><span class="tool-cat">Reference</span></a>
+    <a class="tool-card" href="nte-tracker.html" style="--tool-color:var(--incantation);"><div class="tool-icon">☑</div><h3>Task Tracker</h3><p>Daily, weekly and monthly to-dos so nothing falls off your list.</p><span class="tool-cat">Tracker</span></a>
+    <a class="tool-card" href="nte-quest-tracker.html" style="--tool-color:var(--anima);"><div class="tool-icon">✓</div><h3>Quest Tracker</h3><p>Episodes, side quests, spinoffs, guide and bond quests, all in one place.</p><span class="tool-cat">Tracker</span></a>
+    <a class="tool-card" href="nte-event-calendar.html" style="--tool-color:var(--cosmos);"><div class="tool-icon">📅</div><h3>Event Calendar</h3><p>See what's running now and what's coming up next.</p><span class="tool-cat">Reference</span></a>
+    <a class="tool-card" href="nte-event-guide.html" style="--tool-color:var(--cosmos);"><div class="tool-icon">📖</div><h3>Event Guide</h3><p>A full reference of every event, banner and game system.</p><span class="tool-cat">Reference</span></a>
+    <a class="tool-card" href="nte-shop-management.html" style="--tool-color:var(--chaos);"><div class="tool-icon">🏪</div><h3>Shop Management</h3><p>The Cafe by Origen — a City Tycoon business tracker.</p><span class="tool-cat">Tracker</span></a>
+    <a class="tool-card" href="nte-fair-exchange.html" style="--tool-color:var(--lakshana);"><div class="tool-icon">⇄</div><h3>Fair Exchange</h3><p>Full shop list with prices and purchase priorities.</p><span class="tool-cat">Economy</span></a>
+    <a class="tool-card" href="nte-hunter-exchange.html" style="--tool-color:var(--lakshana);"><div class="tool-icon">⇄</div><h3>Hunter Exchange</h3><p>Full shop list with prices and purchase priorities.</p><span class="tool-cat">Economy</span></a>
+    <a class="tool-card" href="nte-bagel-calculator.html" style="--tool-color:var(--lakshana);"><div class="tool-icon">○</div><h3>Bagel Calculator</h3><p>A Praise Jam planner for working out your bagel needs.</p><span class="tool-cat">Utility</span></a>
+    <a class="tool-card" href="nte-items.html" style="--tool-color:var(--psyche);"><div class="tool-icon">▤</div><h3>Item Database</h3><p>Browse materials and items with their sources and uses.</p><span class="tool-cat">Reference</span></a>
+    <a class="tool-card" href="nte-furniture-collection.html" style="--tool-color:var(--anima);"><div class="tool-icon">🪑</div><h3>Furniture Collection</h3><p>Track your housing furniture collection at a glance.</p><span class="tool-cat">Reference</span></a>
+    <a class="tool-card" href="nte-anomaly-furniture.html" style="--tool-color:var(--anima);"><div class="tool-icon">🛋</div><h3>Anomaly Furniture Guide</h3><p>A reference guide to anomaly-sourced furniture pieces.</p><span class="tool-cat">Reference</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <div class="logo" style="margin-bottom:10px;"><span class="logo-mark" style="width:22px;height:22px;"></span>NTE CODEX</div>
+      <p>An unofficial fan-made reference hub. Not affiliated with Hotta Studio or Perfect World Games.</p>
+    </div>
+    <div>
+      <p>Built from public sources including Wikipedia, the official NTE site, and community references such as Prydwen.gg.</p>
+      <p style="margin-top:8px;">All game names, characters and imagery are property of their respective owners.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="top-bar" id="modalTopBar"></div>
+    <h3 id="modalName"></h3>
+    <div class="modal-row"><span>Element</span><span id="modalElement"></span></div>
+    <div class="modal-row"><span>Role</span><span id="modalRole"></span></div>
+  </div>
+</div>
+
+<script>
+  // ---------------- data ----------------
+  const ELEMENT_COLORS = {
+    Anima: '#5fd6a0', Chaos: '#ff4d6d', Cosmos: '#5b7fff',
+    Incantation: '#9d6bff', Lakshana: '#f5b942', Psyche: '#4fe0c8'
+  };
+
+  const CHARACTERS = [
+    {name:'Adler', element:'Incantation', role:'Survival'},
+    {name:'Aurelia', element:'Psyche', role:'Damage'},
+    {name:'Baicang', element:'Incantation', role:'Damage'},
+    {name:'Chaos', element:'Lakshana', role:'Damage'},
+    {name:'Chiz', element:'Cosmos', role:'Damage'},
+    {name:'Daffodill', element:'Chaos', role:'Damage'},
+    {name:'Edgar', element:'Cosmos', role:'Survival'},
+    {name:'Fadia', element:'Psyche', role:'Survival'},
+    {name:'Haniel', element:'Psyche', role:'Buff'},
+    {name:'Hathor', element:'Lakshana', role:'Damage'},
+    {name:'Hotori', element:'Cosmos', role:'Buff'},
+    {name:'Iroi', element:'Anima', role:'Survival'},
+    {name:'Jiuyuan', element:'Anima', role:'Damage'},
+    {name:'Lacrimosa', element:'Chaos', role:'Damage'},
+    {name:'Linko', element:'Anima', role:'TBA'},
+    {name:'Mint', element:'Anima', role:'Damage'},
+    {name:'Nanally', element:'Anima', role:'Damage'},
+    {name:'Sakiri', element:'Incantation', role:'Buff'},
+    {name:'Shinku', element:'Cosmos', role:'Damage'},
+    {name:'Skia', element:'Lakshana', role:'Damage'},
+    {name:'Zankou', element:'Incantation', role:'TBA'},
+    {name:'Zero', element:'Cosmos', role:'Damage'},
+  ];
+
+  const ELEMENTS = ['Anima','Chaos','Cosmos','Incantation','Lakshana','Psyche'];
+  const ROLES = ['Damage','Survival','Buff','TBA'];
+
+  let activeElements = new Set();
+  let activeRoles = new Set();
+  let searchTerm = '';
+
+  // ---------------- build filter chips ----------------
+  const elFilterWrap = document.getElementById('elFilters');
+  ELEMENTS.forEach(el=>{
+    const b = document.createElement('button');
+    b.className = 'chip-btn';
+    b.textContent = el;
+    b.style.setProperty('--chip-color', ELEMENT_COLORS[el]);
+    b.addEventListener('click', ()=>{
+      if(activeElements.has(el)){activeElements.delete(el); b.classList.remove('active'); b.style.background='';}
+      else{activeElements.add(el); b.classList.add('active'); b.style.background=ELEMENT_COLORS[el]; b.style.borderColor=ELEMENT_COLORS[el];}
+      renderChars();
+    });
+    elFilterWrap.appendChild(b);
+  });
+
+  const roleFilterWrap = document.getElementById('roleFilters');
+  ROLES.forEach(role=>{
+    const b = document.createElement('button');
+    b.className = 'chip-btn';
+    b.textContent = role;
+    b.addEventListener('click', ()=>{
+      if(activeRoles.has(role)){activeRoles.delete(role); b.classList.remove('active'); b.style.background='';}
+      else{activeRoles.add(role); b.classList.add('active'); b.style.background='#e9e7f0'; b.style.borderColor='#e9e7f0';}
+      renderChars();
+    });
+    roleFilterWrap.appendChild(b);
+  });
+
+  document.getElementById('searchBox').addEventListener('input', (e)=>{
+    searchTerm = e.target.value.trim().toLowerCase();
+    renderChars();
+  });
+
+  // ---------------- render characters ----------------
+  const grid = document.getElementById('charGrid');
+  const countEl = document.getElementById('charCount');
+  const noResults = document.getElementById('noResults');
+
+  function renderChars(){
+    grid.innerHTML = '';
+    const filtered = CHARACTERS.filter(c=>{
+      const matchEl = activeElements.size === 0 || activeElements.has(c.element);
+      const matchRole = activeRoles.size === 0 || activeRoles.has(c.role);
+      const matchSearch = !searchTerm || c.name.toLowerCase().includes(searchTerm);
+      return matchEl && matchRole && matchSearch;
+    });
+
+    countEl.textContent = `SHOWING ${filtered.length} / ${CHARACTERS.length} ESPERS`;
+    noResults.style.display = filtered.length ? 'none' : 'block';
+
+    filtered.forEach(c=>{
+      const card = document.createElement('div');
+      card.className = 'char-card';
+      card.style.setProperty('--el-color', ELEMENT_COLORS[c.element]);
+      card.innerHTML = `
+        <div class="glow"></div>
+        <div class="char-name">${c.name}</div>
+        <div class="char-badges">
+          <span class="char-badge el">${c.element}</span>
+          <span class="char-badge">${c.role}</span>
+        </div>
+      `;
+      card.addEventListener('click', ()=>openModal(c));
+      grid.appendChild(card);
+    });
+  }
+  renderChars();
+
+  // ---------------- modal ----------------
+  const backdrop = document.getElementById('modalBackdrop');
+  function openModal(c){
+    document.getElementById('modalName').textContent = c.name;
+    document.getElementById('modalElement').textContent = c.element;
+    document.getElementById('modalRole').textContent = c.role;
+    document.getElementById('modalTopBar').style.background = ELEMENT_COLORS[c.element];
+    backdrop.classList.add('show');
+  }
+  document.getElementById('modalClose').addEventListener('click', ()=>backdrop.classList.remove('show'));
+  backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) backdrop.classList.remove('show'); });
+
+  // ---------------- nav mobile toggle ----------------
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', ()=> navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> navlinks.classList.remove('open')));
+
+  // ---------------- active nav link on scroll ----------------
+  const sections = document.querySelectorAll('section[id]');
+  const navA = document.querySelectorAll('.navlinks a');
+  window.addEventListener('scroll', ()=>{
+    let current = '';
+    sections.forEach(sec=>{
+      const top = sec.offsetTop - 120;
+      if(window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navA.forEach(a=>{
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ---------------- reveal on scroll ----------------
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+  // ---------------- generate skyline ----------------
+  const skyline = document.getElementById('skyline');
+  const bCount = 34;
+  for(let i=0;i<bCount;i++){
+    const b = document.createElement('div');
+    b.className = 'bldg';
+    const w = 18 + Math.random()*26;
+    const h = 40 + Math.random()*260;
+    b.style.width = w + 'px';
+    b.style.height = h + 'px';
+    skyline.appendChild(b);
+  }
+</script>
+
+</body>
+</html>
