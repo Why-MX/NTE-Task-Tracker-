@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Management — Neverness to Everness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--gold:#D9A93C;--radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.tip-box,.info-box{-webkit-user-select:text;user-select:text}
+.app{max-width:900px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+/* header */
+.header{display:flex;align-items:center;gap:14px;margin-bottom:1.5rem;flex-wrap:wrap;row-gap:10px}
+.logo{width:clamp(40px,8vw,52px);height:clamp(40px,8vw,52px);border-radius:clamp(10px,2vw,14px);background:linear-gradient(135deg,var(--coral),#A8391A);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 24px rgba(216,90,48,.25);font-size:clamp(20px,4vw,24px)}
+.header-text{flex:1;min-width:0}
+.header-text h1{font-size:clamp(16px,4vw,21px);font-weight:700;letter-spacing:-.3px}
+.header-text p{font-size:12px;color:var(--text2);margin-top:2px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.stats-link{display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 11px;color:var(--text2);text-decoration:none;font-size:12px;transition:all .15s}
+.stats-link:hover{border-color:var(--accent);color:var(--text)}
+.stats-link i{font-size:14px}
+@media(max-width:560px){.stats-link span{display:none}.stats-link{padding:7px 9px}}
+
+/* stats */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,2vw,10px);margin-bottom:1.25rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(10px,3vw,14px) clamp(8px,2vw,12px);text-align:center}
+.stat-num{font-size:clamp(16px,4.5vw,22px);font-weight:700}
+.stat-num span{font-size:clamp(10px,2.3vw,13px);font-weight:400;color:var(--text3)}
+.stat-lbl{font-size:clamp(9px,2vw,11px);color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:480px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* tab bar (grab-scroll, no visible scrollbar) */
+.tab-bar{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:1.25rem;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.tab-bar::-webkit-scrollbar{display:none;height:0;width:0}
+.tab-bar.dragging{cursor:grabbing;scroll-behavior:auto}
+.tab-btn{flex:0 0 auto;background:none;border:none;padding:9px 13px;font-size:12px;color:var(--text2);cursor:pointer;border-radius:9px;transition:all .15s;font-family:inherit;white-space:nowrap;display:flex;align-items:center;gap:6px;min-height:40px;-webkit-tap-highlight-color:transparent}
+.tab-btn i{font-size:14px}
+.tab-btn.active{background:var(--accent);color:#fff;font-weight:600}
+.tab-btn:hover:not(.active){background:var(--bg3);color:var(--text)}
+
+.panel{display:none}
+.panel.active{display:block}
+
+/* card */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,3vw,18px);margin-bottom:1rem}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.card-head i{font-size:16px;color:var(--accent)}
+.card-title{font-size:14px;font-weight:600}
+.card-sub{font-size:11.5px;color:var(--text3);margin-top:2px}
+.section-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:1.1rem 0 .55rem;padding-left:2px}
+.section-label:first-child{margin-top:0}
+
+/* fields */
+.field{margin-bottom:14px}
+.field-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:6px;display:block}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.num-wrap{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg3);min-width:0;width:100%}
+.num-wrap input[type=number],.num-wrap input[type=text]{border:none;background:transparent;flex:1;min-width:0;text-align:center;padding:9px 6px;font-size:13px;color:var(--text);font-family:inherit;outline:none;-moz-appearance:textfield}
+.num-wrap input[type=number]::-webkit-inner-spin-button,.num-wrap input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num-step{background:var(--bg2);border:none;color:var(--text2);font-size:15px;width:30px;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.num-step:hover{background:var(--accent);color:#fff}
+
+.toggle-row{display:flex;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:3px}
+.toggle-opt{flex:1;text-align:center;padding:8px 6px;font-size:11.5px;font-weight:600;color:var(--text2);border-radius:7px;cursor:pointer;transition:all .15s}
+.toggle-opt.active{background:var(--accent);color:#fff}
+
+/* readonly rows */
+.readonly-row{display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;gap:10px}
+.readonly-row .k{color:var(--text2)}
+.readonly-row .v{color:var(--text);font-weight:600}
+
+.tip-box{background:rgba(123,92,245,.08);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:12px;font-size:11.5px;color:var(--text2);line-height:1.6;display:flex;gap:7px;align-items:flex-start}
+.tip-box i{color:var(--accent);font-size:14px;margin-top:1px;flex-shrink:0}
+
+/* location employee cards */
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.loc-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px}
+.loc-name{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.loc-name i{font-size:14px;color:var(--coral)}
+.emp-slot{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:8px;margin-bottom:8px}
+.emp-slot:last-child{margin-bottom:0}
+.emp-avatar{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.emp-select{flex:1;min-width:0;background:transparent;border:none;color:var(--text);font-size:12.5px;font-family:inherit;cursor:pointer;outline:none}
+.emp-select option{background:#18181c;color:var(--text)}
+.emp-lvl-wrap{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.emp-lvl-wrap button{width:20px;height:20px;border-radius:5px;background:var(--bg3);border:none;color:var(--text2);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.emp-lvl-wrap button:hover{background:var(--accent);color:#fff}
+.emp-lvl-num{font-size:11px;font-weight:700;color:var(--text);width:16px;text-align:center}
+.emp-notes-btn{width:26px;height:26px;border-radius:6px;background:var(--bg3);border:none;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.emp-notes-btn:hover{color:var(--accent)}
+.emp-notes-area{display:none;margin-top:6px}
+.emp-notes-area.show{display:block}
+.emp-notes-area textarea{width:100%;min-height:52px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:7px 8px;color:var(--text);font-size:11.5px;font-family:inherit;resize:vertical;outline:none}
+
+/* item list */
+.item-row{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.item-icon{width:34px;height:34px;border-radius:9px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;color:var(--gold)}
+.item-info{flex:1;min-width:0}
+.item-name{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-cat{font-size:10.5px;color:var(--text3)}
+.item-price{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.item-price input{width:64px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px;text-align:center;color:var(--text);font-size:12px;font-family:inherit;outline:none;-moz-appearance:textfield}
+.item-price input::-webkit-inner-spin-button,.item-price input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.item-del{width:28px;height:28px;border-radius:7px;background:none;border:none;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item-del:hover{color:#F0997B;background:rgba(216,90,48,.1)}
+.cat-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:600;margin-top:2px}
+.cat-pill.Beverages{background:rgba(78,143,232,.18);color:#7FB4F0}
+.cat-pill.Desserts{background:rgba(216,90,48,.18);color:#F0997B}
+.cat-pill.Main-Dishes{background:rgba(29,158,117,.18);color:#5DCAA5}
+
+.add-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.add-row input,.add-row select{flex:1;min-width:110px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:12.5px;color:var(--text);font-family:inherit;outline:none}
+.add-row input:focus,.add-row select:focus{border-color:var(--accent)}
+.add-row button{background:var(--accent);border:none;border-radius:8px;padding:0 14px;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.add-row button:hover{opacity:.85}
+
+/* ingredient */
+.ing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ing-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px}
+.ing-name{font-size:12px;font-weight:600;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ing-field-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.ing-inputs{display:flex;gap:6px;margin-top:4px}
+.ing-inputs .num-wrap{flex:1}
+.ing-del{width:22px;height:22px;border-radius:6px;background:none;border:none;color:var(--text3);cursor:pointer;flex-shrink:0}
+.ing-del:hover{color:#F0997B}
+.ing-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+
+/* phases / guide */
+.phase-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px}
+.phase-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.phase-name{font-size:12.5px;font-weight:600;color:var(--text);flex:1;min-width:0}
+.phase-progress-wrap{background:var(--bg2);border-radius:999px;height:6px;overflow:hidden;margin-bottom:4px}
+.phase-progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--gold))}
+.phase-progress-fill.done{background:linear-gradient(90deg,var(--teal),#5DCAA5)}
+.phase-nums{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3)}
+.phase-nums input{width:52px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:4px;text-align:center;color:var(--text);font-size:11px;font-family:inherit;outline:none;-moz-appearance:textfield}
+.phase-nums input::-webkit-inner-spin-button,.phase-nums input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.phase-del{width:24px;height:24px;border-radius:6px;background:none;border:none;color:var(--text3);cursor:pointer;flex-shrink:0}
+.phase-del:hover{color:#F0997B}
+.phase-badge{background:var(--gold);color:#1A1300;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;flex-shrink:0}
+.phase-badge.done{background:var(--teal);color:#fff}
+
+.btn-secondary{background:none;border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px}
+.btn-secondary:hover{background:var(--bg3);color:var(--text);border-color:var(--coral)}
+.btn-row{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+
+.info-box{display:flex;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.55;margin-top:1.5rem}
+.info-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.info-box a{color:#A997FF;text-decoration:none}
+.info-box a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo">☕</div>
+    <div class="header-text">
+      <h1>Shop Management</h1>
+      <p>The Cafe by Origen — City Tycoon tracker</p>
+    </div>
+    <div class="header-right">
+      <a class="stats-link" href="nte-tracker.html" title="Tracker"><i class="ti ti-layout-dashboard"></i><span>Tracker</span></a>
+      <a class="stats-link" href="nte-character-roster.html" title="Roster"><i class="ti ti-users"></i><span>Roster</span></a>
+      <a class="stats-link" href="nte-quest-tracker.html" title="Quests"><i class="ti ti-book-2"></i><span>Quests</span></a>
+    </div>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <div class="tab-bar" id="tabBar"></div>
+  <div id="panels"></div>
+
+  <div class="info-box">
+    <i class="ti ti-info-circle"></i>
+    <div>
+      Shop level cap, employee Management Skill effects, and exact recipe production costs vary per employee/level
+      and aren't published anywhere reliable — so Level, Traffic, and Revenue/hour are tracked as the live numbers
+      you enter, and Management Skill effects are a free-text note per employee rather than a fabricated formula.
+      Menu items and ingredients are pre-seeded with the ones clearly visible across screenshots — add, edit, or
+      remove any of them freely. Everything is saved to this browser only.
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STORE_KEY='nte_shop_management';
+const store={
+  get:(k,def='null')=>{try{return JSON.parse(localStorage.getItem(k)||def)}catch{return JSON.parse(def)}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+
+const LOCATIONS=['Bluebeard Road','Fiscus Avenue','Davidia Avenue','Moomin Street','Hankaku Street'];
+const CHAR_NAMES=['Adler','Aurelia','Baicang','Chaos','Chiz','Daffodill','Edgar','Esper Zero','Fadia','Haniel',
+  'Hathor','Hotori','Jiuyuan','Lacrimosa','Mint','Nanally','Sakiri','Skia','Iroi','Shinku'];
+
+function uid(){ return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+
+function defaultState(){
+  return {
+    activeTab:'overview',
+    level:1, traffic:0, revenuePerHour:0, totalOperatingTime:'', totalCollected:0,
+    autoRestockEnabled:true, autoRestockInterval:'4h',
+    employees: Object.fromEntries(LOCATIONS.map(l=>[l,[{name:'',level:1,notes:'',notesOpen:false},{name:'',level:1,notes:'',notesOpen:false}]])),
+    items:[
+      {id:uid(),name:'Coconut Latte',category:'Beverages',price:12.72},
+      {id:uid(),name:'Iced Mocha',category:'Beverages',price:13.15},
+      {id:uid(),name:'Apple Pie',category:'Desserts',price:14.36},
+      {id:uid(),name:'Matcha Lava',category:'Desserts',price:16.05},
+      {id:uid(),name:'Snowy Latte',category:'Beverages',price:15.68},
+      {id:uid(),name:'Hot Coffee',category:'Beverages',price:17.79},
+      {id:uid(),name:'Pork Cutlet',category:'Main Dishes',price:19.11},
+    ],
+    ingredients:[
+      {id:uid(),name:'Flour',cost:5.18,stock:0},
+      {id:uid(),name:'Whipping Cream',cost:2.59,stock:0},
+      {id:uid(),name:'Sugar',cost:1.73,stock:0},
+      {id:uid(),name:'Baking Buddies Cocoa Powder',cost:1.73,stock:0},
+      {id:uid(),name:'Puka Cookies',cost:2.59,stock:0},
+      {id:uid(),name:'T&J Cheese Block',cost:0.86,stock:0},
+      {id:uid(),name:'Milk',cost:3.45,stock:0},
+      {id:uid(),name:'Baking Buddies Matcha Powder',cost:0.86,stock:0},
+      {id:uid(),name:'Coconut',cost:0.86,stock:0},
+    ],
+    phases:[
+      {id:uid(),name:'Sell Lvl 2 Coconut Macchiato ×150 in total',current:150,target:150,reward:'4500 Fons'},
+      {id:uid(),name:'Sell Lvl 2 Red Bean & Butter Croissant ×150 in total',current:150,target:150,reward:'4500 Fons'},
+      {id:uid(),name:'Sell Lvl 2 Strawberry Box Cake ×150 in total',current:150,target:150,reward:'4500 Fons'},
+    ],
+    phaseCount:10, phaseTotal:10,
+  };
+}
+
+let state=store.get(STORE_KEY,'null');
+if(!state) state=defaultState();
+// backfill any fields added after initial release
+const fresh=defaultState();
+for(const k in fresh){ if(!(k in state)) state[k]=fresh[k]; }
+LOCATIONS.forEach(l=>{ if(!state.employees[l]) state.employees[l]=[{name:'',level:1,notes:'',notesOpen:false},{name:'',level:1,notes:'',notesOpen:false}]; });
+
+function save(){ store.set(STORE_KEY,state); }
+function fmt(n){ return (Math.round(n*100)/100).toLocaleString('en-US'); }
+function fmtInt(n){ return Math.round(n).toLocaleString('en-US'); }
+
+const TABS=[
+  {id:'overview',   label:'Overview',   icon:'ti-building-store'},
+  {id:'employees',  label:'Employees',  icon:'ti-users'},
+  {id:'items',      label:'Menu Items', icon:'ti-tools-kitchen-2'},
+  {id:'ingredients',label:'Ingredients',icon:'ti-shopping-cart'},
+  {id:'guide',      label:'Guide',      icon:'ti-clipboard-list'},
+];
+
+function renderStats(){
+  const totalItems=state.items.length;
+  const filledSlots=LOCATIONS.reduce((s,l)=>s+state.employees[l].filter(e=>e.name).length,0);
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-num">${state.level}<span>/40</span></div><div class="stat-lbl">Shop Level</div></div>
+    <div class="stat-card"><div class="stat-num">${fmtInt(state.traffic)}</div><div class="stat-lbl">Traffic</div></div>
+    <div class="stat-card"><div class="stat-num">${fmt(state.revenuePerHour)}<span>/h</span></div><div class="stat-lbl">Revenue</div></div>
+    <div class="stat-card"><div class="stat-num">${filledSlots}<span>/10</span></div><div class="stat-lbl">Staffed</div></div>
+  `;
+}
+
+function renderTabs(){
+  const bar=document.getElementById('tabBar');
+  bar.innerHTML=TABS.map(t=>`<button type="button" class="tab-btn ${state.activeTab===t.id?'active':''}" data-tab="${t.id}"><i class="ti ${t.icon}"></i>${t.label}</button>`).join('');
+  bar.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{ state.activeTab=btn.dataset.tab; save(); renderAll(); });
+  });
+  setupDragScroll(bar);
+}
+
+function setupDragScroll(bar){
+  let isDown=false, moved=false, startX=0, startScroll=0;
+  bar.addEventListener('mousedown', e=>{ isDown=true; moved=false; bar.classList.add('dragging'); startX=e.pageX; startScroll=bar.scrollLeft; });
+  window.addEventListener('mouseup', ()=>{ isDown=false; bar.classList.remove('dragging'); });
+  window.addEventListener('mousemove', e=>{
+    if(!isDown) return;
+    const dx=e.pageX-startX;
+    if(Math.abs(dx)>4) moved=true;
+    bar.scrollLeft=startScroll-dx;
+  });
+  bar.addEventListener('click', e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } }, true);
+}
+
+function escapeHtml(str){
+  const div=document.createElement('div');
+  div.textContent=str||'';
+  return div.innerHTML;
+}
+
+function renderPanels(){
+  const wrap=document.getElementById('panels');
+  wrap.innerHTML=`
+    <div class="panel ${state.activeTab==='overview'?'active':''}" data-panel="overview">${overviewHTML()}</div>
+    <div class="panel ${state.activeTab==='employees'?'active':''}" data-panel="employees">${employeesHTML()}</div>
+    <div class="panel ${state.activeTab==='items'?'active':''}" data-panel="items">${itemsHTML()}</div>
+    <div class="panel ${state.activeTab==='ingredients'?'active':''}" data-panel="ingredients">${ingredientsHTML()}</div>
+    <div class="panel ${state.activeTab==='guide'?'active':''}" data-panel="guide">${guideHTML()}</div>
+  `;
+  wireOverview();
+  wireEmployees();
+  wireItems();
+  wireIngredients();
+  wireGuide();
+}
+
+// ───────────────────────── Overview ─────────────────────────
+function overviewHTML(){
+  return `
+    <div class="card">
+      <div class="card-head"><i class="ti ti-building-store"></i><div><div class="card-title">Shop Status</div><div class="card-sub">Level cap of 40 confirmed in-game; other numbers are whatever your shop currently shows</div></div></div>
+      <div class="field-grid">
+        <div class="field">
+          <div class="field-label">Shop Level</div>
+          <div class="num-wrap"><button class="num-step" data-adj="level" data-d="-1">−</button><input type="number" min="1" max="40" id="f_level" value="${state.level}"><button class="num-step" data-adj="level" data-d="1">+</button></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Traffic</div>
+          <div class="num-wrap"><button class="num-step" data-adj="traffic" data-d="-10">−</button><input type="number" min="0" id="f_traffic" value="${state.traffic}"><button class="num-step" data-adj="traffic" data-d="10">+</button></div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Revenue per Hour (Fons)</div>
+        <div class="num-wrap"><input type="number" min="0" step="0.01" id="f_revenuePerHour" value="${state.revenuePerHour}" style="text-align:left;padding-left:12px"></div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <div class="field-label">Total Operating Time</div>
+        <div class="num-wrap"><input type="text" id="f_totalOperatingTime" placeholder="e.g. 12:34:56" value="${escapeHtml(state.totalOperatingTime)}" style="text-align:left;padding-left:12px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><i class="ti ti-coin"></i><div><div class="card-title">Earnings</div><div class="card-sub">Log what you collect in-game to keep a running lifetime total</div></div></div>
+      <div class="readonly-row"><span class="k">Lifetime Collected</span><span class="v">${fmt(state.totalCollected)} Fons</span></div>
+      <div class="btn-row" style="justify-content:flex-start">
+        <button class="btn-secondary" id="btnCollect"><i class="ti ti-hand-click"></i>Log a Collection</button>
+        <button class="btn-secondary" id="btnResetCollected"><i class="ti ti-refresh"></i>Reset Total</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:0">
+      <div class="card-head"><i class="ti ti-refresh-dot"></i><div><div class="card-title">Auto Restocking</div><div class="card-sub">Auto restocking does not consume materials from you</div></div></div>
+      <div class="toggle-row" id="restockIntervalToggle">
+        <div class="toggle-opt ${state.autoRestockInterval==='4h'?'active':''}" data-interval="4h">4h</div>
+        <div class="toggle-opt ${state.autoRestockInterval==='24h'?'active':''}" data-interval="24h">24h</div>
+        <div class="toggle-opt ${state.autoRestockInterval==='72h'?'active':''}" data-interval="72h">72h</div>
+      </div>
+      <div class="readonly-row" style="margin-top:10px;margin-bottom:0">
+        <span class="k">Enable Auto Restocking</span>
+        <label class="toggle-opt ${state.autoRestockEnabled?'active':''}" id="restockEnableToggle" style="cursor:pointer;padding:6px 14px">${state.autoRestockEnabled?'On':'Off'}</label>
+      </div>
+    </div>
+  `;
+}
+function wireOverview(){
+  document.getElementById('f_level').addEventListener('input',e=>{ state.level=Math.max(1,Math.min(40,parseInt(e.target.value)||1)); save(); renderStats(); });
+  document.getElementById('f_traffic').addEventListener('input',e=>{ state.traffic=Math.max(0,parseInt(e.target.value)||0); save(); renderStats(); });
+  document.getElementById('f_revenuePerHour').addEventListener('input',e=>{ state.revenuePerHour=Math.max(0,parseFloat(e.target.value)||0); save(); renderStats(); });
+  document.getElementById('f_totalOperatingTime').addEventListener('input',e=>{ state.totalOperatingTime=e.target.value; save(); });
+  document.querySelectorAll('[data-adj]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const key=btn.dataset.adj, d=parseFloat(btn.dataset.d);
+      state[key]=Math.max(key==='level'?1:0, (parseFloat(state[key])||0)+d);
+      if(key==='level') state[key]=Math.min(40,state[key]);
+      const el=document.getElementById('f_'+key); if(el) el.value=state[key];
+      save(); renderStats();
+    });
+  });
+  document.getElementById('btnCollect').addEventListener('click',()=>{
+    const amt=prompt('How much did you collect this time (Fons)?','0');
+    const val=parseFloat(amt);
+    if(!isNaN(val) && val>0){ state.totalCollected+=val; save(); renderPanels(); }
+  });
+  document.getElementById('btnResetCollected').addEventListener('click',()=>{
+    if(confirm('Reset lifetime collected total to 0?')){ state.totalCollected=0; save(); renderPanels(); }
+  });
+  document.getElementById('restockIntervalToggle').addEventListener('click',e=>{
+    const opt=e.target.closest('.toggle-opt'); if(!opt) return;
+    state.autoRestockInterval=opt.dataset.interval; save(); renderPanels();
+  });
+  document.getElementById('restockEnableToggle').addEventListener('click',()=>{
+    state.autoRestockEnabled=!state.autoRestockEnabled; save(); renderPanels();
+  });
+}
+
+// ───────────────────────── Employees ─────────────────────────
+function employeesHTML(){
+  return `
+    <div class="tip-box"><i class="ti ti-info-circle"></i><div>Management Skill bonuses are specific to each employee and level, and aren't published as a clean table — use the notes icon to jot down what your assigned employee's skill panel actually shows.</div></div>
+    <div class="loc-grid">
+      ${LOCATIONS.map(loc=>`
+        <div class="loc-card">
+          <div class="loc-name"><i class="ti ti-map-pin"></i>${loc}</div>
+          ${state.employees[loc].map((emp,idx)=>`
+            <div class="emp-slot-wrap">
+              <div class="emp-slot">
+                <div class="emp-avatar">${emp.name?emp.name.split(' ').map(w=>w[0]).slice(0,2).join(''):'—'}</div>
+                <select class="emp-select" data-loc="${loc}" data-idx="${idx}" data-field="name">
+                  <option value="">— Unassigned —</option>
+                  ${CHAR_NAMES.map(n=>`<option value="${n}" ${emp.name===n?'selected':''}>${n}</option>`).join('')}
+                </select>
+                <div class="emp-lvl-wrap">
+                  <button data-loc="${loc}" data-idx="${idx}" data-d="-1">−</button>
+                  <span class="emp-lvl-num">${emp.level}</span>
+                  <button data-loc="${loc}" data-idx="${idx}" data-d="1">+</button>
+                </div>
+                <button class="emp-notes-btn" data-loc="${loc}" data-idx="${idx}" title="Management Skill notes"><i class="ti ti-notes"></i></button>
+              </div>
+              <div class="emp-notes-area ${emp.notesOpen?'show':''}" data-notes-panel="${loc}-${idx}">
+                <textarea placeholder="e.g. A Pro on the Job Lvl 5 — dish prices +0.12 Fons, ingredient use −1%…" data-loc="${loc}" data-idx="${idx}" data-field="notes">${escapeHtml(emp.notes)}</textarea>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function wireEmployees(){
+  document.querySelectorAll('.emp-select').forEach(sel=>{
+    sel.addEventListener('change',()=>{
+      state.employees[sel.dataset.loc][sel.dataset.idx].name=sel.value;
+      save(); renderPanels();
+    });
+  });
+  document.querySelectorAll('.emp-lvl-wrap button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const emp=state.employees[btn.dataset.loc][btn.dataset.idx];
+      emp.level=Math.max(1,Math.min(10,emp.level+parseInt(btn.dataset.d)));
+      save(); renderPanels();
+    });
+  });
+  document.querySelectorAll('.emp-notes-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const emp=state.employees[btn.dataset.loc][btn.dataset.idx];
+      emp.notesOpen=!emp.notesOpen;
+      save(); renderPanels();
+    });
+  });
+  document.querySelectorAll('[data-field="notes"]').forEach(ta=>{
+    ta.addEventListener('input',()=>{
+      state.employees[ta.dataset.loc][ta.dataset.idx].notes=ta.value;
+      save();
+    });
+  });
+}
+
+// ───────────────────────── Menu Items ─────────────────────────
+function itemsHTML(){
+  return `
+    <div class="card">
+      <div class="card-head"><i class="ti ti-tools-kitchen-2"></i><div><div class="card-title">Menu Items</div><div class="card-sub">Price is the base Fons value from the Recipe screen</div></div></div>
+      <div id="itemRows">
+        ${state.items.map(it=>`
+          <div class="item-row" data-id="${it.id}">
+            <div class="item-icon"><i class="ti ti-cup"></i></div>
+            <div class="item-info">
+              <div class="item-name">${escapeHtml(it.name)}</div>
+              <span class="cat-pill ${it.category.replace(' ','-')}">${it.category}</span>
+            </div>
+            <div class="item-price"><input type="number" min="0" step="0.01" value="${it.price}" data-field="price" data-id="${it.id}"></div>
+            <button class="item-del" data-del="${it.id}"><i class="ti ti-trash"></i></button>
+          </div>
+        `).join('')}
+      </div>
+      <div class="add-row">
+        <input type="text" id="newItemName" placeholder="Item name…">
+        <select id="newItemCategory">
+          <option value="Beverages">Beverages</option>
+          <option value="Desserts">Desserts</option>
+          <option value="Main Dishes">Main Dishes</option>
+        </select>
+        <input type="number" id="newItemPrice" placeholder="Price" min="0" step="0.01" style="max-width:90px">
+        <button id="btnAddItem"><i class="ti ti-plus"></i>Add</button>
+      </div>
+    </div>
+  `;
+}
+function wireItems(){
+  document.querySelectorAll('[data-field="price"]').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const item=state.items.find(i=>i.id===inp.dataset.id);
+      if(item){ item.price=Math.max(0,parseFloat(inp.value)||0); save(); }
+    });
+  });
+  document.querySelectorAll('[data-del]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state.items=state.items.filter(i=>i.id!==btn.dataset.del);
+      save(); renderPanels();
+    });
+  });
+  document.getElementById('btnAddItem').addEventListener('click',()=>{
+    const name=document.getElementById('newItemName').value.trim();
+    const category=document.getElementById('newItemCategory').value;
+    const price=parseFloat(document.getElementById('newItemPrice').value)||0;
+    if(!name) return;
+    state.items.push({id:uid(),name,category,price});
+    save(); renderPanels();
+  });
+}
+
+// ───────────────────────── Ingredients ─────────────────────────
+function ingredientsHTML(){
+  return `
+    <div class="card">
+      <div class="card-head"><i class="ti ti-shopping-cart"></i><div><div class="card-title">Ingredients Inventory</div><div class="card-sub">Estimated cost per unit and how much you currently have stocked</div></div></div>
+      <div class="ing-grid">
+        ${state.ingredients.map(ing=>`
+          <div class="ing-card" data-id="${ing.id}">
+            <div class="ing-head">
+              <div class="ing-name">${escapeHtml(ing.name)}</div>
+              <button class="ing-del" data-del="${ing.id}"><i class="ti ti-trash" style="font-size:13px"></i></button>
+            </div>
+            <div class="ing-inputs">
+              <div>
+                <div class="ing-field-lbl">Cost</div>
+                <div class="num-wrap"><input type="number" min="0" step="0.01" value="${ing.cost}" data-field="cost" data-id="${ing.id}"></div>
+              </div>
+              <div>
+                <div class="ing-field-lbl">Stock</div>
+                <div class="num-wrap"><input type="number" min="0" step="0.001" value="${ing.stock}" data-field="stock" data-id="${ing.id}"></div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="add-row">
+        <input type="text" id="newIngName" placeholder="Ingredient name…">
+        <input type="number" id="newIngCost" placeholder="Cost" min="0" step="0.01" style="max-width:90px">
+        <button id="btnAddIng"><i class="ti ti-plus"></i>Add</button>
+      </div>
+    </div>
+  `;
+}
+function wireIngredients(){
+  document.querySelectorAll('[data-field="cost"]').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const ing=state.ingredients.find(i=>i.id===inp.dataset.id);
+      if(ing){ ing.cost=Math.max(0,parseFloat(inp.value)||0); save(); }
+    });
+  });
+  document.querySelectorAll('[data-field="stock"]').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const ing=state.ingredients.find(i=>i.id===inp.dataset.id);
+      if(ing){ ing.stock=Math.max(0,parseFloat(inp.value)||0); save(); }
+    });
+  });
+  document.querySelectorAll('.ing-del').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state.ingredients=state.ingredients.filter(i=>i.id!==btn.dataset.del);
+      save(); renderPanels();
+    });
+  });
+  document.getElementById('btnAddIng').addEventListener('click',()=>{
+    const name=document.getElementById('newIngName').value.trim();
+    const cost=parseFloat(document.getElementById('newIngCost').value)||0;
+    if(!name) return;
+    state.ingredients.push({id:uid(),name,cost,stock:0});
+    save(); renderPanels();
+  });
+}
+
+// ───────────────────────── Management Guide (phases) ─────────────────────────
+function guideHTML(){
+  return `
+    <div class="card">
+      <div class="card-head"><i class="ti ti-clipboard-list"></i><div><div class="card-title">Management Guide</div><div class="card-sub">Phase-based "Sell X in total" objectives with their rewards</div></div></div>
+      <div class="readonly-row">
+        <span class="k">Phase Progress</span>
+        <span class="v" style="display:flex;align-items:center;gap:6px">
+          <button class="num-step" style="width:22px;height:22px" id="phaseMinus">−</button>
+          <span id="phaseCountVal">${state.phaseCount}</span>/<span id="phaseTotalVal">${state.phaseTotal}</span>
+          <button class="num-step" style="width:22px;height:22px" id="phasePlus">+</button>
+        </span>
+      </div>
+      <div id="phaseRows">
+        ${state.phases.map(p=>{
+          const done=p.current>=p.target;
+          const pct=Math.min(100,p.target?p.current/p.target*100:0);
+          return `
+          <div class="phase-item" data-id="${p.id}">
+            <div class="phase-top">
+              <div class="phase-name">${escapeHtml(p.name)}</div>
+              <div class="phase-badge ${done?'done':''}">${done?'Claimed':escapeHtml(p.reward)}</div>
+              <button class="phase-del" data-del="${p.id}"><i class="ti ti-trash" style="font-size:13px"></i></button>
+            </div>
+            <div class="phase-progress-wrap"><div class="phase-progress-fill ${done?'done':''}" style="width:${pct}%"></div></div>
+            <div class="phase-nums">
+              <input type="number" min="0" value="${p.current}" data-field="current" data-id="${p.id}"> / 
+              <input type="number" min="0" value="${p.target}" data-field="target" data-id="${p.id}">
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="add-row">
+        <input type="text" id="newPhaseName" placeholder="e.g. Sell Lvl 3 Iced Mocha ×200 in total">
+        <input type="number" id="newPhaseTarget" placeholder="Target" min="1" style="max-width:90px">
+        <input type="text" id="newPhaseReward" placeholder="Reward" style="max-width:120px">
+        <button id="btnAddPhase"><i class="ti ti-plus"></i>Add</button>
+      </div>
+    </div>
+  `;
+}
+function wireGuide(){
+  document.getElementById('phaseMinus').addEventListener('click',()=>{ state.phaseCount=Math.max(0,state.phaseCount-1); save(); renderPanels(); });
+  document.getElementById('phasePlus').addEventListener('click',()=>{ state.phaseCount=Math.min(state.phaseTotal,state.phaseCount+1); save(); renderPanels(); });
+  document.querySelectorAll('[data-field="current"]').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const p=state.phases.find(x=>x.id===inp.dataset.id);
+      if(p){ p.current=Math.max(0,parseInt(inp.value)||0); save(); renderPanels(); }
+    });
+  });
+  document.querySelectorAll('[data-field="target"]').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      const p=state.phases.find(x=>x.id===inp.dataset.id);
+      if(p){ p.target=Math.max(1,parseInt(inp.value)||1); save(); renderPanels(); }
+    });
+  });
+  document.querySelectorAll('.phase-del').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state.phases=state.phases.filter(p=>p.id!==btn.dataset.del);
+      save(); renderPanels();
+    });
+  });
+  document.getElementById('btnAddPhase').addEventListener('click',()=>{
+    const name=document.getElementById('newPhaseName').value.trim();
+    const target=parseInt(document.getElementById('newPhaseTarget').value)||1;
+    const reward=document.getElementById('newPhaseReward').value.trim()||'Reward';
+    if(!name) return;
+    state.phases.push({id:uid(),name,current:0,target,reward});
+    save(); renderPanels();
+  });
+}
+
+function renderAll(){
+  renderStats();
+  renderTabs();
+  renderPanels();
+}
+renderAll();
+</script>
+</body>
+</html>
