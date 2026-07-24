@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hethereau Hobbies — Neverness to Everness</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--pink:#E85D9E;
+  --green:#3BB37E;--gold:#D9A93C;--red:#D85A5A;--blue:#4EC8D9;
+  --radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+.app{max-width:1100px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+.header{display:flex;align-items:center;gap:14px;margin-bottom:1rem;flex-wrap:wrap;row-gap:10px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 24px rgba(123,92,245,.25)}
+.logo i{font-size:22px;color:#fff}
+.header-text h1{font-size:clamp(17px,4vw,22px);font-weight:700;letter-spacing:-.3px}
+.header-text p{font-size:12px;color:var(--text2);margin-top:2px}
+.sub{color:var(--text2);font-size:13px;max-width:680px;margin:0 0 20px;line-height:1.6}
+
+.note-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:20px;font-size:12.5px;color:var(--text2);line-height:1.6;display:flex;gap:12px}
+.note-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.note-box.warn i{color:var(--red)}
+.note-box.warn{border-color:rgba(216,90,90,.35)}
+
+.sect-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin:28px 0 14px}
+.sect-title i{color:var(--pink);font-size:16px}
+.sect-title:first-of-type{margin-top:0}
+
+/* stat cards */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:8px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden}
+.stat-card .stat-label{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.stat-card .stat-label i{font-size:13px;color:var(--accent)}
+.stat-card .stat-value{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.stat-card .stat-sub{font-size:11px;color:var(--text2);margin-top:3px}
+.stat-card.stamina .stat-value{color:var(--blue)}
+.stat-card.fons .stat-value{color:var(--gold)}
+.stat-card .stat-sub.warn-sub{color:var(--gold)}
+
+/* stepper (custom increment/decrement, replaces native number input / select) */
+.stepper{display:flex;align-items:center;gap:8px;margin-top:8px}
+.step-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;line-height:1;user-select:none}
+.step-btn:hover{border-color:var(--accent);color:var(--accent)}
+.step-btn:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stepper input[type=number]{flex:1;width:100%;min-width:0;text-align:center;padding:7px 4px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:800;font-family:inherit;-moz-appearance:textfield}
+.stepper input[type=number]::-webkit-outer-spin-button,.stepper input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input[type=number]:focus{outline:none;border-color:var(--accent)}
+.level-bar-wrap{margin-top:10px;height:6px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.level-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--pink));border-radius:4px;transition:width .3s}
+
+/* hobby cards */
+.hobby-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:8px}
+.hobby-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .15s,transform .15s;cursor:default}
+.hobby-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hobby-banner{height:96px;display:flex;align-items:center;justify-content:center;position:relative}
+.hobby-banner i{font-size:34px;color:rgba(255,255,255,.9)}
+.hobby-banner .loc-tag{position:absolute;bottom:8px;left:10px;font-size:9px;font-weight:800;letter-spacing:.4px;background:rgba(0,0,0,.35);color:#fff;padding:3px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+.hobby-body{padding:14px}
+.hobby-name{font-size:14.5px;font-weight:700;margin-bottom:8px}
+.hobby-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.htag{font-size:9.5px;font-weight:800;letter-spacing:.3px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.htag.unlock{background:rgba(217,169,60,.16);color:var(--gold)}
+.htag.mode{background:rgba(78,200,217,.16);color:var(--blue)}
+.htag.type{background:rgba(232,93,158,.16);color:var(--pink)}
+.hobby-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.hobby-reward{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--green);font-weight:700;border-top:1px solid var(--border);padding-top:9px}
+.hobby-reward i{font-size:13px}
+
+/* reference table */
+.ref-table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;min-width:420px}
+thead th{background:var(--bg3);font-size:11px;font-weight:700;text-align:left;padding:11px 14px;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+tbody tr.current-row{background:rgba(59,179,126,.08)}
+tbody td{padding:10px 14px;font-size:12.5px;vertical-align:middle}
+.cap-cell{color:var(--blue);font-weight:700}
+.you-badge{font-size:9px;font-weight:800;color:var(--green);background:rgba(59,179,126,.16);padding:2px 7px;border-radius:5px;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo"><i class="ti ti-confetti"></i></div>
+    <div class="header-text">
+      <h1>Hethereau Hobbies</h1>
+      <p>Neverness to Everness — every mini-game, how to unlock it, and what it pays</p>
+    </div>
+  </div>
+  <p class="sub">Hethereau Hobbies are the mini-games scattered across the city that turn your City Stamina into Fons. Most pay a flat <b style="color:var(--text)">1,000 Fons per Stamina point</b> spent — a couple run on their own separate reward rules instead. Track your current Stamina below and see what each hobby needs to unlock.</p>
+
+  <div class="note-box"><i class="ti ti-info-circle"></i>City Stamina resets fully every Monday at 5:00 AM (server time, UTC+8) — nothing carries over, so it's worth spending down before the reset rather than banking it. Your Stamina cap grows as your City Tycoon level rises.</div>
+
+  <div class="sect-title"><i class="ti ti-battery-charging"></i>Your City Stamina</div>
+  <div class="stat-grid">
+    <div class="stat-card stamina">
+      <div class="stat-label"><i class="ti ti-bolt"></i>Current Stamina</div>
+      <div class="stepper">
+        <button class="step-btn" type="button" onclick="stepStamina(-10)">−</button>
+        <input type="number" id="curStamina" min="0" max="700" value="202" oninput="update()">
+        <button class="step-btn" type="button" onclick="stepStamina(10)">+</button>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label"><i class="ti ti-stairs-up"></i>City Tycoon Level</div>
+      <div class="stepper">
+        <button class="step-btn" type="button" onclick="stepLevel(-1)">−</button>
+        <input type="number" id="tycoonLevelInput" min="1" max="45" value="43" oninput="update()">
+        <button class="step-btn" type="button" onclick="stepLevel(1)">+</button>
+      </div>
+    </div>
+    <div class="stat-card stamina">
+      <div class="stat-label"><i class="ti ti-gauge"></i>Stamina Remaining</div>
+      <div class="stat-value" id="statStamina">202 / 700</div>
+      <div class="stat-sub" id="statCapNote">Cap at your level</div>
+      <div class="level-bar-wrap"><div class="level-bar" id="staminaBar" style="width:29%"></div></div>
+    </div>
+    <div class="stat-card fons">
+      <div class="stat-label"><i class="ti ti-coin"></i>Fons Left to Claim</div>
+      <div class="stat-value" id="statFons">202,000</div>
+      <div class="stat-sub">At the standard 1,000 Fons/Stamina rate</div>
+    </div>
+  </div>
+
+  <div class="note-box" id="capDisclaimer"><i class="ti ti-info-circle"></i>Stamina caps are only officially documented up to City Tycoon Level 23 (Cap 700). For Level 23 and above the cap is shown as 700, the highest confirmed value — NTE hasn't published whether it increases further past that point. <span id="capDisclaimerLevel"></span></div>
+
+  <div class="sect-title"><i class="ti ti-list-details"></i>Stamina Cap by City Tycoon Level</div>
+  <div class="ref-table-wrap">
+    <table>
+      <thead><tr><th>City Tycoon Level</th><th>Stamina Cap</th></tr></thead>
+      <tbody id="capBody">
+        <tr data-min="1" data-cap="100"><td>Level 1 (start)</td><td class="cap-cell">100</td></tr>
+        <tr data-min="10" data-cap="350"><td>Level 10</td><td class="cap-cell">350</td></tr>
+        <tr data-min="16" data-cap="500"><td>Level 16</td><td class="cap-cell">500</td></tr>
+        <tr data-min="23" data-cap="700"><td>Level 23+ (highest confirmed)</td><td class="cap-cell">700</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sect-title"><i class="ti ti-apps"></i>All Hobbies</div>
+  <div class="hobby-grid" id="hobbyGrid"></div>
+
+</div>
+
+<script>
+const HOBBIES=[
+  {
+    name:'City Delivery', icon:'ti-truck-delivery', color:'#3a3f5c',
+    unlock:'City Tycoon Lv 8', mode:'Solo', type:'Vehicle',
+    desc:"Drive a cargo truck across the city to deliver packages within a time limit. Reckless driving damages the cargo and cuts your payout, so smooth driving beats raw speed.",
+    reward:'Standard rate — 1,000 Fons / Stamina'
+  },
+  {
+    name:'Races', icon:'ti-car', color:'#5c2a3a',
+    unlock:'Early City Tycoon progress', mode:'Solo or 4P', type:'Vehicle',
+    desc:"Race other vehicles through the city — take on friends or strangers online, or run it solo against AI. Pick a vehicle you're comfortable pushing through every course.",
+    reward:'Standard rate — 1,000 Fons / Stamina'
+  },
+  {
+    name:"Owner's Selection", icon:'ti-coffee', color:'#4a3520',
+    unlock:'Buy your 2nd Cafe by Origen branch', mode:'Solo', type:'Management',
+    desc:"Step behind the counter and assemble coffee, sandwich, and cake orders by hand. Each stage has 3 star objectives — up to 6,000 Fons per stage across 30 stages total.",
+    reward:'2,000 Fons per star (2 Stamina/star)'
+  },
+  {
+    name:'Swift Travel', icon:'ti-steering-wheel', color:'#4a4020',
+    unlock:'City Tycoon Lv 3', mode:'Solo', type:'Vehicle',
+    desc:"Play taxi driver — pick up passengers and get them to their destination. Collisions and rough driving cost passenger patience and lower your rating (and payout).",
+    reward:'Standard rate — 1,000 Fons / Stamina'
+  },
+  {
+    name:'Pink Paws Heist', icon:'ti-briefcase', color:'#3a2050',
+    unlock:'City Tycoon Lv 10', mode:'Solo', type:'Heist',
+    desc:"Talk to Chiz at Pink Paws Bank HQ (New Herland District) to start a 12-minute run through four floors. Grab loot and avoid fights — taking damage cuts your earnings.",
+    reward:'No Stamina cost — capped at 1,000,000 Fons/week'
+  },
+  {
+    name:'Sea Angler', icon:'ti-fish', color:'#1f4550',
+    unlock:'City Tycoon Lv 3', mode:'Solo', type:'Fishing',
+    desc:"Fish various spots around Hethereau for Fons and Scale Points. Scale Points trade in with the Fishing Master for better bait and gear.",
+    reward:'Standard rate — 1,000 Fons / Stamina'
+  },
+  {
+    name:'Little Sparrow', icon:'ti-cards', color:'#3a1f45',
+    unlock:'Hunter Lv 11', mode:'4-Player', type:'Mahjong',
+    desc:"NTE's take on Mahjong — a faster-paced 3-suit variant played with exactly three other people for a shot at winning Fons.",
+    reward:'Standard rate — 1,000 Fons / Stamina'
+  },
+  {
+    name:'Tetrominoes', icon:'ti-layout-grid', color:'#20304a',
+    unlock:'City Tycoon Lv 8', mode:'Solo or 4P', type:'Puzzle PvP',
+    desc:"A Tetris-style block-stacker with a PvP twist — clear rows to clear your own board while sending extra rows crashing onto your opponents.",
+    reward:'Standard rate — 1,000 Fons / Stamina'
+  },
+  {
+    name:'Super Sound', icon:'ti-music', color:'#4a1f38',
+    unlock:'Unlocked through a story quest', mode:'Solo', type:'Rhythm',
+    desc:"Grab the drum kit and keep the beat in this rhythm mini-game — hit the right key as color-coded icons drop to stay on rhythm.",
+    reward:'Standard rate — 1,000 Fons / Stamina'
+  },
+  {
+    name:'Fight Club', icon:'ti-swords', color:'#4a1f1f',
+    unlock:"Hunter Lv 11, or immediately by beating Tornado in 'A Breeze Through the Cage'", mode:'Solo or 4P', type:'Combat',
+    desc:"Weaponless, Esper-free hand-to-hand brawls with a stun-on-parry mechanic. Grab Soaps to stun opponents and watch for the Pinecone Bomb — hit it before it detonates to pass the blast along.",
+    reward:'6–15 Stamina per match, by rank'
+  },
+];
+
+function renderHobbies(){
+  document.getElementById('hobbyGrid').innerHTML = HOBBIES.map(h=>`
+    <div class="hobby-card">
+      <div class="hobby-banner" style="background:linear-gradient(135deg, ${h.color}, #14121e)">
+        <i class="ti ${h.icon}"></i>
+      </div>
+      <div class="hobby-body">
+        <div class="hobby-name">${h.name}</div>
+        <div class="hobby-tags">
+          <span class="htag unlock"><i class="ti ti-lock-open" style="margin-right:3px"></i>${h.unlock}</span>
+          <span class="htag mode">${h.mode}</span>
+          <span class="htag type">${h.type}</span>
+        </div>
+        <div class="hobby-desc">${h.desc}</div>
+        <div class="hobby-reward"><i class="ti ti-coin"></i>${h.reward}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Confirmed Stamina cap brackets: [minLevel, cap]. Sorted ascending.
+const CAP_BRACKETS=[[1,100],[10,350],[16,500],[23,700]];
+
+function capForLevel(level){
+  let cap = CAP_BRACKETS[0][1];
+  for(const [minLv, capVal] of CAP_BRACKETS){
+    if(level>=minLv) cap=capVal; else break;
+  }
+  return cap;
+}
+
+const MAX_STAMINA = 700;
+const MAX_LEVEL = 45;
+
+function stepStamina(delta){
+  const el = document.getElementById('curStamina');
+  el.value = Math.min(MAX_STAMINA, Math.max(0, (parseInt(el.value,10)||0) + delta));
+  update();
+}
+function stepLevel(delta){
+  const el = document.getElementById('tycoonLevelInput');
+  el.value = Math.min(MAX_LEVEL, Math.max(1, (parseInt(el.value,10)||1) + delta));
+  update();
+}
+
+function update(){
+  const staminaEl = document.getElementById('curStamina');
+  const levelEl = document.getElementById('tycoonLevelInput');
+
+  const cur = Math.min(MAX_STAMINA, Math.max(0, parseInt(staminaEl.value,10) || 0));
+  const level = Math.min(MAX_LEVEL, Math.max(1, parseInt(levelEl.value,10) || 1));
+  staminaEl.value = cur;
+  levelEl.value = level;
+
+  const cap = capForLevel(level);
+  const clamped = Math.min(cur, cap);
+
+  document.getElementById('statStamina').textContent = `${clamped.toLocaleString()} / ${cap.toLocaleString()}`;
+  document.getElementById('statCapNote').textContent = `Cap at Tycoon Lv ${level}`;
+  document.getElementById('staminaBar').style.width = `${cap? (clamped/cap*100).toFixed(1):0}%`;
+  document.getElementById('statFons').textContent = (clamped*1000).toLocaleString();
+
+  document.querySelectorAll('#capBody tr').forEach(tr=>{
+    const min = parseInt(tr.dataset.min,10);
+    const cap2 = parseInt(tr.dataset.cap,10);
+    const isCurrentBracket = cap2===cap;
+    tr.classList.toggle('current-row', isCurrentBracket);
+  });
+  document.querySelectorAll('#capBody .you-badge').forEach(b=>b.remove());
+  const activeRow = document.querySelector('#capBody tr.current-row td:first-child');
+  if(activeRow) activeRow.insertAdjacentHTML('beforeend', '<span class="you-badge">YOU ARE HERE</span>');
+
+  const disclaimer = document.getElementById('capDisclaimer');
+  if(level>=23){
+    disclaimer.style.display='flex';
+    document.getElementById('capDisclaimerLevel').textContent = `Your Level ${level} falls in this range.`;
+  } else {
+    disclaimer.style.display='none';
+  }
+}
+
+renderHobbies();
+update();
+</script>
+</body>
+</html>
