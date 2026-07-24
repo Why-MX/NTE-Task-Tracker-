@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pull Tracker — Neverness to Everness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--gold:#C98B2A;--radius:10px;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;margin:0}
+.app{max-width:960px;margin:0 auto;padding:1.25rem 1rem 3rem}
+
+.header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;flex-wrap:wrap}
+.header-text h1{font-size:clamp(19px,4vw,24px);margin:0;font-weight:600}
+.header-text p{font-size:clamp(11px,2.5vw,13px);color:var(--text2);margin:2px 0 0}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.nav-link{
+  display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 12px;color:var(--text2);text-decoration:none;font-size:clamp(11px,2.5vw,12px);
+  transition:all .15s;flex-shrink:0;
+}
+.nav-link:hover{border-color:var(--accent);color:var(--text)}
+@media(max-width:480px){.nav-link span{display:none}.nav-link{padding:7px 9px}}
+
+.section-lbl{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:1.75rem 0 .7rem}
+.section-lbl:first-of-type{margin-top:0}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.1rem 1.25rem;margin-bottom:1.1rem}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.9rem;flex-wrap:wrap}
+.card-title{display:flex;align-items:center;gap:8px;font-size:clamp(13.5px,3vw,15px);font-weight:600}
+.card-title i{color:var(--accent);font-size:16px}
+.card-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.card-empty{color:var(--text3);font-size:12.5px;padding:1rem 0;text-align:center}
+
+/* pity cards */
+.pity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pity-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
+.pity-card-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.pity-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.pity-card-title{font-size:13px;font-weight:600}
+.pity-card-currency{font-size:10.5px;color:var(--text3);margin:1px 0 .7rem 17px}
+.pity-count{display:flex;align-items:baseline;gap:4px;margin-bottom:8px}
+.pity-num{font-size:28px;font-weight:700}
+.pity-max{font-size:13px;color:var(--text3)}
+.pity-track{position:relative;height:9px;background:var(--bg);border:1px solid var(--border);border-radius:999px;overflow:visible;margin-bottom:8px}
+.pity-fill{height:100%;border-radius:999px;transition:width .2s}
+.pity-soft-marker{position:absolute;top:-3px;width:2px;height:15px;background:var(--text3);border-radius:1px}
+.pity-soft-marker::after{content:'soft';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--text3);white-space:nowrap}
+.pity-status{font-size:11px;color:var(--text2);line-height:1.5;min-height:32px}
+.pity-note{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.5}
+.pity-actions{display:flex;gap:6px;margin-top:.7rem;flex-wrap:wrap}
+.pity-btn{
+  background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text2);
+  padding:5px 10px;font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;
+}
+.pity-btn:hover{border-color:var(--accent);color:var(--text)}
+.pity-btn.reset-btn{margin-left:auto;color:var(--text3)}
+.pity-btn.reset-btn:hover{border-color:var(--coral);color:var(--coral)}
+
+/* form controls (custom select / date / stepper) — shared with Statistics page */
+.log-form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.9rem;align-items:stretch}
+.log-form input[type=text]{
+  background:var(--bg3);border:1px solid var(--border);border-radius:7px;color:var(--text);
+  padding:7px 10px;font-size:12.5px;font-family:'Inter',sans-serif;outline:none;color-scheme:dark;flex:1;min-width:130px;
+}
+.log-form input[type=text]:focus{border-color:var(--accent)}
+.check-wrap{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:0 10px;font-size:12px;color:var(--text2);cursor:pointer;user-select:none}
+.check-wrap input{accent-color:var(--accent)}
+.btn-add{
+  background:var(--accent);color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:12.5px;
+  font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:background .15s;flex-shrink:0;
+}
+.btn-add:hover{background:var(--accent2)}
+
+.csel{position:relative;flex-shrink:0}
+.csel-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:7px;color:var(--text);padding:7px 10px;font-size:12.5px;
+  font-family:'Inter',sans-serif;cursor:pointer;min-width:96px;height:100%;
+}
+.csel-btn:hover{border-color:var(--accent)}
+.csel-btn i{font-size:12px;color:var(--text3);transition:transform .15s;flex-shrink:0}
+.csel.open .csel-btn{border-color:var(--accent)}
+.csel.open .csel-btn i{transform:rotate(180deg)}
+.csel-menu{
+  position:absolute;top:calc(100% + 6px);left:0;min-width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:8px;padding:4px;z-index:60;display:none;box-shadow:0 10px 28px rgba(0,0,0,.45);max-height:220px;overflow-y:auto;
+}
+.csel.open .csel-menu{display:block}
+.csel-opt{padding:7px 10px;border-radius:6px;font-size:12.5px;cursor:pointer;color:var(--text2);white-space:nowrap}
+.csel-opt:hover{background:var(--bg2);color:var(--text)}
+.csel-opt.selected{background:rgba(123,92,245,.18);color:var(--accent)}
+
+.cdate{position:relative;flex-shrink:0}
+.cdate-btn{
+  display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;
+  color:var(--text);padding:7px 10px;font-size:12.5px;font-family:'Inter',sans-serif;cursor:pointer;height:100%;white-space:nowrap;
+}
+.cdate-btn:hover{border-color:var(--accent)}
+.cdate-btn i{color:var(--text3);font-size:13px}
+.cdate.open .cdate-btn{border-color:var(--accent)}
+.cdate-panel{
+  position:absolute;top:calc(100% + 6px);left:0;background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:12px;z-index:60;display:none;width:228px;box-shadow:0 12px 32px rgba(0,0,0,.5);
+}
+.cdate.open .cdate-panel{display:block}
+.cdate-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.cdate-head span{font-size:12.5px;font-weight:600}
+.cdate-nav{background:none;border:none;color:var(--text2);cursor:pointer;padding:3px 6px;border-radius:5px;display:flex}
+.cdate-nav:hover{background:var(--bg2);color:var(--accent)}
+.cdate-weekdays,.cdate-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cdate-weekdays span{font-size:9px;color:var(--text3);text-align:center;padding:2px 0;font-weight:600}
+.cdate-day{font-size:11.5px;text-align:center;padding:6px 0;border-radius:6px;cursor:pointer;color:var(--text2)}
+.cdate-day:hover{background:var(--bg2);color:var(--text)}
+.cdate-day.other-month{color:var(--text3);opacity:.4;cursor:default;pointer-events:none}
+.cdate-day.today{box-shadow:inset 0 0 0 1px var(--accent)}
+.cdate-day.selected{background:var(--accent);color:#fff;font-weight:600}
+.cdate-foot{display:flex;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid var(--border)}
+.cdate-foot button{background:none;border:none;color:var(--accent);font-size:11.5px;cursor:pointer;font-family:'Inter',sans-serif}
+.cdate-foot button:hover{text-decoration:underline}
+
+.qty-stepper{display:flex;align-items:stretch;background:var(--bg3);border:1px solid var(--border);border-radius:7px;overflow:hidden;flex-shrink:0}
+.qty-btn{background:none;border:none;color:var(--text2);width:26px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif}
+.qty-btn:hover{background:var(--bg2);color:var(--accent)}
+.qty-val{width:32px;text-align:center;font-size:12.5px;color:var(--text);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center}
+
+/* quick numbers */
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:.4rem}
+.quick-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem .6rem;text-align:center}
+.quick-num{font-size:clamp(16px,4vw,20px);font-weight:700;color:var(--accent)}
+.quick-lbl{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px}
+.bar-row .lbl{width:130px;flex-shrink:0;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:8px;background:var(--bg3);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#A997FF)}
+.bar-val{width:64px;flex-shrink:0;text-align:right;color:var(--text3);font-variant-numeric:tabular-nums;font-size:11px}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}}
+.donut-wrap{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.donut-legend{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.legend-num{margin-left:auto;color:var(--text);font-weight:600}
+svg.donut-chart{display:block;width:auto;height:auto;flex-shrink:0}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+.axis-label{font-size:9px;fill:var(--text3);font-family:'Inter',sans-serif}
+
+.log-list{max-height:320px;overflow-y:auto;margin-top:.4rem;border-top:1px solid var(--border);padding-top:.5rem}
+.log-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 2px;color:var(--text2)}
+.log-row .rname{flex:1;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.log-row .rmeta{color:var(--text3);font-size:10.5px;flex-shrink:0}
+.log-row .rbanner{font-size:9.5px;color:var(--text3);flex-shrink:0;background:var(--bg3);border-radius:999px;padding:1px 7px}
+.log-row .rdel{border:none;background:none;color:var(--text3);cursor:pointer;font-size:13px;flex-shrink:0}
+.log-row .rdel:hover{color:var(--coral)}
+.rarity-pill{font-size:9.5px;font-weight:600;padding:1px 7px;border-radius:999px;flex-shrink:0}
+.rarity-pill.S{background:rgba(201,139,42,.15);color:#EF9F27}
+.rarity-pill.A{background:rgba(123,92,245,.15);color:#A997FF}
+.featured-star{color:var(--gold);font-size:12px}
+
+.currency-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.currency-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem}
+.currency-item .ci-num{font-size:18px;font-weight:700}
+.currency-item .ci-lbl{font-size:10.5px;color:var(--text3);margin-top:2px}
+.currency-item .ci-sub{font-size:10px;color:var(--text3);margin-top:6px}
+
+.mechanic-note{font-size:11px;color:var(--text3);line-height:1.6;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.7rem .85rem;margin-top:.9rem}
+
+/* bulk import */
+.bulk-textarea{
+  width:100%;min-height:140px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  color:var(--text);padding:.7rem .85rem;font-size:12.5px;font-family:'Inter',sans-serif;outline:none;
+  resize:vertical;line-height:1.6;color-scheme:dark;
+}
+.bulk-textarea:focus{border-color:var(--accent)}
+.bulk-textarea::placeholder{color:var(--text3);line-height:1.6}
+.bulk-format-note{font-size:10.5px;color:var(--text3);line-height:1.6;margin-top:.6rem}
+.bulk-format-note code{background:var(--bg3);border-radius:4px;padding:1px 5px;color:var(--text2);font-family:inherit}
+.bulk-actions{display:flex;gap:8px;margin-top:.8rem}
+.bulk-preview-head{font-size:11px;font-weight:600;color:var(--text2);margin:1rem 0 .5rem;text-transform:uppercase;letter-spacing:.04em}
+.bulk-preview-list{max-height:280px;overflow-y:auto;border:1px solid var(--border);border-radius:8px}
+.bulk-preview-row{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:12px;border-bottom:1px solid var(--border)}
+.bulk-preview-row:last-child{border-bottom:none}
+.bulk-preview-row.warn{background:rgba(216,90,48,.06)}
+.bulk-preview-row .rname{flex:1;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bulk-preview-row .rmeta{color:var(--text3);font-size:10.5px;flex-shrink:0}
+.bulk-preview-row .rwarn{color:#F0997B;font-size:10px;flex-shrink:0}
+.bulk-preview-row .featured-star{color:var(--gold);font-size:11px}
+.mechanic-note b{color:var(--text2)}
+.footer-note{font-size:10.5px;color:var(--text3);margin-top:1.5rem;line-height:1.5;text-align:center}
+/* Safety net: strip native number spinners everywhere on this page. */
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-text">
+      <h1>Pull Tracker</h1>
+      <p>Scarborough Fair pity tracking — dice-board mechanics, not guesswork</p>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="dashboard.html"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+      <a class="nav-link" href="nte-tracker.html"><i class="ti ti-checklist"></i><span>Tracker</span></a>
+      <a class="nav-link" href="statistics.html"><i class="ti ti-chart-bar"></i><span>Statistics</span></a>
+      <a class="nav-link" href="characters.html"><i class="ti ti-users"></i><span>Characters</span></a>
+      <a class="nav-link" href="pinkpawheist.html"><i class="ti ti-building-bank"></i><span>Pink Paws Heist</span></a>
+    </div>
+  </div>
+
+  <!-- PITY OVERVIEW -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-dice"></i>Pity Trackers</div>
+        <div class="card-sub">+1 / +10 log a pull without a notable result. Logging an S-Rank below resets pity automatically.</div>
+      </div>
+    </div>
+    <div class="pity-grid" id="pityGrid"></div>
+  </div>
+
+  <!-- LOG A PULL -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-cards"></i>Log a Pull</div>
+        <div class="card-sub">Log one S/A-Rank result at a time — for catching up on a whole banner's history at once, use Bulk Import below</div>
+      </div>
+    </div>
+    <div class="log-form">
+      <div class="csel" id="bannerSel"></div>
+      <input type="hidden" id="pullBanner" value="limitedChar">
+      <input type="text" id="pullName" placeholder="Character / Arc name…">
+      <div class="csel" id="raritySel"></div>
+      <input type="hidden" id="pullRarity" value="S">
+      <label class="check-wrap"><input type="checkbox" id="pullFeatured" checked> Featured</label>
+      <div class="qty-stepper" id="qtyStepper"></div>
+      <input type="hidden" id="pullQty" value="1">
+      <div class="cdate" id="datePicker"></div>
+      <input type="hidden" id="pullDate">
+      <button class="btn-add" onclick="addPull()"><i class="ti ti-plus"></i> Log pull</button>
+    </div>
+    <div class="mechanic-note" id="bannerNote"></div>
+  </div>
+
+  <!-- BULK IMPORT -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-clipboard-text"></i>Bulk Import Pull History</div>
+        <div class="card-sub">Paste your pull history from a banner — one pull per line, oldest first. Pity is recalculated in the order you paste, so list them chronologically.</div>
+      </div>
+    </div>
+    <div class="log-form">
+      <div class="csel" id="bulkBannerSel"></div>
+      <input type="hidden" id="bulkBanner" value="limitedChar">
+      <div class="csel" id="bulkDefaultRaritySel"></div>
+      <input type="hidden" id="bulkDefaultRarity" value="A">
+      <div class="cdate" id="bulkDatePicker"></div>
+      <input type="hidden" id="bulkDate">
+    </div>
+    <textarea class="bulk-textarea" id="bulkText" placeholder="One pull per line, oldest first. Examples:&#10;Chiz&#10;Filler item, A&#10;Nanally, S, F&#10;Sakiri, A, x3&#10;Hathor, S, 2026-06-10"></textarea>
+    <div class="bulk-format-note">
+      Each line: <code>Name</code> or <code>Name, Rarity</code> or <code>Name, Rarity, F</code> for featured, add <code>x3</code> for a repeat count, or a date like <code>2026-06-10</code> to override the batch date above. Unlabeled lines use the default rarity and date selected above.
+    </div>
+    <div class="bulk-actions">
+      <button class="btn-add" style="background:var(--bg3);color:var(--text2);border:1px solid var(--border)" onclick="previewBulkImport()"><i class="ti ti-eye"></i> Preview</button>
+      <button class="btn-add" id="bulkConfirmBtn" style="display:none" onclick="confirmBulkImport()"><i class="ti ti-check"></i> Import <span id="bulkConfirmCount">0</span> pulls</button>
+    </div>
+    <div id="bulkPreviewWrap" style="display:none">
+      <div class="bulk-preview-head">Preview — check this before importing</div>
+      <div class="bulk-preview-list" id="bulkPreviewList"></div>
+      <div class="card-empty" id="bulkPreviewEmpty" style="display:none">No valid lines found — check the format above.</div>
+    </div>
+  </div>
+
+  <!-- LIFETIME STATS -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="ti ti-chart-arcs"></i>Lifetime Stats</div>
+    </div>
+    <div class="quick-grid" id="lifetimeGrid"></div>
+    <div class="two-col" style="margin-top:1rem">
+      <div>
+        <div class="card-sub" style="margin-bottom:.6rem">Pulls by banner</div>
+        <div id="bannerBars"></div>
+      </div>
+      <div>
+        <div class="card-sub" style="margin-bottom:.6rem">S vs A-Rank</div>
+        <div class="donut-wrap" id="rarityDonutWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURRENCY SPENT -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><i class="ti ti-coin"></i>Currency Spent (estimate)</div>
+        <div class="card-sub">Based on pulls tracked here — most dice/keys come from free sources, so treat this as a ceiling, not real spend</div>
+      </div>
+    </div>
+    <div class="currency-grid" id="currencyGrid"></div>
+  </div>
+
+  <!-- PULL LOG -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="ti ti-list"></i>Pull Log</div>
+    </div>
+    <div class="log-list" id="pullLog"></div>
+    <div class="card-empty" id="pullEmpty" style="display:none">No pulls logged yet.</div>
+  </div>
+
+  <div class="footer-note">Pity thresholds and rates are based on Scarborough Fair as documented by community guides (soft/hard pity, no-50/50 on Limited, 25% featured chance on Arcs) and may drift from the live game after balance patches. Everything here is stored locally in this browser only.</div>
+
+</div>
+
+<script>
+// ─── Storage helpers ────────────────────────────────────────────────────────
+const ls = {
+  get:(k,def='[]')=>{try{return JSON.parse(localStorage.getItem(k)||def)}catch{return JSON.parse(def)}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+const getPity = ()=>ls.get('nte_pity','{}');
+const setPity = p=>ls.set('nte_pity',p);
+const getLifetime = ()=>ls.get('nte_pity_lifetime','{}');
+const setLifetime = p=>ls.set('nte_pity_lifetime',p);
+const getPulls = ()=>ls.get('nte_stats_pulls','[]'); // shared with Statistics page's Pull History section
+const setPulls = p=>ls.set('nte_stats_pulls',p);
+const todayStr = ()=>new Date().toISOString().slice(0,10);
+
+// ─── Banner definitions (Scarborough Fair mechanics) ───────────────────────
+const BANNERS = {
+  limitedChar:{
+    label:'Limited Character', currency:'Solid Dice', costPerPull:160, costCurrency:'Annulith',
+    softPity:70, hardPity:90, baseRate:0.99, softRate:19.59, hasFeatured:true, multiOnly:false, color:'#7B5CF5',
+    note:'No 50/50 — every S-Rank you pull is the featured character. Pity carries over to the next Limited banner.',
+  },
+  standardChar:{
+    label:'Standard Character', currency:'Fabricated Dice', costPerPull:160, costCurrency:'Annulith',
+    softPity:70, hardPity:90, baseRate:0.99, softRate:19.59, hasFeatured:false, multiOnly:false, color:'#1D9E75',
+    note:'Any S-Rank agent (not a specific featured unit). A discounted S-Rank selector unlocks after your first 50 pulls.',
+  },
+  arcWeapon:{
+    label:'Arc Research Program', currency:'Tri-Keys', costPerPull:1, costCurrency:'Tri-Keys', annulithEquivPerPull:160,
+    softPity:60, hardPity:80, featuredChance:25, hasFeatured:true, multiOnly:true, color:'#C98B2A',
+    note:'10-pull multis only — no single rolls. Any S-Rank Arc is guaranteed by pull 60, with a 25% chance of being the featured Arc; the featured Arc is guaranteed by pull 80.',
+  },
+};
+const BANNER_KEYS = Object.keys(BANNERS);
+
+function ensurePityDefaults(){
+  const pity=getPity(); const life=getLifetime(); let changed=false,changedL=false;
+  BANNER_KEYS.forEach(k=>{ if(pity[k]===undefined){ pity[k]=0; changed=true; } if(life[k]===undefined){ life[k]={pulls:0,S:0,A:0}; changedL=true; } });
+  if(changed) setPity(pity);
+  if(changedL) setLifetime(life);
+}
+
+function pityStatusLine(key,pity){
+  const b=BANNERS[key];
+  if(key==='arcWeapon'){
+    if(pity>=b.hardPity) return 'Featured Arc guaranteed on your next pull.';
+    if(pity>=b.softPity) return `Any S-Rank Arc guaranteed — 25% chance it\u2019s featured. Featured guaranteed by pull ${b.hardPity}.`;
+    return `Base rate. Any S-Rank Arc guaranteed by pull ${b.softPity}.`;
+  }
+  if(pity>=b.hardPity) return 'S-Rank guaranteed on your next pull.';
+  if(pity>=b.softPity) return `Soft pity active — ~${b.softRate}% per pull.`;
+  return `Base rate ~${b.baseRate}% per pull. Soft pity kicks in at ${b.softPity}.`;
+}
+
+// ─── Pity cards ─────────────────────────────────────────────────────────────
+function renderPityCards(){
+  const pity=getPity();
+  document.getElementById('pityGrid').innerHTML = BANNER_KEYS.map(key=>{
+    const b=BANNERS[key], p=pity[key]||0;
+    const pct=Math.min(100,Math.round(p/b.hardPity*100));
+    const softPct=Math.round(b.softPity/b.hardPity*100);
+    return `<div class="pity-card">
+      <div class="pity-card-head"><span class="pity-dot" style="background:${b.color}"></span><span class="pity-card-title">${b.label}</span></div>
+      <div class="pity-card-currency">${b.currency} · ${b.costCurrency==='Tri-Keys'?'10 Tri-Keys/multi':b.costPerPull+' '+b.costCurrency+'/pull'}</div>
+      <div class="pity-count"><span class="pity-num">${p}</span><span class="pity-max">/ ${b.hardPity}</span></div>
+      <div class="pity-track">
+        <div class="pity-fill" style="width:${pct}%;background:${b.color}"></div>
+        <div class="pity-soft-marker" style="left:${softPct}%"></div>
+      </div>
+      <div class="pity-status">${pityStatusLine(key,p)}</div>
+      <div class="pity-actions">
+        <button class="pity-btn" onclick="bumpPity('${key}',1)">+1 pull</button>
+        <button class="pity-btn" onclick="bumpPity('${key}',10)">+10 (multi)</button>
+        <button class="pity-btn reset-btn" onclick="resetPity('${key}')">Reset</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function bumpPity(key,n){
+  const pity=getPity(); pity[key]=Math.min(BANNERS[key].hardPity,(pity[key]||0)+n); setPity(pity);
+  const life=getLifetime(); life[key]=life[key]||{pulls:0,S:0,A:0}; life[key].pulls+=n; setLifetime(life);
+  renderPityCards(); renderLifetime();
+}
+function resetPity(key){
+  if(!confirm(`Reset ${BANNERS[key].label} pity to 0? This doesn't remove any logged pulls.`)) return;
+  const pity=getPity(); pity[key]=0; setPity(pity);
+  renderPityCards();
+}
+
+// ─── Log a pull form ────────────────────────────────────────────────────────
+let bannerSelWidget, raritySelWidget, qtyStepperWidget, datePickerWidget;
+let bulkBannerSelWidget, bulkRaritySelWidget, bulkDatePickerWidget;
+let bulkParsedPulls=[]; // holds the previewed batch until the person confirms import
+function updateBannerNote(){
+  const key=document.getElementById('pullBanner').value;
+  const b=BANNERS[key];
+  document.getElementById('bannerNote').innerHTML = `<b>${b.label}:</b> ${b.note}`;
+  document.getElementById('pullFeatured').closest('.check-wrap').style.display = b.hasFeatured ? 'flex' : 'none';
+  // Arc Research Program is multi-only — qty must be a multiple of 10
+  if(b.multiOnly){
+    const cur=parseInt(document.getElementById('pullQty').value,10)||10;
+    qtyStepperWidget.setValue(Math.max(10, Math.round(cur/10)*10 || 10));
+  }
+}
+function addPull(){
+  const banner=document.getElementById('pullBanner').value;
+  const name=document.getElementById('pullName').value.trim();
+  const rarity=document.getElementById('pullRarity').value;
+  const featured=BANNERS[banner].hasFeatured && document.getElementById('pullFeatured').checked;
+  let qty=parseInt(document.getElementById('pullQty').value,10)||1;
+  if(BANNERS[banner].multiOnly) qty=Math.max(10,Math.round(qty/10)*10);
+  const date=document.getElementById('pullDate').value||todayStr();
+  const finalName = name || (rarity==='S'?'S-Rank pull':'A-Rank pull');
+
+  const pulls=getPulls();
+  pulls.push({id:'p_'+Date.now(),name:finalName,rarity,qty,date,banner,featured});
+  setPulls(pulls);
+
+  // update pity: qty always advances it; an S-Rank result resets it (A-Rank does not, per Scarborough Fair rules)
+  const pity=getPity();
+  pity[banner]=(pity[banner]||0)+qty;
+  if(rarity==='S') pity[banner]=0;
+  setPity(pity);
+
+  const life=getLifetime();
+  life[banner]=life[banner]||{pulls:0,S:0,A:0};
+  life[banner].pulls+=qty;
+  life[banner][rarity]=(life[banner][rarity]||0)+1;
+  setLifetime(life);
+
+  document.getElementById('pullName').value='';
+  renderAll();
+}
+function deletePull(id){
+  setPulls(getPulls().filter(p=>p.id!==id));
+  renderLog(); renderLifetime(); renderCurrency();
+}
+
+// ─── Bulk import ────────────────────────────────────────────────────────────
+// Line format: Name[, S|A][, F][, xN][, YYYY-MM-DD] — any order after the name, comma-separated.
+// Unrecognized trailing tokens are folded back into the name rather than silently dropped.
+function parseBulkLine(line, defaultRarity, defaultDate, banner){
+  const parts=line.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!parts.length) return null;
+  let rarity=null, featured=false, qty=null, date=null;
+  const nameParts=[parts[0]];
+  for(let i=1;i<parts.length;i++){
+    const tok=parts[i];
+    if(/^S$/i.test(tok)){ rarity='S'; continue; }
+    if(/^A$/i.test(tok)){ rarity='A'; continue; }
+    if(/^F(eatured)?$/i.test(tok)){ featured=true; continue; }
+    if(/^x?\d+$/i.test(tok)){ qty=parseInt(tok.replace(/^x/i,''),10); continue; }
+    if(/^\d{4}-\d{2}-\d{2}$/.test(tok)){ date=tok; continue; }
+    nameParts.push(tok); // unrecognized — treat as part of the name rather than lose it
+  }
+  let name=nameParts.join(', ').trim();
+  if(!name) return null;
+  if(!rarity) rarity=defaultRarity;
+  if(!qty) qty=1;
+  if(BANNERS[banner].multiOnly) qty=Math.max(10,Math.round(qty/10)*10);
+  if(!date) date=defaultDate;
+  if(!BANNERS[banner].hasFeatured) featured=false;
+  return {name, rarity, featured, qty, date};
+}
+
+function previewBulkImport(){
+  const banner=document.getElementById('bulkBanner').value;
+  const defaultRarity=document.getElementById('bulkDefaultRarity').value;
+  const defaultDate=document.getElementById('bulkDate').value||todayStr();
+  const raw=document.getElementById('bulkText').value;
+  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+  bulkParsedPulls=lines.map(l=>parseBulkLine(l,defaultRarity,defaultDate,banner)).filter(Boolean);
+
+  const wrap=document.getElementById('bulkPreviewWrap');
+  const listEl=document.getElementById('bulkPreviewList');
+  const emptyEl=document.getElementById('bulkPreviewEmpty');
+  const confirmBtn=document.getElementById('bulkConfirmBtn');
+  wrap.style.display='block';
+
+  if(!bulkParsedPulls.length){
+    emptyEl.style.display='block';
+    listEl.innerHTML='';
+    confirmBtn.style.display='none';
+    return;
+  }
+  emptyEl.style.display='none';
+  confirmBtn.style.display='inline-flex';
+  document.getElementById('bulkConfirmCount').textContent=bulkParsedPulls.length;
+
+  listEl.innerHTML=bulkParsedPulls.map((p,i)=>`
+    <div class="bulk-preview-row">
+      <span class="rarity-pill ${p.rarity}">${p.rarity}</span>
+      <span class="rname">${p.name}${p.featured?' <i class="ti ti-star-filled featured-star" title="Featured"></i>':''}${p.qty>1?` ×${p.qty}`:''}</span>
+      <span class="rmeta">${p.date}</span>
+    </div>
+  `).join('');
+}
+
+function confirmBulkImport(){
+  if(!bulkParsedPulls.length) return;
+  const banner=document.getElementById('bulkBanner').value;
+  const pulls=getPulls();
+  const pity=getPity();
+  const life=getLifetime();
+  life[banner]=life[banner]||{pulls:0,S:0,A:0};
+
+  // Process in the order pasted (oldest first) so pity resets land on the correct pull.
+  bulkParsedPulls.forEach(p=>{
+    pulls.push({id:'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:p.name,rarity:p.rarity,qty:p.qty,date:p.date,banner,featured:p.featured});
+    pity[banner]=(pity[banner]||0)+p.qty;
+    if(p.rarity==='S') pity[banner]=0;
+    life[banner].pulls+=p.qty;
+    life[banner][p.rarity]=(life[banner][p.rarity]||0)+1;
+  });
+
+  setPulls(pulls); setPity(pity); setLifetime(life);
+
+  document.getElementById('bulkText').value='';
+  document.getElementById('bulkPreviewWrap').style.display='none';
+  document.getElementById('bulkConfirmBtn').style.display='none';
+  bulkParsedPulls=[];
+  renderAll();
+}
+
+// ─── Lifetime stats ─────────────────────────────────────────────────────────
+function barRow(label,val,max,color){
+  const pct=max?Math.min(100,Math.round(val/max*100)):0;
+  return `<div class="bar-row">
+    <div class="lbl" title="${label}">${label}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color||'linear-gradient(90deg,var(--accent),#A997FF)'}"></div></div>
+    <div class="bar-val">${val} pulls</div>
+  </div>`;
+}
+function donutChart(segments,size=120,stroke=16){
+  const total=segments.reduce((s,x)=>s+x.value,0);
+  const r=(size-stroke)/2, c=size/2, circumf=2*Math.PI*r;
+  let offset=0, paths='';
+  if(total===0){ paths=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--bg3)" stroke-width="${stroke}"/>`; }
+  else{
+    segments.forEach(seg=>{
+      if(seg.value<=0) return;
+      const frac=seg.value/total, len=frac*circumf;
+      paths+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${seg.color}" stroke-width="${stroke}"
+        stroke-dasharray="${len} ${circumf-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${c} ${c})" stroke-linecap="butt"/>`;
+      offset+=len;
+    });
+  }
+  return `<svg class="donut-chart" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
+    ${paths}
+    <text x="${c}" y="${c-3}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--text)" font-family="Inter,sans-serif">${total}</text>
+    <text x="${c}" y="${c+14}" text-anchor="middle" font-size="9" fill="var(--text3)" font-family="Inter,sans-serif">total</text>
+  </svg>`;
+}
+function legendHTML(segments){
+  return `<div class="donut-legend">${segments.map(s=>`
+    <div class="legend-row"><span class="legend-dot" style="background:${s.color}"></span>${s.label}<span class="legend-num">${s.value}</span></div>
+  `).join('')}</div>`;
+}
+function renderLifetime(){
+  const life=getLifetime();
+  const totalPulls=BANNER_KEYS.reduce((s,k)=>s+((life[k]&&life[k].pulls)||0),0);
+  const totalS=BANNER_KEYS.reduce((s,k)=>s+((life[k]&&life[k].S)||0),0);
+  const totalA=BANNER_KEYS.reduce((s,k)=>s+((life[k]&&life[k].A)||0),0);
+  const avgPerS = totalS ? Math.round(totalPulls/totalS) : null;
+  document.getElementById('lifetimeGrid').innerHTML=[
+    {num:totalPulls,lbl:'Total Pulls'},
+    {num:totalS,lbl:'S-Ranks'},
+    {num:totalA,lbl:'A-Ranks'},
+    {num:avgPerS===null?'—':avgPerS,lbl:'Pulls / S-Rank'},
+  ].map(c=>`<div class="quick-card"><div class="quick-num">${c.num}</div><div class="quick-lbl">${c.lbl}</div></div>`).join('');
+
+  document.getElementById('bannerBars').innerHTML = BANNER_KEYS.map(k=>
+    barRow(BANNERS[k].label,(life[k]&&life[k].pulls)||0,Math.max(1,totalPulls),BANNERS[k].color)
+  ).join('');
+
+  document.getElementById('rarityDonutWrap').innerHTML = `
+    ${donutChart([{label:'S-Rank',value:totalS,color:'#C98B2A'},{label:'A-Rank',value:totalA,color:'#7B5CF5'}],110,15)}
+    ${legendHTML([{label:'S-Rank',value:totalS,color:'#C98B2A'},{label:'A-Rank',value:totalA,color:'#7B5CF5'}])}
+  `;
+}
+
+// ─── Currency spent estimate ────────────────────────────────────────────────
+function renderCurrency(){
+  const life=getLifetime();
+  document.getElementById('currencyGrid').innerHTML = BANNER_KEYS.map(k=>{
+    const b=BANNERS[k], pulls=(life[k]&&life[k].pulls)||0;
+    if(b.costCurrency==='Tri-Keys'){
+      const annulith=pulls*b.annulithEquivPerPull;
+      return `<div class="currency-item">
+        <div class="ci-num">${pulls.toLocaleString()} Tri-Keys</div>
+        <div class="ci-lbl">${b.label} · ${pulls} pulls (${Math.round(pulls/10)} multis)</div>
+        <div class="ci-sub">≈ ${annulith.toLocaleString()} Annulith equivalent</div>
+      </div>`;
+    }
+    const cost=pulls*b.costPerPull;
+    return `<div class="currency-item">
+      <div class="ci-num">${cost.toLocaleString()} ${b.costCurrency}</div>
+      <div class="ci-lbl">${b.label} · ${pulls} pulls</div>
+      <div class="ci-sub">${b.costPerPull} ${b.costCurrency} per pull</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── Pull log ───────────────────────────────────────────────────────────────
+function renderLog(){
+  const pulls=getPulls().slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const emptyEl=document.getElementById('pullEmpty');
+  if(!pulls.length){ emptyEl.style.display='block'; document.getElementById('pullLog').innerHTML=''; return; }
+  emptyEl.style.display='none';
+  document.getElementById('pullLog').innerHTML = pulls.slice().reverse().slice(0,60).map(p=>{
+    const b=BANNERS[p.banner];
+    return `<div class="log-row">
+      <span class="rarity-pill ${p.rarity}">${p.rarity}</span>
+      <span class="rname">${p.name}${p.featured?' <i class="ti ti-star-filled featured-star" title="Featured"></i>':''}${p.qty>1?` ×${p.qty}`:''}</span>
+      <span class="rbanner">${b?b.label:p.banner||'—'}</span>
+      <span class="rmeta">${p.date}</span>
+      <button class="rdel" onclick="deletePull('${p.id}')" title="Remove"><i class="ti ti-x"></i></button>
+    </div>`;
+  }).join('');
+}
+
+// ─── Custom themed form components (select / date / stepper) ──────────────
+function closeAllPopups(except){
+  document.querySelectorAll('.csel.open,.cdate.open').forEach(el=>{ if(el!==except) el.classList.remove('open'); });
+}
+document.addEventListener('click',()=>closeAllPopups());
+window.addEventListener('resize',()=>closeAllPopups());
+function positionPopup(container, panelSel){
+  const panel=container.querySelector(panelSel);
+  if(!panel) return;
+  panel.style.left=''; panel.style.right=''; panel.style.top=''; panel.style.bottom='';
+  const rect=panel.getBoundingClientRect();
+  const vw=window.innerWidth, vh=window.innerHeight, margin=8;
+  if(rect.right>vw-margin){ panel.style.left='auto'; panel.style.right='0'; }
+  if(rect.left<margin){ panel.style.left='0'; panel.style.right='auto'; }
+  const rect2=panel.getBoundingClientRect();
+  if(rect2.bottom>vh-margin){ panel.style.top='auto'; panel.style.bottom='calc(100% + 6px)'; }
+  if(rect2.top<margin){ panel.style.top='calc(100% + 6px)'; panel.style.bottom='auto'; }
+}
+function buildCustomSelect(containerId, hiddenId, options, onChange){
+  const container=document.getElementById(containerId);
+  const hidden=document.getElementById(hiddenId);
+  let opts=options;
+  function render(){
+    const current=opts.find(o=>o.value===hidden.value) || opts[0] || {value:'',label:'—'};
+    if(hidden.value!==current.value) hidden.value=current.value;
+    container.innerHTML=`<button type="button" class="csel-btn"><span class="csel-label"></span><i class="ti ti-chevron-down"></i></button><div class="csel-menu"></div>`;
+    container.querySelector('.csel-label').textContent=current.label;
+    const menu=container.querySelector('.csel-menu');
+    opts.forEach(o=>{
+      const opt=document.createElement('div');
+      opt.className='csel-opt'+(o.value===current.value?' selected':'');
+      opt.textContent=o.label;
+      opt.addEventListener('click',e=>{
+        e.stopPropagation();
+        hidden.value=o.value;
+        container.classList.remove('open');
+        render();
+        if(onChange) onChange(o.value);
+      });
+      menu.appendChild(opt);
+    });
+    container.querySelector('.csel-btn').addEventListener('click',e=>{
+      e.stopPropagation();
+      const isOpen=container.classList.contains('open');
+      closeAllPopups(container);
+      container.classList.toggle('open',!isOpen);
+      if(!isOpen) positionPopup(container,'.csel-menu');
+    });
+  }
+  render();
+  return {render, setOptions(newOpts){ opts=newOpts; render(); }};
+}
+function buildDatePicker(containerId, hiddenId, onChange){
+  const container=document.getElementById(containerId);
+  const hidden=document.getElementById(hiddenId);
+  let viewDate = hidden.value ? new Date(hidden.value+'T00:00:00') : new Date();
+  function fmtLabel(iso){
+    if(!iso) return 'Select date';
+    const d=new Date(iso+'T00:00:00');
+    return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  }
+  function render(){
+    container.innerHTML=`
+      <button type="button" class="cdate-btn"><i class="ti ti-calendar"></i><span class="cdate-label"></span></button>
+      <div class="cdate-panel">
+        <div class="cdate-head">
+          <button type="button" class="cdate-nav" data-dir="-1"><i class="ti ti-chevron-left"></i></button>
+          <span class="cdate-month"></span>
+          <button type="button" class="cdate-nav" data-dir="1"><i class="ti ti-chevron-right"></i></button>
+        </div>
+        <div class="cdate-weekdays">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span>${d}</span>`).join('')}</div>
+        <div class="cdate-days"></div>
+        <div class="cdate-foot"><button type="button" class="cdate-clear">Clear</button><button type="button" class="cdate-today">Today</button></div>
+      </div>`;
+    container.querySelector('.cdate-label').textContent=fmtLabel(hidden.value);
+    container.querySelector('.cdate-month').textContent=viewDate.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    const daysEl=container.querySelector('.cdate-days');
+    const y=viewDate.getFullYear(), m=viewDate.getMonth();
+    const firstDay=new Date(y,m,1).getDay();
+    const daysInMonth=new Date(y,m+1,0).getDate();
+    const daysInPrevMonth=new Date(y,m,0).getDate();
+    const todayISO=todayStr();
+    const cells=[];
+    for(let i=firstDay-1;i>=0;i--) cells.push({day:daysInPrevMonth-i,other:true,iso:null});
+    for(let d=1; d<=daysInMonth; d++) cells.push({day:d,other:false,iso:`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`});
+    while(cells.length%7!==0) cells.push({day:cells.length,other:true,iso:null});
+    cells.forEach(c=>{
+      const el=document.createElement('div');
+      el.textContent=c.day;
+      el.className='cdate-day'+(c.other?' other-month':'')+(c.iso===todayISO?' today':'')+(c.iso&&c.iso===hidden.value?' selected':'');
+      if(c.iso) el.addEventListener('click',e=>{
+        e.stopPropagation();
+        hidden.value=c.iso;
+        container.classList.remove('open');
+        render();
+        if(onChange) onChange(c.iso);
+      });
+      daysEl.appendChild(el);
+    });
+    container.querySelectorAll('.cdate-nav').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        e.stopPropagation();
+        viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+parseInt(btn.dataset.dir,10),1);
+        render();
+        container.classList.add('open');
+        positionPopup(container,'.cdate-panel');
+      });
+    });
+    container.querySelector('.cdate-clear').addEventListener('click',e=>{
+      e.stopPropagation(); hidden.value=''; container.classList.remove('open'); render(); if(onChange) onChange('');
+    });
+    container.querySelector('.cdate-today').addEventListener('click',e=>{
+      e.stopPropagation(); hidden.value=todayStr(); viewDate=new Date(); container.classList.remove('open'); render(); if(onChange) onChange(hidden.value);
+    });
+    container.querySelector('.cdate-btn').addEventListener('click',e=>{
+      e.stopPropagation();
+      const isOpen=container.classList.contains('open');
+      closeAllPopups(container);
+      container.classList.toggle('open',!isOpen);
+      if(!isOpen) positionPopup(container,'.cdate-panel');
+    });
+  }
+  render();
+  return {render, setValue(iso){ hidden.value=iso; viewDate= iso? new Date(iso+'T00:00:00') : new Date(); render(); }};
+}
+function buildStepper(containerId, hiddenId, opts={min:1,max:999,step:1}){
+  const container=document.getElementById(containerId);
+  const hidden=document.getElementById(hiddenId);
+  function render(){
+    const v=parseInt(hidden.value,10)||opts.min||1;
+    container.innerHTML=`<button type="button" class="qty-btn qty-minus">−</button><span class="qty-val">${v}</span><button type="button" class="qty-btn qty-plus">+</button>`;
+    const step=opts.step||1;
+    container.querySelector('.qty-minus').addEventListener('click',()=>{ hidden.value=Math.max(opts.min,(parseInt(hidden.value,10)||1)-step); render(); });
+    container.querySelector('.qty-plus').addEventListener('click',()=>{ hidden.value=Math.min(opts.max,(parseInt(hidden.value,10)||1)+step); render(); });
+  }
+  hidden.value=hidden.value||opts.min||1;
+  render();
+  return {render, setValue(v){ hidden.value=v; render(); }};
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────────
+function initWidgets(){
+  document.getElementById('pullDate').value=todayStr();
+  document.getElementById('bulkDate').value=todayStr();
+  bannerSelWidget=buildCustomSelect('bannerSel','pullBanner',BANNER_KEYS.map(k=>({value:k,label:BANNERS[k].label})),(val)=>{
+    if(BANNERS[val].multiOnly) qtyStepperWidget.setValue(10);
+    updateBannerNote();
+  });
+  raritySelWidget=buildCustomSelect('raritySel','pullRarity',[{value:'S',label:'S-Rank'},{value:'A',label:'A-Rank'}]);
+  qtyStepperWidget=buildStepper('qtyStepper','pullQty',{min:1,max:990,step:1});
+  datePickerWidget=buildDatePicker('datePicker','pullDate');
+  updateBannerNote();
+  bulkBannerSelWidget=buildCustomSelect('bulkBannerSel','bulkBanner',BANNER_KEYS.map(k=>({value:k,label:BANNERS[k].label})));
+  bulkRaritySelWidget=buildCustomSelect('bulkDefaultRaritySel','bulkDefaultRarity',[{value:'A',label:'Default: A-Rank'},{value:'S',label:'Default: S-Rank'}]);
+  bulkDatePickerWidget=buildDatePicker('bulkDatePicker','bulkDate');
+}
+function renderAll(){
+  ensurePityDefaults();
+  renderPityCards();
+  renderLifetime();
+  renderCurrency();
+  renderLog();
+}
+ensurePityDefaults();
+initWidgets();
+renderAll();
+</script>
+</body>
+</html>
