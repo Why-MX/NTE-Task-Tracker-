@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTE Event Guide — Neverness to Everness</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+  --gap: clamp(8px, 2vw, 14px);
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+.app{max-width:1080px;width:100%;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem;overflow-x:hidden}
+
+/* ── Header ── */
+.header{display:flex;align-items:center;gap:var(--gap);margin-bottom:clamp(1.25rem,4vw,2rem);flex-wrap:wrap;row-gap:10px}
+.logo{
+  width:clamp(40px,8vw,52px);height:clamp(40px,8vw,52px);border-radius:clamp(10px,2vw,14px);
+  background:linear-gradient(135deg,#7B5CF5,#3B2FA0);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 0 24px rgba(123,92,245,.25);
+}
+.logo i{font-size:clamp(20px,4vw,25px);color:#fff}
+.header-text{flex:1;min-width:0}
+.header-text h1{font-size:clamp(16px,4vw,22px);font-weight:600;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-text p{font-size:clamp(11px,2.5vw,13px);color:var(--text2);margin-top:2px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.stats-link{
+  display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 11px;color:var(--text2);text-decoration:none;font-size:clamp(11px,2.5vw,12px);
+  transition:all .15s;flex-shrink:0;cursor:pointer;font-family:'Inter',sans-serif;
+}
+.stats-link:hover{border-color:var(--accent);color:var(--text)}
+.stats-link i{font-size:14px}
+@media(max-width:640px){.stats-link span{display:none}.stats-link{padding:7px 9px}}
+
+/* ── Section labels ── */
+.section-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:0 0 .6rem;padding-left:4px;display:flex;align-items:center;gap:8px}
+.section-count{background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:999px;padding:1px 8px;font-size:10px;font-weight:600;letter-spacing:0;text-transform:none}
+.section-block{margin-bottom:2.25rem}
+
+/* ── Filter pills ── */
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.filter-pill{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:500;
+  cursor:pointer;border:1px solid var(--border);color:var(--text3);background:transparent;transition:all .15s;user-select:none;-webkit-tap-highlight-color:transparent}
+.filter-pill .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:currentColor}
+.filter-pill:hover{color:var(--text2)}
+
+/* ── Table ── */
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead th{
+  background:var(--bg3);border-bottom:1px solid var(--border);padding:10px 14px;text-align:left;
+  font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);white-space:nowrap;
+}
+tbody tr{border-bottom:1px solid var(--border);transition:background .12s;cursor:default}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg3)}
+td{padding:13px 14px;font-size:12.5px;color:var(--text2);vertical-align:top;line-height:1.55}
+td.col-event{width:22%;min-width:170px}
+td.col-duration{width:15%;min-width:130px;white-space:nowrap;color:var(--text2);font-variant-numeric:tabular-nums}
+td.col-details{width:33%}
+td.col-rewards{width:30%}
+
+.ev-name{display:flex;align-items:flex-start;gap:8px}
+.ev-name .cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.ev-name-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ev-name-text b{font-size:13px;color:var(--text);font-weight:600;line-height:1.4;word-break:break-word}
+.ev-cat-label{font-size:10px;color:var(--text3)}
+
+.dur-badge{display:inline-block;font-size:10px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.dur-live{color:#5DCAA5;background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.25)}
+.dur-ended{color:var(--text3);background:transparent;border:1px solid var(--border)}
+.dur-upcoming{color:var(--accent);background:rgba(123,92,245,.1);border:1px solid rgba(123,92,245,.2)}
+.dur-perm{color:#5DCAA5;background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.25)}
+
+.rewards-cell{display:flex;flex-wrap:wrap;gap:5px}
+.reward-chip{font-size:10px;color:var(--text2);background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.no-rewards{color:var(--text3);font-size:11.5px}
+
+.empty-state{text-align:center;padding:2rem 1rem;color:var(--text3);font-size:12.5px}
+.empty-state i{font-size:26px;display:block;margin-bottom:8px;color:var(--text3)}
+
+.tip-box{background:rgba(123,92,245,.08);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;
+  margin-bottom:1.5rem;font-size:clamp(11.5px,2.5vw,12.5px);color:var(--text2);line-height:1.65;word-break:break-word}
+.tip-box b{color:var(--text);font-weight:500}
+
+/* ── Responsive table -> stacked cards ── */
+@media(max-width:760px){
+  .tbl-wrap{background:transparent;border:none}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{
+    background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+    margin-bottom:10px;padding:4px 0;overflow:hidden;
+  }
+  tbody tr:hover{background:var(--bg2)}
+  td{padding:8px 14px;border-bottom:none}
+  td.col-event{padding-top:13px;padding-bottom:6px}
+  td.col-duration{padding-top:0;padding-bottom:6px}
+  td.col-details,td.col-rewards{padding-top:2px}
+  td.col-rewards{padding-bottom:13px}
+  td::before{content:attr(data-label);display:block;font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:4px}
+  td.col-event::before{display:none}
+}
+
+@media(max-width:420px){
+  .app{padding-left:.85rem;padding-right:.85rem}
+  .header-text h1{font-size:15px}
+  .header-text p{display:none}
+  .filter-pill{font-size:10px;padding:4px 9px}
+  td{font-size:12px}
+  .ev-name-text b{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo"><i class="ti ti-list-details"></i></div>
+    <div class="header-text">
+      <h1>Event Guide</h1>
+      <p>Neverness to Everness — full reference of every event, banner &amp; system</p>
+    </div>
+    <div class="header-right">
+      <a class="stats-link" href="nte-anomaly-furniture.html" title="Anomaly Furniture Guide"><i class="ti ti-armchair-2"></i><span>Furniture</span></a>
+      <a class="stats-link" href="nte-fishing-guide.html" title="Fishing Guide"><i class="ti ti-fish"></i><span>Fishing</span></a>
+      <a class="stats-link" href="nte-event-calendar.html" title="Event Calendar"><i class="ti ti-calendar-event"></i><span>Calendar</span></a>
+      <a class="stats-link" href="nte-tracker.html" title="Task Tracker"><i class="ti ti-checklist"></i><span>Tracker</span></a>
+    </div>
+  </div>
+
+  <div class="tip-box"><b>Note:</b> this reads the same event data as the Event Calendar (saved in this browser), so anything you edit there is reflected here too. Dates are server time (UTC+8) — check in-game for the exact reset time in your region.</div>
+
+  <!-- Filters -->
+  <div class="section-label">Filter</div>
+  <div class="filter-row" id="filterRow"></div>
+
+  <!-- Upcoming -->
+  <div class="section-block">
+    <div class="section-label">List of Upcoming Events <span class="section-count" id="countUpcoming">0</span></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Event</th><th>Duration</th><th>Event Details</th><th>Rewards</th></tr></thead>
+      <tbody id="tblUpcoming"></tbody>
+    </table></div>
+  </div>
+
+  <!-- Current / Live -->
+  <div class="section-block">
+    <div class="section-label">List of Current Events <span class="section-count" id="countCurrent">0</span></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Event</th><th>Duration</th><th>Event Details</th><th>Rewards</th></tr></thead>
+      <tbody id="tblCurrent"></tbody>
+    </table></div>
+  </div>
+
+  <!-- Permanent -->
+  <div class="section-block">
+    <div class="section-label">All Permanent Events <span class="section-count" id="countPermanent">0</span></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Event</th><th>Duration</th><th>Event Details</th><th>Rewards</th></tr></thead>
+      <tbody id="tblPermanent"></tbody>
+    </table></div>
+  </div>
+
+  <!-- Previous -->
+  <div class="section-block">
+    <div class="section-label">List of Previous Events <span class="section-count" id="countPrevious">0</span></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Event</th><th>Duration</th><th>Event Details</th><th>Rewards</th></tr></thead>
+      <tbody id="tblPrevious"></tbody>
+    </table></div>
+  </div>
+
+</div>
+
+<script>
+/* ══════════════ Config (mirrors nte-event-calendar.html) ══════════════ */
+const CATS = {
+  banner:      { label:'Banner / Gacha',  color:'#7B5CF5', icon:'ti-cards' },
+  livestream:  { label:'Livestream',      color:'#1D9E75', icon:'ti-broadcast' },
+  maintenance: { label:'Maintenance',     color:'#D85A30', icon:'ti-tool' },
+  update:      { label:'Update / Patch',  color:'#EF9F27', icon:'ti-download' },
+  event:       { label:'Limited Event',   color:'#3B82F6', icon:'ti-sparkles' },
+  other:       { label:'Other',           color:'#9E9AC0', icon:'ti-dots' }
+};
+const STORE_KEY = 'nte_cal_events_v2'; // same key the Event Calendar page uses
+
+const PERMANENT_EVENTS = [
+  { title:'Login Gift',
+    desc:'Log in to NTE for fifteen days since joining for daily rewards!',
+    rewards:['Solid Dice','Aurelia','Stellar Veil'] },
+  { title:"Anomaly Hunter's Journey",
+    desc:'Increase your Hunter Level to claim generous rewards!',
+    rewards:['Fabricated Dice','Solid Dice','Tri-Key','Annulith'] },
+  { title:"Hunter's Journal",
+    desc:'Reach certain milestones to receive special rewards, including a permanently-available S-Class Arc.',
+    rewards:['Solid Dice','Fabricated Dice','Tri-Key','Appraiser: Chiz','Appraiser: Haniel','Arc: Contemplative Cat','S-Class Cartridges'] },
+  { title:'BigOwl Express',
+    desc:'Clear Beyond the Rails – Fracture Circle to receive Haniel (permanently available) and other rewards!',
+    rewards:['Haniel','Annulith','Fons','Shadow Creed','Speedy Hedgehog','Silver Carrota'] },
+  { title:'City Guide',
+    desc:'Complete things around Hethereau City to receive special rewards!',
+    rewards:['Annulith'] },
+  { title:'Arc Collection',
+    desc:'Find certain Arcs around Hethereau City to receive rewards!',
+    rewards:['Annulith','Chaotic Dye','Beetle Coin'] }
+];
+
+/* Default/fallback dataset — identical to the Event Calendar's seed data, used only if
+   nothing is found under the shared localStorage key (e.g. this page opened standalone). */
+const DEFAULT_EVENTS = [
+    { title:'Global Launch — Version 1.0', category:'update',
+      start:'2026-04-29', end:'2026-04-29', allDay:true, time:'',
+      notes:'NTE launches worldwide on PC, PS5, Mac, iOS and Android (CN open beta was April 23).' },
+    { title:'Nanally Banner — "Ichi-daime" (Ver. 1.0 Phase 1)', category:'banner',
+      start:'2026-04-29', end:'2026-05-13', allDay:true, time:'',
+      notes:'First limited S-Class banner, Anima/Plasma DPS. A-rank rate-up: Adler, Edgar, Mint.' },
+    { title:'Tiger Perks', category:'event',
+      start:'2026-04-29', end:'2026-05-13', allDay:true, time:'',
+      notes:'Pull in the Nanally banner a certain number of times to receive cosmetics — Glider Skin: Underboss-of-the-Underboss, Livery: Tiger Incoming!, Nanally Skin: Phoenix Kick.' },
+    { title:'Launch Week Hotfix', category:'maintenance',
+      start:'2026-05-01', end:'2026-05-01', allDay:true, time:'',
+      notes:'First post-launch hotfix, two days after global release.' },
+    { title:'Hotori Banner — "Misty Tipsy Style" (Ver. 1.0 Phase 2)', category:'banner',
+      start:'2026-05-13', end:'2026-06-03', allDay:true, time:'',
+      notes:'Second limited S-Class banner, Cosmos time-stop DPS.' },
+    { title:"Zero's Companion", category:'event',
+      start:'2026-05-13', end:'2026-05-27', allDay:true, time:'',
+      notes:'Assign a companion to grow and earn additional resources as you go. Rewards: Annulith, Hunter Guides, Dyes, Beetle Coins.' },
+    { title:'Hourglass Perks', category:'event',
+      start:'2026-05-13', end:'2026-06-03', allDay:true, time:'',
+      notes:'Pull in the Hotori "Misty Tipsy Style" banner a certain number of times to receive cosmetics — Glider Skin: Orchid Breeze, Livery: Autumn Haze, Hotori Skin: Priceless Orchid.' },
+    { title:'Whisker Patrol', category:'event',
+      start:'2026-05-27', end:'2026-06-03', allDay:true, time:'',
+      notes:'Beat Garuda Members and Anomalies for event points. Rewards: Annulith, Fons, Expansion Core.' },
+    { title:'Version 1.1 Preview Special Program (Livestream)', category:'livestream',
+      start:'2026-05-23', end:'2026-05-23', allDay:false, time:'19:30',
+      notes:'Reveals Lacrimosa & Chaos, Sunward Island, Porsche collab, Bagel chat app. 3 redeem codes.' },
+    { title:'Version 1.1 "Dreamwalk Corridor" Launches', category:'update',
+      start:'2026-06-03', end:'2026-06-03', allDay:false, time:'06:00',
+      notes:'Maintenance 06:00–11:00 (UTC+8). New story episode, Sunward Island, Everdriving mystery boxes, Porsche 918 Spyder collab.' },
+    { title:'Lacrimosa Banner — "Fading Reverie" (Ver. 1.1 Phase 1)', category:'banner',
+      start:'2026-06-03', end:'2026-06-24', allDay:true, time:'',
+      notes:'Chaos-attribute S-Class AoE burst DPS. A-rank rate-up: Mint, Edgar, Adler.' },
+    { title:'Daydream Perks', category:'event',
+      start:'2026-06-03', end:'2026-06-24', allDay:true, time:'',
+      notes:'Pull in the Lacrimosa "Fading Reverie" banner a certain number of times to receive cosmetics — Tomato Duo Glider, Tomato Cruise Livery, Gilded Rhapsody.' },
+    { title:'Everdriving Mystery Box', category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'Purchase pulls for a chance at the Porsche 918 Spyder collab rewards — Perfect Partners, Heartbeat Moment, Fabricated Dice.' },
+    { title:'Underground Circuit', category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'A 6-player free-for-all race where the only goal is reaching the finish line. Rewards: Fabricated Dice, Annulith, Floe Cinema Ticket, Fons.' },
+    { title:"What's Baking", category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'Post in the Bagel social media app for likes to get rewards — Fabricated Dice, Annulith, Fons, Elite Hunter Guide, Chaotic Dye, Manhole Boss.' },
+    { title:'Sunward Travelogue', category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'Explore the new Sunward Island location. Rewards: Annulith, Beetle Coins, Manhole Boss, Elite Hunter Guide, Chaotic Dye, Expansion Core.' },
+    { title:'The Long Dream', category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'Find Lacrimosa in different parts of Hethereau. Rewards: Annulith, Floe Cinema Ticket, Character Materials.' },
+    { title:'Fons Rush (Ver. 1.1)', category:'event',
+      start:'2026-06-08', end:'2026-06-15', allDay:true, time:'',
+      notes:'Spend City Stamina in Hethereau Hobbies activities to earn double Fons.' },
+    { title:"Hunter's Crucible", category:'event',
+      start:'2026-06-18', end:'2026-07-08', allDay:true, time:'',
+      notes:'"Steel is forged in fire — Hunters are forged by worthier prey." Rewards: Annulith, Fons, Expert Hunter Guide.' },
+    { title:'Version 1.1 Phase 2 Maintenance', category:'maintenance',
+      start:'2026-06-24', end:'2026-06-24', allDay:false, time:'06:00',
+      notes:'Maintenance 06:00–11:00 (UTC+8). Adds Chaos, "What\'s Desired" Arc, and the Fight Club minigame.' },
+    { title:'Chaos Banner — "Forsaken Path" (Ver. 1.1 Phase 2)', category:'banner',
+      start:'2026-06-24', end:'2026-07-08', allDay:true, time:'',
+      notes:'Lakshana S-Class fighter. A-rank rate-up: Haniel, Aurelia, Skia.' },
+    { title:'Fight Championship', category:'event',
+      start:'2026-06-24', end:'2026-07-08', allDay:true, time:'',
+      notes:'Fight in the prison arena to earn rewards. Rewards: Annulith, Fabricated Dice, Fons.' },
+    { title:'Fogshroud Perks', category:'event',
+      start:'2026-06-24', end:'2026-07-08', allDay:true, time:'',
+      notes:'Pull in the Chaos "Forsaken Path" banner a certain number of times to receive cosmetics — Skyrider Glider, Hound Blitz Livery, Clear Skies.' },
+    { title:'Pixel Surge Event (Ver. 1.1)', category:'event',
+      start:'2026-06-26', end:'2026-07-03', allDay:true, time:'',
+      notes:'Double Character Pixel rewards from the Anomaly Zone, Houdinii\'s challenges, and Bubble Can Factory.' },
+    { title:'Version 1.2 Preview Special Program (Livestream)', category:'livestream',
+      start:'2026-06-27', end:'2026-06-27', allDay:false, time:'19:30',
+      notes:'Reveals Shinku & Iroi, the "999 Nights" mode, and the Draco vehicle. 3 redeem codes.' },
+    { title:'Version 1.2 "999 Nights" Launches', category:'update',
+      start:'2026-07-08', end:'2026-07-08', allDay:false, time:'06:00',
+      notes:'Maintenance 06:00–11:00 (UTC+8). Adds "999 Nights" mode, new story episode, and launches on Steam, Epic Games Store & Galaxy Store.' },
+    { title:'Shinku Banner — "Before the Dawn" (Ver. 1.2 Phase 1)', category:'banner',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Cosmos/Condensate DPS with the "Surging Crimson" transformation. Ends 5:59 AM UTC+8 on 7/29.' },
+    { title:'Blushing Mirage (Arc Banner) — Ver. 1.2 Phase 1', category:'banner',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:"Shinku's signature S-Class Arc, pulled with Tri-Keys in the Arc Store alongside her character banner." },
+    { title:'Neon Rift Mystery Box Event', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Open boxes with Fons/Annulith to win the Draco motorcycle, a new outfit and more — Draco, Glory Days, Recolor: Glory Days – Braveheart, Recolor: Glory Days – Starfall, Ember Trail, Fabricated Dice.' },
+    { title:'Market Opening Rehearsal', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'A free combat trial for the Appraisers Hotori, Aurelia, Haniel, and Skia. Rewards: Annulith, Expansion Core.' },
+    { title:'Resolve Perks', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Pull in the Shinku "Before the Dawn" banner a certain number of times to receive cosmetics — Glider Skin: Overcast Canopy, Livery: Hidden Dragon, Shinku Skin: Student of Terrasea.' },
+    { title:'Mews Flash', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Increase your Hunter Level to claim generous rewards — Fons, Beyond the Screen, Hethereau Daily, What Do Cats Dream Of, The Art of Ramen, Beyond the Book.' },
+    { title:'999 Nights Permanent Mode Added', category:'event',
+      start:'2026-07-08', end:'2026-08-19', allDay:true, time:'',
+      notes:'Hide-and-seek tabletop mode across Clement Academy — take on the role of hiders or hunters. Rewards: Annulith, Fabricated Dice, Floe Cinema Ticket.' },
+    { title:'Summer Special Gift Pack', category:'event',
+      start:'2026-07-08', end:'2026-08-19', allDay:true, time:'', notes:'' },
+    { title:'Circle Gift', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Log in to NTE across a week\'s worth of days to get 10 Solid Dice!' },
+    { title:'Grab a Bite with Shinku — Community Event', category:'event',
+      start:'2026-07-08', end:'2026-07-14', allDay:true, time:'', notes:'' },
+    { title:"Mint's Day Off — Community Event", category:'event',
+      start:'2026-07-08', end:'2026-07-08', allDay:true, time:'', notes:'' },
+    { title:'Zankou & Linko Teased for Version 1.3', category:'other',
+      start:'2026-07-10', end:'2026-07-10', allDay:true, time:'',
+      notes:'Officially confirmed via drip marketing on NTE\'s X account as the next new characters, following the established reveal pattern.' },
+    { title:'Blazing Circle — Beyond the Rails', category:'event',
+      start:'2026-07-16', end:'2026-07-30', allDay:true, time:'',
+      notes:'Gauntlet-style combat content pitting you against multiple opponents for Annulith and currency.' },
+    { title:'Stamina Recharge', category:'event',
+      start:'2026-07-13', end:'2026-07-20', allDay:true, time:'',
+      notes:'2x City Stamina in Heathereau Hobbies activities.' },
+    { title:'Shadow-N-Seek', category:'event',
+      start:'2026-07-17', end:'2026-08-19', allDay:true, time:'', notes:'' },
+    { title:'Gold Clash', category:'event',
+      start:'2026-07-20', end:'2026-08-03', allDay:true, time:'',
+      notes:'Earn Fons twice as fast in Pink Paws Heist.' },
+    { title:'Iroi Banner — "The Lifeline" (Ver. 1.2 Phase 2)', category:'banner',
+      start:'2026-07-29', end:'2026-08-19', allDay:true, time:'',
+      notes:'Officially announced Anima support/healer, replacing Shinku for the second half of Version 1.2. Ends 5:59 AM UTC+8 on 8/19.' },
+    { title:'Wrong Door (Arc Banner) — Ver. 1.2 Phase 2', category:'banner',
+      start:'2026-07-29', end:'2026-08-19', allDay:true, time:'',
+      notes:"Iroi's signature S-Class Arc, pulled alongside her character banner." },
+    { title:'Going, Going, Gone! (Auction Event)', category:'event',
+      start:'2026-07-29', end:'2026-08-19', allDay:true, time:'',
+      notes:'Head to the auction with other Appraisers to win valuable collectables.' },
+    { title:'Cresting Circle — Beyond the Rails', category:'event',
+      start:'2026-07-30', end:'2026-08-13', allDay:true, time:'', notes:'' },
+    { title:'Fishing Frenzy', category:'event',
+      start:'2026-08-03', end:'2026-08-19', allDay:true, time:'', notes:'' },
+    { title:'Pixel Surge Event (Ver. 1.2)', category:'event',
+      start:'2026-08-03', end:'2026-08-10', allDay:true, time:'', notes:'' },
+    { title:'Warren Lucky Flip', category:'event',
+      start:'2026-08-05', end:'2026-08-19', allDay:true, time:'',
+      notes:'Complete daily quests to earn cards, then flip them for Annulith and Dice.' },
+    { title:'Fons Rush (Ver. 1.2)', category:'event',
+      start:'2026-08-10', end:'2026-08-17', allDay:true, time:'', notes:'' },
+    { title:'Waxing Circle — Beyond the Rails', category:'event',
+      start:'2026-08-13', end:'2026-08-27', allDay:true, time:'', notes:'' }
+];
+
+/* ══════════════ Storage (read-only mirror of the Event Calendar page) ══════════════ */
+const Store = {
+  get(k, def='[]'){ try{ return JSON.parse(localStorage.getItem(k) || def) }catch{ return JSON.parse(def) } }
+};
+
+/* ══════════════ Date helpers ══════════════ */
+function pad(n){ return String(n).padStart(2,'0') }
+function toDateStr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()) }
+function fromDateStr(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d) }
+function todayStr(){ const d=new Date(); return toDateStr(d) }
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function formatDateHuman(dateStr){
+  const d = fromDateStr(dateStr);
+  return MONTH_NAMES[d.getMonth()].slice(0,3)+' '+d.getDate();
+}
+function formatTime(hhmm){
+  if(!hhmm) return '';
+  let [h,m] = hhmm.split(':').map(Number);
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if(h===0) h = 12;
+  return h+':'+pad(m)+' '+ap;
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ══════════════ Data ══════════════ */
+let events = Store.get(STORE_KEY);
+if(!events.length) events = DEFAULT_EVENTS.slice();
+let activeFilters = new Set(Object.keys(CATS));
+
+// Split "Description. Rewards: A, B, C." into { details, rewards[] }
+function splitNotes(notes){
+  if(!notes) return { details:'', rewards:[] };
+  const idx = notes.indexOf('Rewards:');
+  if(idx === -1) return { details: notes, rewards: [] };
+  const details = notes.slice(0, idx).trim();
+  const rewardsStr = notes.slice(idx + 'Rewards:'.length).trim().replace(/\.$/,'');
+  const rewards = rewardsStr.split(',').map(s=>s.trim()).filter(Boolean);
+  return { details, rewards };
+}
+
+function durationLabel(ev){
+  const today = todayStr();
+  const end = ev.end || ev.start;
+  if(ev.allDay===false || ev.time){
+    let d = formatDateHuman(ev.start);
+    if(ev.end && ev.end!==ev.start) d += ' – '+formatDateHuman(ev.end);
+    d += ' '+formatTime(ev.time);
+    return d;
+  }
+  if(ev.start === end) return formatDateHuman(ev.start)+', '+fromDateStr(ev.start).getFullYear();
+  return formatDateHuman(ev.start)+' – '+formatDateHuman(end);
+}
+function statusBadge(ev){
+  const today = todayStr();
+  const end = ev.end || ev.start;
+  if(today >= ev.start && today <= end) return '<span class="dur-badge dur-live">Live</span>';
+  if(end < today) return '<span class="dur-badge dur-ended">Ended</span>';
+  return '<span class="dur-badge dur-upcoming">Upcoming</span>';
+}
+
+function rowHtml(ev){
+  const c = CATS[ev.category];
+  const { details, rewards } = splitNotes(ev.notes);
+  const rewardsHtml = rewards.length
+    ? `<div class="rewards-cell">${rewards.map(r=>`<span class="reward-chip">${escapeHtml(r)}</span>`).join('')}</div>`
+    : `<span class="no-rewards">—</span>`;
+  return `<tr>
+    <td class="col-event">
+      <div class="ev-name">
+        <span class="cat-dot" style="background:${c.color}"></span>
+        <div class="ev-name-text"><b>${escapeHtml(ev.title)}</b><span class="ev-cat-label">${c.label}</span></div>
+      </div>
+    </td>
+    <td class="col-duration" data-label="Duration">${durationLabel(ev)} ${statusBadge(ev)}</td>
+    <td class="col-details" data-label="Event Details">${escapeHtml(details)}</td>
+    <td class="col-rewards" data-label="Rewards">${rewardsHtml}</td>
+  </tr>`;
+}
+function permRowHtml(p){
+  const c = CATS.event;
+  const rewardsHtml = p.rewards.length
+    ? `<div class="rewards-cell">${p.rewards.map(r=>`<span class="reward-chip">${escapeHtml(r)}</span>`).join('')}</div>`
+    : `<span class="no-rewards">—</span>`;
+  return `<tr>
+    <td class="col-event">
+      <div class="ev-name">
+        <span class="cat-dot" style="background:${c.color}"></span>
+        <div class="ev-name-text"><b>${escapeHtml(p.title)}</b><span class="ev-cat-label">Account Progression</span></div>
+      </div>
+    </td>
+    <td class="col-duration" data-label="Duration"><span class="dur-badge dur-perm">Permanent</span></td>
+    <td class="col-details" data-label="Event Details">${escapeHtml(p.desc)}</td>
+    <td class="col-rewards" data-label="Rewards">${rewardsHtml}</td>
+  </tr>`;
+}
+
+/* ══════════════ Filters ══════════════ */
+function renderFilters(){
+  const row = document.getElementById('filterRow');
+  row.innerHTML = Object.entries(CATS).map(([key,c])=>{
+    const active = activeFilters.has(key);
+    const style = active
+      ? `background:rgba(${hexToRgb(c.color)},.18);color:${c.color};border-color:rgba(${hexToRgb(c.color)},.45)`
+      : `color:var(--text3)`;
+    return `<div class="filter-pill" style="${style}" onclick="toggleFilter('${key}')">
+      <span class="dot" style="background:${c.color}"></span>${c.label}
+    </div>`;
+  }).join('');
+}
+function hexToRgb(hex){
+  const n = parseInt(hex.slice(1), 16);
+  return `${(n>>16)&255},${(n>>8)&255},${n&255}`;
+}
+function toggleFilter(key){
+  if(activeFilters.has(key)) activeFilters.delete(key); else activeFilters.add(key);
+  renderFilters(); renderAll();
+}
+
+/* ══════════════ Render all four tables ══════════════ */
+function renderAll(){
+  const today = todayStr();
+  const visible = events.filter(ev => activeFilters.has(ev.category));
+
+  const upcoming = visible.filter(ev => ev.start > today).sort((a,b)=>a.start.localeCompare(b.start));
+  const current = visible.filter(ev => today >= ev.start && today <= (ev.end||ev.start)).sort((a,b)=>(a.end||a.start).localeCompare(b.end||b.start));
+  const previous = visible.filter(ev => (ev.end||ev.start) < today).sort((a,b)=>b.start.localeCompare(a.start));
+  const permanent = PERMANENT_EVENTS; // not category-filtered — always account-progression content
+
+  fillTable('tblUpcoming', upcoming, rowHtml, 'No officially announced events beyond what\'s currently live.');
+  fillTable('tblCurrent', current, rowHtml, 'Nothing is live right now.');
+  fillTable('tblPermanent', activeFilters.has('event') ? permanent : [], permRowHtml, 'Hidden by the Limited Event filter.');
+  fillTable('tblPrevious', previous, rowHtml, 'No past events match your filters.');
+
+  document.getElementById('countUpcoming').textContent = upcoming.length;
+  document.getElementById('countCurrent').textContent = current.length;
+  document.getElementById('countPermanent').textContent = activeFilters.has('event') ? permanent.length : 0;
+  document.getElementById('countPrevious').textContent = previous.length;
+}
+function fillTable(tbodyId, rows, rowFn, emptyMsg){
+  const tbody = document.getElementById(tbodyId);
+  if(!rows.length){
+    tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state"><i class="ti ti-calendar-off"></i>${escapeHtml(emptyMsg)}</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(rowFn).join('');
+}
+
+/* ══════════════ Init ══════════════ */
+renderFilters();
+renderAll();
+</script>
+</body>
+</html>
