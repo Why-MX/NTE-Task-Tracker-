@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bagel Calculator — Neverness to Everness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+  --gap: clamp(8px, 2vw, 14px);
+}
+
+/* ── Base ── */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+.app{max-width:860px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+/* ── Header ── */
+.header{
+  display:flex;align-items:center;gap:var(--gap);
+  margin-bottom:clamp(1.25rem,4vw,2rem);
+  flex-wrap:wrap;row-gap:10px;
+}
+.logo{
+  width:clamp(40px,8vw,52px);height:clamp(40px,8vw,52px);
+  border-radius:clamp(10px,2vw,14px);
+  background:linear-gradient(135deg,#D85A30,#7B5CF5);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 0 24px rgba(216,90,48,.25);
+  font-size:clamp(20px,4vw,26px);
+  overflow:hidden;
+}
+.header-text{flex:1;min-width:0}
+.header-text h1{font-size:clamp(16px,4vw,22px);font-weight:600;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-text p{font-size:clamp(11px,2.5vw,13px);color:var(--text2);margin-top:2px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.stats-link{
+  display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 11px;color:var(--text2);text-decoration:none;font-size:clamp(11px,2.5vw,12px);
+  transition:all .15s;flex-shrink:0;
+}
+.stats-link:hover{border-color:var(--accent);color:var(--text)}
+.stats-link i{font-size:14px}
+@media(max-width:520px){.stats-link span{display:none}.stats-link{padding:7px 9px}}
+
+/* ── Stats ── */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(6px,2vw,10px);margin-bottom:clamp(1rem,3vw,2rem);
+}
+.stat-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:clamp(10px,3vw,14px) clamp(8px,2vw,12px);text-align:center;
+}
+.stat-num{font-size:clamp(18px,5vw,24px);font-weight:600}
+.stat-num span{font-size:clamp(11px,2.5vw,14px);font-weight:400;color:var(--text3)}
+.stat-lbl{font-size:clamp(9px,2vw,11px);color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.stat-pct{display:block;font-size:clamp(9px,2vw,11px);color:var(--accent);margin-top:2px;font-weight:500}
+@media(max-width:480px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ── Card / section ── */
+.card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:clamp(14px,3vw,18px);margin-bottom:clamp(1rem,3vw,1.25rem);
+}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.card-head i{font-size:16px;color:var(--accent)}
+.card-title{font-size:14px;font-weight:600}
+.card-sub{font-size:11.5px;color:var(--text3);margin-top:2px}
+
+.section-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:1.25rem 0 .4rem;padding-left:2px}
+.section-label:first-child{margin-top:0}
+
+/* ── badge pills (preset selector) ── */
+.badge-pills{display:flex;gap:6px;flex-wrap:wrap}
+.badge-pill{
+  padding:6px 13px;border-radius:999px;font-size:12px;font-weight:500;
+  cursor:pointer;border:1px solid var(--border);color:var(--text3);
+  background:transparent;transition:all .15s;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.badge-pill:hover{border-color:var(--text3);color:var(--text2)}
+.badge-pill.active-opt{background:rgba(123,92,245,.2);color:#A997FF;border-color:rgba(123,92,245,.5)}
+
+/* ── interaction rows w/ steppers ── */
+.interaction-row{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 4px;border-bottom:1px solid var(--border);
+}
+.interaction-row:last-child{border-bottom:none}
+.interaction-icon{
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  background:var(--bg3);color:var(--text2);
+}
+.interaction-icon.i-view{color:#5DCAA5;background:rgba(29,158,117,.15)}
+.interaction-icon.i-like{color:#F0997B;background:rgba(216,90,48,.15)}
+.interaction-icon.i-comment{color:#A997FF;background:rgba(123,92,245,.15)}
+.interaction-icon.i-follow{color:#EF9F27;background:rgba(201,139,42,.15)}
+.interaction-icon.i-save{color:#5DCAA5;background:rgba(29,158,117,.15)}
+.interaction-info{flex:1;min-width:0}
+.interaction-name{font-size:13px;color:var(--text)}
+.interaction-cap{font-size:11px;color:var(--text3)}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg3);flex-shrink:0}
+.step-btn{
+  width:30px;height:30px;background:var(--bg2);border:none;color:var(--text2);
+  font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .12s;flex-shrink:0;-webkit-tap-highlight-color:transparent;
+}
+.step-btn:hover{background:var(--accent);color:#fff}
+.step-btn:active{opacity:.7}
+.step-val{
+  width:46px;text-align:center;font-size:13px;font-weight:600;color:var(--text);
+  font-variant-numeric:tabular-nums;background:transparent;border:none;
+  font-family:'Inter',sans-serif;-moz-appearance:textfield;
+}
+.step-val::-webkit-inner-spin-button,.step-val::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.interaction-pj{font-size:11px;color:var(--accent);font-weight:600;min-width:64px;text-align:right;flex-shrink:0}
+
+/* ── bracket table ── */
+.bracket-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
+.bracket-table th{text-align:right;color:var(--text3);font-weight:500;padding:4px 6px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.04em;font-size:9.5px}
+.bracket-table th:first-child,.bracket-table td:first-child{text-align:left}
+.bracket-table td{text-align:right;padding:5px 6px;color:var(--text2);border-bottom:1px solid var(--border)}
+.bracket-table tr:last-child td{border-bottom:none}
+.bracket-table tr.active-bracket td{color:var(--text);background:rgba(123,92,245,.1);font-weight:600}
+.score-meter-wrap{background:var(--bg3);border-radius:999px;height:8px;overflow:hidden;margin:10px 0 4px}
+.score-meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal,#1D9E75),var(--accent),#A997FF);transition:width .35s ease}
+.score-meter-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--text3)}
+
+/* ── summary bar ── */
+.summary-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:4px}
+.summary-piece{text-align:center;flex:1;min-width:90px}
+.summary-piece .v{font-size:16px;font-weight:600;color:var(--text)}
+.summary-piece .v span{font-size:10.5px;color:var(--text3);font-weight:400}
+.summary-piece .l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.summary-op{font-size:16px;color:var(--text3);flex-shrink:0}
+.summary-piece.total .v{color:var(--accent);font-size:19px}
+
+/* ── manual field ── */
+.field{margin-bottom:14px}
+.field-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:6px;display:block}
+.num-wrap{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg3)}
+.num-wrap input[type=number]{
+  border:none;border-radius:0;background:transparent;flex:1;text-align:center;padding:10px 4px;
+  font-size:14px;color:var(--text);font-family:'Inter',sans-serif;outline:none;
+  -moz-appearance:textfield;
+}
+.num-wrap input[type=number]::-webkit-inner-spin-button,
+.num-wrap input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num-step{background:var(--bg2);border:none;border-left:1px solid var(--border);color:var(--text2);font-size:16px;width:36px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.num-step:first-child{border-left:none;border-right:1px solid var(--border)}
+.num-step:hover{background:var(--accent);color:#fff}
+.num-step:active{opacity:.7}
+
+/* ── daily rate readout ── */
+.rate-readout{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;margin-top:12px;
+}
+.rate-readout-label{font-size:12px;color:var(--text2)}
+.rate-readout-val{font-size:20px;font-weight:600;color:var(--accent)}
+.rate-readout-val span{font-size:11px;font-weight:400;color:var(--text3)}
+.cap-note{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--coral,#D85A30);margin-top:8px}
+.cap-note i{font-size:13px;flex-shrink:0}
+
+/* ── goal rows ── */
+.goal-item{padding:12px 4px;border-bottom:1px solid var(--border)}
+.goal-item:last-child{border-bottom:none}
+.goal-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.goal-icon{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+  background:rgba(123,92,245,.15);color:#A997FF;
+}
+.goal-icon.done{background:rgba(29,158,117,.18);color:#5DCAA5}
+.goal-info{flex:1;min-width:0}
+.goal-name{font-size:13.5px;font-weight:500;color:var(--text)}
+.goal-cost{font-size:11.5px;color:var(--text3)}
+.goal-eta{text-align:right;flex-shrink:0}
+.goal-eta-val{font-size:13px;font-weight:600;color:var(--accent)}
+.goal-eta-val.done{color:#5DCAA5}
+.goal-eta-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.goal-progress-wrap{background:var(--bg3);border-radius:999px;height:6px;overflow:hidden}
+.goal-progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#A997FF);transition:width .35s ease}
+.goal-progress-fill.done{background:linear-gradient(90deg,#1D9E75,#5DCAA5)}
+.goal-progress-pct{font-size:10.5px;color:var(--text3);margin-top:4px;text-align:right}
+
+/* ── info / disclaimer box ── */
+.info-box{
+  display:flex;gap:10px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.5;
+}
+.info-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.info-box a{color:#A997FF;text-decoration:none}
+.info-box a:hover{text-decoration:underline}
+
+/* ── reset btn ── */
+.btn-row{display:flex;justify-content:flex-end;margin-top:4px}
+.btn-secondary{background:none;border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;color:var(--text2);cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;display:flex;align-items:center;gap:5px}
+.btn-secondary:hover{background:var(--bg3);color:var(--text);border-color:var(--coral,#D85A30)}
+</style>
+<style>
+/* ── NTE shared navbar ───────────────────────────────────────────── */
+.nte-navbar{position:sticky;top:0;left:0;right:0;z-index:9990;background:rgba(15,14,23,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border,#2E2A44)}
+.nte-navbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 clamp(.75rem,4vw,1.5rem);height:50px}
+.nte-nav-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:var(--text,#EBE9F8);letter-spacing:-.2px;flex-shrink:0;white-space:nowrap}
+.nte-nav-brand-icon{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent,#7B5CF5),var(--accent2,#534AB7));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 14px rgba(123,92,245,.35)}
+.nte-nav-brand-icon i{font-size:14px;color:#fff}
+.nte-nav-sep{color:var(--text3,#5C5880);font-size:13px;flex-shrink:0}
+.nte-nav-current{font-size:12.5px;color:var(--text2,#9E9AC0);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nte-nav-spacer{flex:1}
+.nte-nav-menu-btn{display:flex;align-items:center;gap:6px;background:var(--bg2,#1A1825);border:1px solid var(--border,#2E2A44);color:var(--text,#EBE9F8);font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s;flex-shrink:0}
+.nte-nav-menu-btn:hover{border-color:var(--accent2,#534AB7);background:var(--bg3,#221F32)}
+.nte-nav-menu-btn i:first-child{font-size:15px;color:var(--accent,#7B5CF5)}
+.nte-nav-menu-btn i:last-child{font-size:13px;color:var(--text3,#5C5880);transition:transform .15s}
+.nte-nav-menu-btn.is-open i:last-child{transform:rotate(180deg)}
+.nte-nav-menu-btn span{display:none}
+@media(min-width:520px){.nte-nav-menu-btn span{display:inline}}
+@media(max-width:420px){.nte-nav-current{display:none}.nte-nav-sep{display:none}}
+
+.nte-nav-overlay{position:fixed;inset:0;background:rgba(6,5,10,.6);z-index:9991;opacity:0;pointer-events:none;transition:opacity .18s}
+.nte-nav-overlay.open{opacity:1;pointer-events:auto}
+
+.nte-nav-panel{position:fixed;top:58px;left:50%;transform:translateX(-50%) translateY(-8px);width:min(940px,94vw);max-height:78vh;overflow:auto;background:var(--bg2,#1A1825);border:1px solid var(--border,#2E2A44);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:9992;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.nte-nav-panel.open{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.nte-nav-panel-search{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border,#2E2A44);position:sticky;top:0;background:var(--bg2,#1A1825);z-index:1}
+.nte-nav-panel-search i{color:var(--text3,#5C5880);font-size:16px;flex-shrink:0}
+.nte-nav-panel-search input{flex:1;background:var(--bg3,#221F32);border:1px solid var(--border,#2E2A44);border-radius:8px;padding:9px 12px;color:var(--text,#EBE9F8);font-family:inherit;font-size:13px}
+.nte-nav-panel-search input:focus{outline:none;border-color:var(--accent,#7B5CF5)}
+.nte-nav-panel-search .nte-nav-close{margin-left:4px;width:30px;height:30px;border-radius:8px;background:var(--bg3,#221F32);border:1px solid var(--border,#2E2A44);color:var(--text2,#9E9AC0);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.nte-nav-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px;padding:14px 16px 18px}
+.nte-nav-group-title{font-size:9.5px;font-weight:800;letter-spacing:.7px;color:var(--text3,#5C5880);text-transform:uppercase;margin:12px 0 6px;padding:0 6px}
+.nte-nav-group:first-child .nte-nav-group-title{margin-top:2px}
+.nte-nav-link{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;font-size:12.5px;color:var(--text2,#9E9AC0);text-decoration:none;transition:background .12s,color .12s}
+.nte-nav-link:hover{background:var(--bg3,#221F32);color:var(--text,#EBE9F8)}
+.nte-nav-link i{font-size:14px;color:var(--text3,#5C5880);flex-shrink:0;width:16px;text-align:center}
+.nte-nav-link.active{background:rgba(123,92,245,.14);color:var(--accent,#7B5CF5);font-weight:700}
+.nte-nav-link.active i{color:var(--accent,#7B5CF5)}
+.nte-nav-empty{padding:26px;text-align:center;color:var(--text3,#5C5880);font-size:12.5px;display:none}
+.nte-nav-empty.show{display:block}
+</style>
+
+</head>
+<body>
+<div class="nte-navbar">
+  <div class="nte-navbar-inner">
+    <a href="index.html" class="nte-nav-brand">
+      <span class="nte-nav-brand-icon"><i class="ti ti-hexagon-letter-n"></i></span>
+      NTE Codex
+    </a>
+    <span class="nte-nav-sep">/</span>
+    <span class="nte-nav-current" id="nteNavCurrent"></span>
+    <div class="nte-nav-spacer"></div>
+    <button class="nte-nav-menu-btn" id="nteNavMenuBtn" type="button">
+      <i class="ti ti-grid-dots"></i><span>All Tools</span><i class="ti ti-chevron-down"></i>
+    </button>
+  </div>
+</div>
+<div class="nte-nav-overlay" id="nteNavOverlay"></div>
+<div class="nte-nav-panel" id="nteNavPanel">
+  <div class="nte-nav-panel-search">
+    <i class="ti ti-search"></i>
+    <input type="text" id="nteNavSearch" placeholder="Search all tools…" autocomplete="off">
+    <div class="nte-nav-close" id="nteNavClose"><i class="ti ti-x"></i></div>
+  </div>
+  <div class="nte-nav-groups" id="nteNavGroups"></div>
+  <div class="nte-nav-empty" id="nteNavEmpty">No tools match your search.</div>
+</div>
+<script>
+(function(){
+  var NTE_NAV_DATA = [
+  {
+    "category": "Overview",
+    "items": [
+      {
+        "label": "Dashboard",
+        "file": "nte-dashboard.html",
+        "icon": "ti-layout-dashboard"
+      },
+      {
+        "label": "Statistics",
+        "file": "nte-statistics.html",
+        "icon": "ti-chart-bar"
+      }
+    ]
+  },
+  {
+    "category": "Trackers",
+    "items": [
+      {
+        "label": "Task Tracker",
+        "file": "nte-tracker.html",
+        "icon": "ti-list-check"
+      },
+      {
+        "label": "Quest Tracker",
+        "file": "nte-quest-tracker.html",
+        "icon": "ti-book-2"
+      },
+      {
+        "label": "Pull Tracker",
+        "file": "nte-pulltracker.html",
+        "icon": "ti-ticket"
+      },
+      {
+        "label": "Achievements",
+        "file": "nte-achievements.html",
+        "icon": "ti-trophy"
+      }
+    ]
+  },
+  {
+    "category": "Calculators",
+    "items": [
+      {
+        "label": "Bond Calculator",
+        "file": "nte-bond-calculator.html",
+        "icon": "ti-calculator"
+      },
+      {
+        "label": "Bagel Calculator",
+        "file": "nte-bagel-calculator.html",
+        "icon": "ti-bread"
+      }
+    ]
+  },
+  {
+    "category": "Characters",
+    "items": [
+      {
+        "label": "Character Directory",
+        "file": "nte-characters.html",
+        "icon": "ti-users"
+      },
+      {
+        "label": "Character Roster",
+        "file": "nte-character-roster.html",
+        "icon": "ti-users-group"
+      },
+      {
+        "label": "Bonds",
+        "file": "nte-bonds.html",
+        "icon": "ti-heart-handshake"
+      },
+      {
+        "label": "Bond Items",
+        "file": "nte-bond-items.html",
+        "icon": "ti-gift"
+      },
+      {
+        "label": "Cosmetics",
+        "file": "nte-cosmetics.html",
+        "icon": "ti-shirt"
+      },
+      {
+        "label": "Outfits",
+        "file": "nte-outfits.html",
+        "icon": "ti-shirt-sport"
+      }
+    ]
+  },
+  {
+    "category": "Databases",
+    "items": [
+      {
+        "label": "Item Database",
+        "file": "nte-items.html",
+        "icon": "ti-package"
+      },
+      {
+        "label": "Weapons (Arcs)",
+        "file": "nte-weapons.html",
+        "icon": "ti-sword"
+      },
+      {
+        "label": "Cartridge Database",
+        "file": "nte-cartridges.html",
+        "icon": "ti-cpu"
+      },
+      {
+        "label": "Vehicles Database",
+        "file": "nte-vehicles.html",
+        "icon": "ti-car"
+      },
+      {
+        "label": "Furniture Collection",
+        "file": "nte-furniture-collection.html",
+        "icon": "ti-armchair"
+      },
+      {
+        "label": "Anomaly Furniture Guide",
+        "file": "nte-anomaly-furniture.html",
+        "icon": "ti-armchair-2"
+      },
+      {
+        "label": "Apartments",
+        "file": "nte-apartments.html",
+        "icon": "ti-home"
+      }
+    ]
+  },
+  {
+    "category": "Guides & Events",
+    "items": [
+      {
+        "label": "Fishing Guide",
+        "file": "nte-fishing-guide.html",
+        "icon": "ti-fish"
+      },
+      {
+        "label": "Event Guide",
+        "file": "nte-event-guide.html",
+        "icon": "ti-list-details"
+      },
+      {
+        "label": "Event Calendar",
+        "file": "nte-event-calendar.html",
+        "icon": "ti-calendar-event"
+      },
+      {
+        "label": "Hethereau Hobbies",
+        "file": "nte-hethereau-hobbies.html",
+        "icon": "ti-confetti"
+      },
+      {
+        "label": "Fair Exchange",
+        "file": "nte-fair-exchange.html",
+        "icon": "ti-cards"
+      },
+      {
+        "label": "Hunter Exchange",
+        "file": "nte-hunter-exchange.html",
+        "icon": "ti-building-store"
+      },
+      {
+        "label": "Pink Paws Heist",
+        "file": "nte-pinkpawheist.html",
+        "icon": "ti-building-bank"
+      },
+      {
+        "label": "Game Codes",
+        "file": "nte-codes.html",
+        "icon": "ti-ticket"
+      }
+    ]
+  },
+  {
+    "category": "Management",
+    "items": [
+      {
+        "label": "Shop Management",
+        "file": "nte-shop-management.html",
+        "icon": "ti-building-store"
+      }
+    ]
+  }
+];
+  var current = location.pathname.split('/').pop() || 'index.html';
+
+  var groupsEl = document.getElementById('nteNavGroups');
+  var currentEl = document.getElementById('nteNavCurrent');
+  var currentLabel = '';
+
+  var html = '';
+  NTE_NAV_DATA.forEach(function(group){
+    html += '<div class="nte-nav-group" data-group>';
+    html += '<div class="nte-nav-group-title">'+group.category+'</div>';
+    group.items.forEach(function(item){
+      var isActive = item.file === current;
+      if(isActive) currentLabel = item.label;
+      html += '<a class="nte-nav-link'+(isActive?' active':'')+'" href="'+item.file+'" data-label="'+item.label.toLowerCase()+'">'
+            + '<i class="ti '+item.icon+'"></i><span>'+item.label+'</span></a>';
+    });
+    html += '</div>';
+  });
+  groupsEl.innerHTML = html;
+  currentEl.textContent = currentLabel || (current === 'index.html' ? 'Hub' : '');
+
+  var btn = document.getElementById('nteNavMenuBtn');
+  var panel = document.getElementById('nteNavPanel');
+  var overlay = document.getElementById('nteNavOverlay');
+  var closeBtn = document.getElementById('nteNavClose');
+  var search = document.getElementById('nteNavSearch');
+  var emptyEl = document.getElementById('nteNavEmpty');
+
+  function openPanel(){
+    panel.classList.add('open');
+    overlay.classList.add('open');
+    btn.classList.add('is-open');
+    setTimeout(function(){ search.focus(); }, 60);
+  }
+  function closePanel(){
+    panel.classList.remove('open');
+    overlay.classList.remove('open');
+    btn.classList.remove('is-open');
+    search.value = '';
+    filterNav('');
+  }
+  btn.addEventListener('click', function(){
+    panel.classList.contains('open') ? closePanel() : openPanel();
+  });
+  overlay.addEventListener('click', closePanel);
+  closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closePanel();
+  });
+
+  function filterNav(q){
+    q = q.trim().toLowerCase();
+    var anyVisible = false;
+    document.querySelectorAll('.nte-nav-group').forEach(function(g){
+      var groupHasVisible = false;
+      g.querySelectorAll('.nte-nav-link').forEach(function(a){
+        var match = !q || a.dataset.label.indexOf(q) !== -1;
+        a.style.display = match ? '' : 'none';
+        if(match) groupHasVisible = true;
+      });
+      g.style.display = groupHasVisible ? '' : 'none';
+      if(groupHasVisible) anyVisible = true;
+    });
+    emptyEl.classList.toggle('show', !anyVisible);
+  }
+  search.addEventListener('input', function(){ filterNav(search.value); });
+})();
+</script>
+
+
+<div class="app">
+
+  <div class="header">
+    <div class="logo">🥯</div>
+    <div class="header-text">
+      <h1>Bagel Calculator</h1>
+      <p>Praise Jam planner for NTE</p>
+    </div>
+    <div class="header-right">
+      <a class="stats-link" href="nte-tracker.html" title="Back to Tracker"><i class="ti ti-arrow-back-up"></i><span>Tracker</span></a>
+    </div>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <!-- POST STATS -->
+  <div class="card">
+    <div class="card-head">
+      <i class="ti ti-photo"></i>
+      <div>
+        <div class="card-title">Post Stats</div>
+        <div class="card-sub">Views, likes, followers, comments &amp; saves on your own post — feeds a diminishing-returns score</div>
+      </div>
+    </div>
+
+    <div id="postStatsRows"></div>
+
+    <div class="score-meter-lbl">
+      <span>Raw score</span>
+      <span id="scoreLbl">0 / 1,128,000</span>
+    </div>
+    <div class="score-meter-wrap"><div class="score-meter-fill" id="scoreMeterFill" style="width:0%"></div></div>
+
+    <table class="bracket-table" id="bracketTable">
+      <thead><tr><th>Score range</th><th>Rate</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- INTERACTIONS -->
+  <div class="card">
+    <div class="card-head">
+      <i class="ti ti-flame"></i>
+      <div>
+        <div class="card-title">Daily Interactions</div>
+        <div class="card-sub">Viewing, liking &amp; commenting on other players' posts — guaranteed, capped per type</div>
+      </div>
+    </div>
+
+    <div class="badge-pills" id="presetPills">
+      <div class="badge-pill" data-preset="casual">Casual (5/3/3 → 2,000)</div>
+      <div class="badge-pill" data-preset="custom">Custom</div>
+    </div>
+
+    <div style="margin-top:14px" id="interactionRows"></div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="card">
+    <div class="card-head">
+      <i class="ti ti-calculator"></i>
+      <div>
+        <div class="card-title">Summary</div>
+        <div class="card-sub">Post Stats Praise Jam + Interactions Praise Jam = Total</div>
+      </div>
+    </div>
+    <div class="summary-bar">
+      <div class="summary-piece">
+        <div class="v" id="sumPostPJ">0<span> / 14,000</span></div>
+        <div class="l">Post Stats</div>
+      </div>
+      <div class="summary-op">+</div>
+      <div class="summary-piece">
+        <div class="v" id="sumIntPJ">0<span> / 2,000</span></div>
+        <div class="l">Interactions</div>
+      </div>
+      <div class="summary-op">=</div>
+      <div class="summary-piece total">
+        <div class="v" id="sumTotalPJ">0<span> / 16,000</span></div>
+        <div class="l">Total</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BALANCE -->
+  <div class="card">
+    <div class="card-head">
+      <i class="ti ti-coin"></i>
+      <div>
+        <div class="card-title">Praise Jam Balance</div>
+        <div class="card-sub">Your current total, used to project each goal below</div>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label class="field-label">Current Praise Jam</label>
+      <div class="num-wrap">
+        <button class="num-step" onclick="adjustBalance(-500)">−</button>
+        <input type="number" id="currentPJ" value="0" min="0" step="100" oninput="recalc()">
+        <button class="num-step" onclick="adjustBalance(500)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOALS -->
+  <div class="card">
+    <div class="card-head">
+      <i class="ti ti-trophy"></i>
+      <div>
+        <div class="card-title">Goals &amp; ETA</div>
+        <div class="card-sub">Days remaining, assuming this post + these daily interactions repeat once per day</div>
+      </div>
+    </div>
+    <div id="goalsList"></div>
+  </div>
+
+  <div class="info-box">
+    <i class="ti ti-info-circle"></i>
+    <div>
+      Weights and diminishing-return brackets sourced from the community
+      <a href="https://nte.stardb.gg/tools/praise-jam-calculator" target="_blank" rel="noopener">StarDB Praise Jam Calculator</a>.
+      Post Stats Praise Jam is capped at 14,000 and Interactions at 2,000, for a 16,000 ceiling per post + day of interacting.
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="resetAll()"><i class="ti ti-refresh"></i>Reset</button>
+  </div>
+
+</div>
+
+<script>
+const STORE_KEY='nte_bagel_calc';
+
+const POST_STATS=[
+  {key:'views',      label:'Views',         icon:'i-view',    ti:'ti-eye',            weight:5,  step:10},
+  {key:'likes',       label:'Likes',         icon:'i-like',    ti:'ti-heart',          weight:30, step:5},
+  {key:'followers',   label:'New followers', icon:'i-follow',  ti:'ti-user-plus',      weight:60, step:1},
+  {key:'comments',    label:'Comments',      icon:'i-comment', ti:'ti-message-circle', weight:60, step:1},
+  {key:'saves',       label:'Saves',         icon:'i-save',    ti:'ti-bookmark',       weight:60, step:1},
+];
+
+const BRACKETS=[
+  [0,      950,    0.421],
+  [950,    5716,   0.168],
+  [5716,   14798,  0.0881],
+  [14798,  251362, 0.0127],
+  [251362, 852595, 0.0116],
+  [852595, 1128000,0.0073],
+];
+const MAX_SCORE=1128000;
+const MAX_POST_PJ=14000;
+
+const INTERACTIONS=[
+  {key:'viewed',    label:'Viewed posts', icon:'i-view',    ti:'ti-eye',            rate:100, cap:500},
+  {key:'liked',     label:'Liked posts',  icon:'i-like',    ti:'ti-heart',          rate:200, cap:600},
+  {key:'commented', label:'Commented',    icon:'i-comment', ti:'ti-message-circle',rate:300, cap:900},
+];
+const MAX_INTERACTIONS_PJ=2000;
+
+const GOALS=[
+  {id:'event',   name:"What's Baking event",              icon:'ti-gift',         cost:10000},
+  {id:'mats',    name:'Bagel Shop — materials &amp; dice', icon:'ti-dice',        cost:19380},
+  {id:'cosmetic',name:'Bagel Shop — cosmetics only',       icon:'ti-shirt',        cost:36000},
+  {id:'shop',    name:'Bagel Shop — full buyout',          icon:'ti-shopping-cart',cost:55380},
+  {id:'ach',     name:'Long-term achievement',             icon:'ti-medal',        cost:100000},
+];
+
+const store={
+  get:(k,def='{}')=>{try{return JSON.parse(localStorage.getItem(k)||def)}catch{return JSON.parse(def)}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+};
+
+let state=Object.assign({
+  post:{views:0,likes:0,followers:0,comments:0,saves:0},
+  inter:{viewed:5,liked:3,commented:3},
+  current:0, preset:'casual'
+}, store.get(STORE_KEY,'{}'));
+
+function save(){ store.set(STORE_KEY,state); }
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+
+function scoreFromStats(post){
+  return POST_STATS.reduce((sum,s)=>sum+post[s.key]*s.weight,0);
+}
+
+function pjFromScore(score){
+  score=Math.min(score,MAX_SCORE);
+  let pj=0;
+  for(const [lo,hi,rate] of BRACKETS){
+    if(score<=lo) break;
+    pj+=(Math.min(score,hi)-lo)*rate;
+  }
+  return Math.min(pj,MAX_POST_PJ);
+}
+
+function activeBracketIndex(score){
+  score=Math.min(score,MAX_SCORE);
+  for(let i=0;i<BRACKETS.length;i++){
+    if(score>BRACKETS[i][0] && score<=BRACKETS[i][1]) return i;
+  }
+  return score<=0 ? 0 : BRACKETS.length-1;
+}
+
+function pjFromInteractions(inter){
+  let total=0;
+  for(const i of INTERACTIONS){
+    total+=Math.min(inter[i.key]*i.rate, i.cap);
+  }
+  return Math.min(total,MAX_INTERACTIONS_PJ);
+}
+
+function renderPostStatsRows(){
+  const el=document.getElementById('postStatsRows');
+  el.innerHTML=POST_STATS.map(s=>`
+    <div class="interaction-row">
+      <div class="interaction-icon ${s.icon}"><i class="ti ${s.ti}"></i></div>
+      <div class="interaction-info">
+        <div class="interaction-name">${s.label}</div>
+        <div class="interaction-cap">+${s.weight} score each</div>
+      </div>
+      <div class="stepper">
+        <button class="step-btn" onclick="adjustPost('${s.key}',-${s.step})">−</button>
+        <input class="step-val" type="number" min="0" id="post_${s.key}" value="${state.post[s.key]}" oninput="onPostInput('${s.key}')">
+        <button class="step-btn" onclick="adjustPost('${s.key}',${s.step})">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBracketTable(score){
+  const activeIdx=activeBracketIndex(score);
+  const tbody=document.querySelector('#bracketTable tbody');
+  tbody.innerHTML=BRACKETS.map(([lo,hi,rate],idx)=>`
+    <tr class="${idx===activeIdx && score>0 ? 'active-bracket':''}">
+      <td>${fmt(lo)} – ${fmt(hi)}</td>
+      <td>×${rate}</td>
+    </tr>
+  `).join('');
+}
+
+function renderInteractionRows(){
+  const el=document.getElementById('interactionRows');
+  el.innerHTML=INTERACTIONS.map(i=>`
+    <div class="interaction-row">
+      <div class="interaction-icon ${i.icon}"><i class="ti ${i.ti}"></i></div>
+      <div class="interaction-info">
+        <div class="interaction-name">${i.label}</div>
+        <div class="interaction-cap">+${i.rate} PJ each · cap ${fmt(i.cap)}</div>
+      </div>
+      <div class="stepper">
+        <button class="step-btn" onclick="adjustInteraction('${i.key}',-1)">−</button>
+        <input class="step-val" type="number" min="0" id="inter_${i.key}" value="${state.inter[i.key]}" oninput="onInterInput('${i.key}')">
+        <button class="step-btn" onclick="adjustInteraction('${i.key}',1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function onPostInput(key){
+  state.post[key]=Math.max(0,parseInt(document.getElementById('post_'+key).value)||0);
+  recalc();
+}
+function adjustPost(key,delta){
+  state.post[key]=Math.max(0,state.post[key]+delta);
+  document.getElementById('post_'+key).value=state.post[key];
+  recalc();
+}
+
+function onInterInput(key){
+  state.inter[key]=Math.max(0,parseInt(document.getElementById('inter_'+key).value)||0);
+  state.preset='custom';
+  updatePresetPills();
+  recalc();
+}
+function adjustInteraction(key,delta){
+  state.inter[key]=Math.max(0,state.inter[key]+delta);
+  document.getElementById('inter_'+key).value=state.inter[key];
+  state.preset='custom';
+  updatePresetPills();
+  recalc();
+}
+function adjustBalance(delta){
+  const el=document.getElementById('currentPJ');
+  el.value=Math.max(0,(parseInt(el.value)||0)+delta);
+  recalc();
+}
+
+function updatePresetPills(){
+  document.querySelectorAll('#presetPills .badge-pill').forEach(p=>{
+    p.classList.toggle('active-opt', p.dataset.preset===state.preset);
+  });
+}
+function applyPreset(name){
+  state.preset=name;
+  if(name==='casual'){ state.inter={viewed:5,liked:3,commented:3}; }
+  renderInteractionRows();
+  updatePresetPills();
+  recalc();
+}
+document.getElementById('presetPills').addEventListener('click',e=>{
+  const pill=e.target.closest('.badge-pill');
+  if(!pill) return;
+  applyPreset(pill.dataset.preset);
+});
+
+function recalc(){
+  state.current=Math.max(0,parseInt(document.getElementById('currentPJ').value)||0);
+
+  const score=scoreFromStats(state.post);
+  const postPJ=pjFromScore(score);
+  const interPJ=pjFromInteractions(state.inter);
+  const totalPJ=postPJ+interPJ;
+
+  document.getElementById('scoreLbl').textContent=fmt(score)+' / '+fmt(MAX_SCORE);
+  document.getElementById('scoreMeterFill').style.width=(Math.min(score,MAX_SCORE)/MAX_SCORE*100)+'%';
+  renderBracketTable(score);
+
+  document.getElementById('sumPostPJ').innerHTML=fmt(postPJ)+'<span> / 14,000</span>';
+  document.getElementById('sumIntPJ').innerHTML=fmt(interPJ)+'<span> / 2,000</span>';
+  document.getElementById('sumTotalPJ').innerHTML=fmt(totalPJ)+'<span> / 16,000</span>';
+
+  renderStats(totalPJ);
+  renderGoals(totalPJ);
+  save();
+}
+
+function renderStats(dailyRate){
+  const grid=document.getElementById('statsGrid');
+  const remainingList=GOALS.map(g=>({...g, remain:Math.max(0,g.cost-state.current)}));
+  const nextGoal=remainingList.find(g=>g.remain>0);
+  const doneCount=remainingList.filter(g=>g.remain<=0).length;
+  const daysToNext = nextGoal && dailyRate>0 ? Math.ceil(nextGoal.remain/dailyRate) : (nextGoal? '∞':0);
+
+  grid.innerHTML=`
+    <div class="stat-card">
+      <div class="stat-num">${fmt(state.current)}</div>
+      <div class="stat-lbl">Praise Jam</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${fmt(dailyRate)}</div>
+      <div class="stat-lbl">Per Day</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${nextGoal? daysToNext : '—'}<span>${nextGoal?' d':''}</span></div>
+      <div class="stat-lbl">Next Goal</div>
+      <span class="stat-pct">${nextGoal? nextGoal.name.replace(/&amp;/g,'&') : 'All done'}</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">${doneCount}<span>/${GOALS.length}</span></div>
+      <div class="stat-lbl">Goals Met</div>
+    </div>
+  `;
+}
+
+function renderGoals(dailyRate){
+  const list=document.getElementById('goalsList');
+  list.innerHTML=GOALS.map(g=>{
+    const pct=Math.min(100, state.current/g.cost*100);
+    const done=state.current>=g.cost;
+    const remain=Math.max(0,g.cost-state.current);
+    const days = done ? 0 : (dailyRate>0 ? Math.ceil(remain/dailyRate) : null);
+    return `
+      <div class="goal-item">
+        <div class="goal-top">
+          <div class="goal-icon ${done?'done':''}"><i class="ti ${g.icon}"></i></div>
+          <div class="goal-info">
+            <div class="goal-name">${g.name}</div>
+            <div class="goal-cost">${fmt(g.cost)} Praise Jam</div>
+          </div>
+          <div class="goal-eta">
+            <div class="goal-eta-val ${done?'done':''}">${done? '<i class="ti ti-check"></i>' : (days===null? '—' : days+'d')}</div>
+            <div class="goal-eta-lbl">${done?'Complete':'Remaining'}</div>
+          </div>
+        </div>
+        <div class="goal-progress-wrap"><div class="goal-progress-fill ${done?'done':''}" style="width:${pct}%"></div></div>
+        <div class="goal-progress-pct">${pct.toFixed(1)}%</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function resetAll(){
+  state={
+    post:{views:0,likes:0,followers:0,comments:0,saves:0},
+    inter:{viewed:5,liked:3,commented:3},
+    current:0, preset:'casual'
+  };
+  document.getElementById('currentPJ').value=0;
+  renderPostStatsRows();
+  renderInteractionRows();
+  updatePresetPills();
+  recalc();
+}
+
+renderPostStatsRows();
+renderInteractionRows();
+updatePresetPills();
+document.getElementById('currentPJ').value=state.current;
+recalc();
+</script>
+</body>
+</html>
