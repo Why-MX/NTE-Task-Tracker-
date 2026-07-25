@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTE Event Calendar — Neverness to Everness</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--coral:#D85A30;--teal:#1D9E75;--radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+  --gap: clamp(8px, 2vw, 14px);
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+.app{max-width:900px;width:100%;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem;overflow-x:hidden}
+
+/* ── Header (matches tracker) ── */
+.header{display:flex;align-items:center;gap:var(--gap);margin-bottom:clamp(1.25rem,4vw,2rem);flex-wrap:wrap;row-gap:10px}
+.logo{
+  width:clamp(40px,8vw,52px);height:clamp(40px,8vw,52px);border-radius:clamp(10px,2vw,14px);
+  background:linear-gradient(135deg,#7B5CF5,#3B2FA0);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 0 24px rgba(123,92,245,.25);
+}
+.logo i{font-size:clamp(20px,4vw,25px);color:#fff}
+.header-text{flex:1;min-width:0}
+.header-text h1{font-size:clamp(16px,4vw,22px);font-weight:600;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-text p{font-size:clamp(11px,2.5vw,13px);color:var(--text2);margin-top:2px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.stats-link{
+  display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 11px;color:var(--text2);text-decoration:none;font-size:clamp(11px,2.5vw,12px);
+  transition:all .15s;flex-shrink:0;cursor:pointer;font-family:'Inter',sans-serif;
+}
+.stats-link:hover{border-color:var(--accent);color:var(--text)}
+.stats-link i{font-size:14px}
+@media(max-width:640px){.stats-link span{display:none}.stats-link{padding:7px 9px}}
+
+/* ── Stats ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,2vw,10px);margin-bottom:clamp(1rem,3vw,1.5rem)}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(10px,3vw,14px) clamp(8px,2vw,12px);text-align:center}
+.stat-num{font-size:clamp(18px,5vw,24px);font-weight:600}
+.stat-lbl{font-size:clamp(9px,2vw,11px);color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ── Toolbar ── */
+.cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1rem;flex-wrap:wrap}
+.cal-nav{display:flex;align-items:center;gap:10px}
+.nav-btn{background:var(--bg2);border:1px solid var(--border);color:var(--text2);width:34px;height:34px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;font-size:15px;flex-shrink:0}
+.nav-btn:hover{border-color:var(--accent);color:var(--text)}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+.nav-btn:disabled:hover{border-color:var(--border);color:var(--text2)}
+.cal-title{font-size:clamp(15px,3.5vw,17px);font-weight:600;min-width:140px;text-align:center}
+.cal-actions{display:flex;align-items:center;gap:8px}
+
+/* ── Filter pills ── */
+.section-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:0 0 .5rem;padding-left:4px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.filter-pill{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:500;
+  cursor:pointer;border:1px solid var(--border);color:var(--text3);background:transparent;transition:all .15s;user-select:none;-webkit-tap-highlight-color:transparent}
+.filter-pill .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:currentColor}
+.filter-pill:hover{color:var(--text2)}
+.display-divider{width:1px;min-height:22px;align-self:center;background:var(--border);margin:0 2px}
+
+/* ── Calendar grid ── */
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.cal-weekday{text-align:center;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);padding:4px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:1.5rem}
+.cal-day{
+  background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  height:clamp(84px,13vw,104px);min-width:0;padding:5px 5px 4px;cursor:pointer;
+  display:flex;flex-direction:column;gap:3px;transition:border-color .15s,background .15s;
+  -webkit-tap-highlight-color:transparent;overflow:hidden;
+}
+.cal-day:hover{border-color:var(--text3)}
+.cal-day.other-month{opacity:.32}
+.cal-day.out-of-range{cursor:default;opacity:.18}
+.cal-day.out-of-range:hover{border-color:var(--border)}
+.cal-day.today{border-color:var(--accent);background:rgba(123,92,245,.09)}
+.cal-day-num{font-size:11px;font-weight:600;color:var(--text2);flex-shrink:0}
+.cal-day.today .cal-day-num{color:var(--accent)}
+.cal-day-events{display:flex;flex-direction:column;gap:2px;overflow:hidden;flex:1;min-width:0;min-height:0}
+.cal-pill{font-size:9.5px;font-weight:500;padding:2px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45;min-width:0;max-width:100%}
+.cal-more{font-size:9px;color:var(--text3);padding-left:4px;margin-top:1px}
+.cal-dots{display:flex;flex-wrap:wrap;gap:4px;padding:2px 1px}
+.cal-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;cursor:pointer;transition:transform .1s}
+.cal-dot:hover{transform:scale(1.3)}
+.cal-more:hover{color:var(--text)}
+
+/* ── Upcoming list / agenda rows ── */
+.event-row{display:flex;align-items:flex-start;gap:10px;padding:10px 8px;border-radius:8px;cursor:pointer;transition:background .12s;-webkit-tap-highlight-color:transparent}
+.event-row:hover{background:var(--bg3)}
+.event-row .cat-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.event-row .ev-main{flex:1;min-width:0}
+.event-row .ev-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;row-gap:4px}
+.event-row .ev-title{font-size:13px;color:var(--text);font-weight:500;line-height:1.4;word-break:break-word}
+.event-row .ev-meta{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.5;word-break:break-word}
+.event-row .ev-notes{font-size:11px;color:var(--text3);margin-top:4px;line-height:1.55;word-break:break-word}
+.event-row .ev-actions{display:flex;gap:2px;opacity:0;transition:opacity .15s;flex-shrink:0}
+.event-row:hover .ev-actions{opacity:1}
+@media(hover:none){.event-row .ev-actions{opacity:1}}
+.ev-btn{background:none;border:none;cursor:pointer;color:var(--text3);font-size:14px;padding:5px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;min-width:26px;min-height:26px;transition:all .12s}
+.ev-btn:hover{color:var(--accent);background:rgba(123,92,245,.12)}
+.ev-btn.danger:hover{color:#F0997B;background:rgba(216,90,48,.12)}
+.task-countdown{display:inline-block;font-size:10.5px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;
+  background:rgba(123,92,245,.1);border:1px solid rgba(123,92,245,.2);border-radius:6px;padding:1px 7px;vertical-align:middle;white-space:nowrap;flex-shrink:0}
+.task-countdown.live{color:#5DCAA5;background:rgba(29,158,117,.12);border-color:rgba(29,158,117,.25)}
+
+/* ── Empty state ── */
+.empty-state{text-align:center;padding:2rem 1rem;color:var(--text3);font-size:12.5px}
+.empty-state i{font-size:26px;display:block;margin-bottom:8px;color:var(--text3)}
+
+/* ── Tip box ── */
+.tip-box{background:rgba(123,92,245,.08);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;
+  margin-bottom:1.25rem;font-size:clamp(11.5px,2.5vw,12.5px);color:var(--text2);line-height:1.65;word-break:break-word}
+.tip-box b{color:var(--text);font-weight:500}
+
+/* ── Modal (matches tracker) ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(3px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:14px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--border);border-radius:999px}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:1}
+.modal-title{font-size:15px;font-weight:600;color:var(--text)}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--text3);font-size:18px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;transition:all .12s}
+.modal-close:hover{color:var(--text);background:var(--bg3)}
+.modal-body{padding:18px}
+.modal-footer{padding:14px 18px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+.field{margin-bottom:14px}
+.field-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:6px;display:block}
+.field input[type=text],.field input[type=date],.field input[type=time],.field textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;
+  font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;resize:vertical;
+}
+.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.field input::placeholder,.field textarea::placeholder{color:var(--text3)}
+.date-row{display:flex;gap:10px}
+.date-row .field{flex:1;margin-bottom:0}
+.date-row{margin-bottom:14px}
+
+.badge-pills{display:flex;gap:6px;flex-wrap:wrap}
+.badge-pill{padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:500;cursor:pointer;border:1px solid var(--border);
+  color:var(--text3);background:transparent;transition:all .15s;user-select:none;display:inline-flex;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent}
+.badge-pill:hover{border-color:var(--text3);color:var(--text2)}
+
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.toggle-label{font-size:13px;color:var(--text2)}
+.toggle{position:relative;width:38px;height:22px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-slider{position:absolute;inset:0;background:var(--bg3);border:1px solid var(--border);border-radius:999px;cursor:pointer;transition:.2s}
+.toggle-slider::before{content:'';position:absolute;width:16px;height:16px;left:2px;top:50%;transform:translateY(-50%);background:var(--text3);border-radius:50%;transition:.2s}
+.toggle input:checked + .toggle-slider{background:var(--accent);border-color:var(--accent)}
+.toggle input:checked + .toggle-slider::before{left:18px;background:#fff}
+
+.btn-primary{background:var(--accent);border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:500;color:#fff;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s;display:flex;align-items:center;gap:5px}
+.btn-primary:hover{opacity:.85}
+.btn-secondary{background:none;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text2);cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.btn-secondary:hover{background:var(--bg3);color:var(--text)}
+.btn-danger{background:none;border:1px solid rgba(216,90,48,.3);border-radius:8px;padding:9px 14px;font-size:13px;color:#F0997B;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;margin-right:auto}
+.btn-danger:hover{background:rgba(216,90,48,.1)}
+.add-btn{background:var(--accent);border:none;border-radius:8px;padding:10px 16px;font-size:clamp(12px,3vw,13px);font-weight:500;color:#fff;
+  cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:opacity .15s;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.add-btn:hover{opacity:.85}
+.reset-btn{background:none;border:1px solid var(--border);padding:9px 14px;border-radius:8px;font-size:12.5px;color:var(--text2);
+  cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:5px;transition:all .15s;flex-shrink:0}
+.reset-btn:hover{background:var(--bg2);color:var(--text);border-color:var(--text3)}
+
+textarea{min-height:64px}
+
+/* ── Permanent events ── */
+.perm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px;margin-bottom:1.25rem}
+.perm-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;transition:border-color .15s}
+.perm-card:hover{border-color:var(--text3)}
+.perm-header{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.perm-header .cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.perm-title{font-size:13px;font-weight:600;color:var(--text);flex:1;min-width:0;word-break:break-word}
+.perm-badge{font-size:9.5px;font-weight:600;color:#5DCAA5;background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.25);
+  border-radius:6px;padding:2px 7px;white-space:nowrap;flex-shrink:0}
+.perm-desc{font-size:11.5px;color:var(--text2);line-height:1.55;margin-bottom:9px}
+.perm-rewards{display:flex;flex-wrap:wrap;gap:5px}
+.reward-chip{font-size:10px;color:var(--text2);background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+/* ── View Event modal ── */
+.view-cat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.view-title{font-size:17px;font-weight:600;color:var(--text);line-height:1.45;margin-bottom:12px;word-break:break-word}
+.view-date{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+.view-date i{color:var(--text3);font-size:14px;flex-shrink:0}
+.view-notes-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:7px}
+.view-notes{font-size:13px;color:var(--text2);line-height:1.65;word-break:break-word;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — phone through 4K/ultrawide
+══════════════════════════════════════ */
+
+/* ── Wide desktop / large monitors ── */
+@media(min-width:1200px){
+  .app{padding-top:2.5rem;padding-bottom:5rem}
+}
+@media(min-width:1600px){
+  .app{max-width:1080px}
+  .header-text h1{font-size:26px}
+  .stat-num{font-size:28px}
+  .cal-day{height:104px}
+  .ev-title{font-size:14px}
+}
+
+/* ── Tablet landscape / small desktop ── */
+@media(max-width:1199px) and (min-width:768px){
+  .stats-grid{gap:12px}
+}
+
+/* ── Tablet portrait ── */
+@media(max-width:767px) and (min-width:600px){
+  .header-text h1{font-size:19px}
+  .cal-day{height:92px}
+}
+
+/* ── Large phone / small tablet ── */
+@media(max-width:599px){
+  .cal-pill{font-size:8.5px;padding:1px 4px}
+  .cal-day{height:92px;padding:4px}
+  .cal-day-num{font-size:10px}
+  .date-row{flex-direction:column;gap:14px}
+  .add-btn span,.reset-btn span{display:inline}
+  .cal-toolbar{gap:8px}
+  .cal-actions{width:100%;justify-content:space-between}
+}
+
+/* ── Phone ── */
+@media(max-width:420px){
+  .app{padding-left:.85rem;padding-right:.85rem}
+  .header{gap:8px}
+  .header-text h1{font-size:15px}
+  .header-text p{display:none}
+  .stat-num{font-size:16px}
+  .stat-lbl{font-size:8px}
+  .cal-weekday{font-size:8px}
+  .cal-title{min-width:100px;font-size:13px}
+  .nav-btn{width:30px;height:30px;font-size:13px}
+  .add-btn,.reset-btn{padding:8px 12px;font-size:12px}
+  .filter-pill{font-size:10px;padding:4px 9px}
+  .event-row{padding:9px 4px;gap:8px}
+  .ev-title{font-size:12.5px}
+  .ev-meta,.ev-notes{font-size:10.5px}
+  .task-countdown{font-size:9.5px;padding:1px 6px}
+}
+
+/* ── Very small / narrow phones ── */
+@media(max-width:380px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+  .stat-card{padding:8px 6px}
+  .cal-grid,.cal-weekdays{gap:3px}
+  .cal-day{height:88px;padding:3px}
+  .cal-day-num{font-size:9px}
+  .cal-more{font-size:8px}
+}
+@media(max-width:340px){
+  .app{padding-left:.6rem;padding-right:.6rem}
+  .stats-grid{gap:5px}
+  .stat-card{padding:7px 4px}
+  .stat-num{font-size:14px}
+  .cal-title{min-width:80px;font-size:12px}
+}
+
+/* ── Fine-pointer-less (touch): comfier tap targets ── */
+@media(hover:none) and (pointer:coarse){
+  .nav-btn{min-width:38px;min-height:38px}
+  .reset-btn,.add-btn{min-height:40px}
+  .event-row{padding-top:11px;padding-bottom:11px}
+  .filter-pill{min-height:30px}
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+<style>
+/* ── NTE shared navbar ───────────────────────────────────────────── */
+.nte-navbar{position:sticky;top:0;left:0;right:0;z-index:9990;background:rgba(15,14,23,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border,#2E2A44)}
+.nte-navbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 clamp(.75rem,4vw,1.5rem);height:50px}
+.nte-nav-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:var(--text,#EBE9F8);letter-spacing:-.2px;flex-shrink:0;white-space:nowrap}
+.nte-nav-brand-icon{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent,#7B5CF5),var(--accent2,#534AB7));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 14px rgba(123,92,245,.35)}
+.nte-nav-brand-icon i{font-size:14px;color:#fff}
+.nte-nav-sep{color:var(--text3,#5C5880);font-size:13px;flex-shrink:0}
+.nte-nav-current{font-size:12.5px;color:var(--text2,#9E9AC0);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nte-nav-spacer{flex:1}
+.nte-nav-menu-btn{display:flex;align-items:center;gap:6px;background:var(--bg2,#1A1825);border:1px solid var(--border,#2E2A44);color:var(--text,#EBE9F8);font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s;flex-shrink:0}
+.nte-nav-menu-btn:hover{border-color:var(--accent2,#534AB7);background:var(--bg3,#221F32)}
+.nte-nav-menu-btn i:first-child{font-size:15px;color:var(--accent,#7B5CF5)}
+.nte-nav-menu-btn i:last-child{font-size:13px;color:var(--text3,#5C5880);transition:transform .15s}
+.nte-nav-menu-btn.is-open i:last-child{transform:rotate(180deg)}
+.nte-nav-menu-btn span{display:none}
+@media(min-width:520px){.nte-nav-menu-btn span{display:inline}}
+@media(max-width:420px){.nte-nav-current{display:none}.nte-nav-sep{display:none}}
+
+.nte-nav-overlay{position:fixed;inset:0;background:rgba(6,5,10,.6);z-index:9991;opacity:0;pointer-events:none;transition:opacity .18s}
+.nte-nav-overlay.open{opacity:1;pointer-events:auto}
+
+.nte-nav-panel{position:fixed;top:58px;left:50%;transform:translateX(-50%) translateY(-8px);width:min(940px,94vw);max-height:78vh;overflow:auto;background:var(--bg2,#1A1825);border:1px solid var(--border,#2E2A44);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:9992;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.nte-nav-panel.open{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.nte-nav-panel-search{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border,#2E2A44);position:sticky;top:0;background:var(--bg2,#1A1825);z-index:1}
+.nte-nav-panel-search i{color:var(--text3,#5C5880);font-size:16px;flex-shrink:0}
+.nte-nav-panel-search input{flex:1;background:var(--bg3,#221F32);border:1px solid var(--border,#2E2A44);border-radius:8px;padding:9px 12px;color:var(--text,#EBE9F8);font-family:inherit;font-size:13px}
+.nte-nav-panel-search input:focus{outline:none;border-color:var(--accent,#7B5CF5)}
+.nte-nav-panel-search .nte-nav-close{margin-left:4px;width:30px;height:30px;border-radius:8px;background:var(--bg3,#221F32);border:1px solid var(--border,#2E2A44);color:var(--text2,#9E9AC0);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.nte-nav-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px;padding:14px 16px 18px}
+.nte-nav-group-title{font-size:9.5px;font-weight:800;letter-spacing:.7px;color:var(--text3,#5C5880);text-transform:uppercase;margin:12px 0 6px;padding:0 6px}
+.nte-nav-group:first-child .nte-nav-group-title{margin-top:2px}
+.nte-nav-link{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;font-size:12.5px;color:var(--text2,#9E9AC0);text-decoration:none;transition:background .12s,color .12s}
+.nte-nav-link:hover{background:var(--bg3,#221F32);color:var(--text,#EBE9F8)}
+.nte-nav-link i{font-size:14px;color:var(--text3,#5C5880);flex-shrink:0;width:16px;text-align:center}
+.nte-nav-link.active{background:rgba(123,92,245,.14);color:var(--accent,#7B5CF5);font-weight:700}
+.nte-nav-link.active i{color:var(--accent,#7B5CF5)}
+.nte-nav-empty{padding:26px;text-align:center;color:var(--text3,#5C5880);font-size:12.5px;display:none}
+.nte-nav-empty.show{display:block}
+</style>
+
+</head>
+<body>
+<div class="nte-navbar">
+  <div class="nte-navbar-inner">
+    <a href="index.html" class="nte-nav-brand">
+      <span class="nte-nav-brand-icon"><i class="ti ti-hexagon-letter-n"></i></span>
+      NTE Codex
+    </a>
+    <span class="nte-nav-sep">/</span>
+    <span class="nte-nav-current" id="nteNavCurrent"></span>
+    <div class="nte-nav-spacer"></div>
+    <button class="nte-nav-menu-btn" id="nteNavMenuBtn" type="button">
+      <i class="ti ti-grid-dots"></i><span>All Tools</span><i class="ti ti-chevron-down"></i>
+    </button>
+  </div>
+</div>
+<div class="nte-nav-overlay" id="nteNavOverlay"></div>
+<div class="nte-nav-panel" id="nteNavPanel">
+  <div class="nte-nav-panel-search">
+    <i class="ti ti-search"></i>
+    <input type="text" id="nteNavSearch" placeholder="Search all tools…" autocomplete="off">
+    <div class="nte-nav-close" id="nteNavClose"><i class="ti ti-x"></i></div>
+  </div>
+  <div class="nte-nav-groups" id="nteNavGroups"></div>
+  <div class="nte-nav-empty" id="nteNavEmpty">No tools match your search.</div>
+</div>
+<script>
+(function(){
+  var NTE_NAV_DATA = [
+  {
+    "category": "Overview",
+    "items": [
+      {
+        "label": "Dashboard",
+        "file": "nte-dashboard.html",
+        "icon": "ti-layout-dashboard"
+      },
+      {
+        "label": "Statistics",
+        "file": "nte-statistics.html",
+        "icon": "ti-chart-bar"
+      }
+    ]
+  },
+  {
+    "category": "Trackers",
+    "items": [
+      {
+        "label": "Task Tracker",
+        "file": "nte-tracker.html",
+        "icon": "ti-list-check"
+      },
+      {
+        "label": "Quest Tracker",
+        "file": "nte-quest-tracker.html",
+        "icon": "ti-book-2"
+      },
+      {
+        "label": "Pull Tracker",
+        "file": "nte-pulltracker.html",
+        "icon": "ti-ticket"
+      },
+      {
+        "label": "Achievements",
+        "file": "nte-achievements.html",
+        "icon": "ti-trophy"
+      }
+    ]
+  },
+  {
+    "category": "Calculators",
+    "items": [
+      {
+        "label": "Bond Calculator",
+        "file": "nte-bond-calculator.html",
+        "icon": "ti-calculator"
+      },
+      {
+        "label": "Bagel Calculator",
+        "file": "nte-bagel-calculator.html",
+        "icon": "ti-bread"
+      }
+    ]
+  },
+  {
+    "category": "Characters",
+    "items": [
+      {
+        "label": "Character Directory",
+        "file": "nte-characters.html",
+        "icon": "ti-users"
+      },
+      {
+        "label": "Character Roster",
+        "file": "nte-character-roster.html",
+        "icon": "ti-users-group"
+      },
+      {
+        "label": "Bonds",
+        "file": "nte-bonds.html",
+        "icon": "ti-heart-handshake"
+      },
+      {
+        "label": "Bond Items",
+        "file": "nte-bond-items.html",
+        "icon": "ti-gift"
+      },
+      {
+        "label": "Cosmetics",
+        "file": "nte-cosmetics.html",
+        "icon": "ti-shirt"
+      },
+      {
+        "label": "Outfits",
+        "file": "nte-outfits.html",
+        "icon": "ti-shirt-sport"
+      }
+    ]
+  },
+  {
+    "category": "Databases",
+    "items": [
+      {
+        "label": "Item Database",
+        "file": "nte-items.html",
+        "icon": "ti-package"
+      },
+      {
+        "label": "Weapons (Arcs)",
+        "file": "nte-weapons.html",
+        "icon": "ti-sword"
+      },
+      {
+        "label": "Cartridge Database",
+        "file": "nte-cartridges.html",
+        "icon": "ti-cpu"
+      },
+      {
+        "label": "Vehicles Database",
+        "file": "nte-vehicles.html",
+        "icon": "ti-car"
+      },
+      {
+        "label": "Furniture Collection",
+        "file": "nte-furniture-collection.html",
+        "icon": "ti-armchair"
+      },
+      {
+        "label": "Anomaly Furniture Guide",
+        "file": "nte-anomaly-furniture.html",
+        "icon": "ti-armchair-2"
+      },
+      {
+        "label": "Apartments",
+        "file": "nte-apartments.html",
+        "icon": "ti-home"
+      }
+    ]
+  },
+  {
+    "category": "Guides & Events",
+    "items": [
+      {
+        "label": "Fishing Guide",
+        "file": "nte-fishing-guide.html",
+        "icon": "ti-fish"
+      },
+      {
+        "label": "Event Guide",
+        "file": "nte-event-guide.html",
+        "icon": "ti-list-details"
+      },
+      {
+        "label": "Event Calendar",
+        "file": "nte-event-calendar.html",
+        "icon": "ti-calendar-event"
+      },
+      {
+        "label": "Hethereau Hobbies",
+        "file": "nte-hethereau-hobbies.html",
+        "icon": "ti-confetti"
+      },
+      {
+        "label": "Fair Exchange",
+        "file": "nte-fair-exchange.html",
+        "icon": "ti-cards"
+      },
+      {
+        "label": "Hunter Exchange",
+        "file": "nte-hunter-exchange.html",
+        "icon": "ti-building-store"
+      },
+      {
+        "label": "Pink Paws Heist",
+        "file": "nte-pinkpawheist.html",
+        "icon": "ti-building-bank"
+      },
+      {
+        "label": "Game Codes",
+        "file": "nte-codes.html",
+        "icon": "ti-ticket"
+      }
+    ]
+  },
+  {
+    "category": "Management",
+    "items": [
+      {
+        "label": "Shop Management",
+        "file": "nte-shop-management.html",
+        "icon": "ti-building-store"
+      }
+    ]
+  }
+];
+  var current = location.pathname.split('/').pop() || 'index.html';
+
+  var groupsEl = document.getElementById('nteNavGroups');
+  var currentEl = document.getElementById('nteNavCurrent');
+  var currentLabel = '';
+
+  var html = '';
+  NTE_NAV_DATA.forEach(function(group){
+    html += '<div class="nte-nav-group" data-group>';
+    html += '<div class="nte-nav-group-title">'+group.category+'</div>';
+    group.items.forEach(function(item){
+      var isActive = item.file === current;
+      if(isActive) currentLabel = item.label;
+      html += '<a class="nte-nav-link'+(isActive?' active':'')+'" href="'+item.file+'" data-label="'+item.label.toLowerCase()+'">'
+            + '<i class="ti '+item.icon+'"></i><span>'+item.label+'</span></a>';
+    });
+    html += '</div>';
+  });
+  groupsEl.innerHTML = html;
+  currentEl.textContent = currentLabel || (current === 'index.html' ? 'Hub' : '');
+
+  var btn = document.getElementById('nteNavMenuBtn');
+  var panel = document.getElementById('nteNavPanel');
+  var overlay = document.getElementById('nteNavOverlay');
+  var closeBtn = document.getElementById('nteNavClose');
+  var search = document.getElementById('nteNavSearch');
+  var emptyEl = document.getElementById('nteNavEmpty');
+
+  function openPanel(){
+    panel.classList.add('open');
+    overlay.classList.add('open');
+    btn.classList.add('is-open');
+    setTimeout(function(){ search.focus(); }, 60);
+  }
+  function closePanel(){
+    panel.classList.remove('open');
+    overlay.classList.remove('open');
+    btn.classList.remove('is-open');
+    search.value = '';
+    filterNav('');
+  }
+  btn.addEventListener('click', function(){
+    panel.classList.contains('open') ? closePanel() : openPanel();
+  });
+  overlay.addEventListener('click', closePanel);
+  closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closePanel();
+  });
+
+  function filterNav(q){
+    q = q.trim().toLowerCase();
+    var anyVisible = false;
+    document.querySelectorAll('.nte-nav-group').forEach(function(g){
+      var groupHasVisible = false;
+      g.querySelectorAll('.nte-nav-link').forEach(function(a){
+        var match = !q || a.dataset.label.indexOf(q) !== -1;
+        a.style.display = match ? '' : 'none';
+        if(match) groupHasVisible = true;
+      });
+      g.style.display = groupHasVisible ? '' : 'none';
+      if(groupHasVisible) anyVisible = true;
+    });
+    emptyEl.classList.toggle('show', !anyVisible);
+  }
+  search.addEventListener('input', function(){ filterNav(search.value); });
+})();
+</script>
+
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo"><i class="ti ti-calendar-event"></i></div>
+    <div class="header-text">
+      <h1>Event Calendar</h1>
+      <p>Neverness to Everness — every banner, stream, maintenance &amp; update since launch</p>
+    </div>
+    <div class="header-right">
+      <a class="stats-link" href="nte-anomaly-furniture.html" title="Anomaly Furniture Guide"><i class="ti ti-armchair-2"></i><span>Furniture</span></a>
+      <a class="stats-link" href="nte-fishing-guide.html" title="Fishing Guide"><i class="ti ti-fish"></i><span>Fishing</span></a>
+      <a class="stats-link" href="nte-event-guide.html" title="Event Guide"><i class="ti ti-list-details"></i><span>Guide</span></a>
+      <a class="stats-link" href="nte-tracker.html" title="Task Tracker"><i class="ti ti-checklist"></i><span>Tracker</span></a>
+      <button class="stats-link" onclick="exportData()" title="Export events to a file"><i class="ti ti-download"></i><span>Export</span></button>
+      <button class="stats-link" onclick="document.getElementById('importFile').click()" title="Import events from a file"><i class="ti ti-upload"></i><span>Import</span></button>
+      <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)">
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" id="statLive">0</div><div class="stat-lbl">Live Now</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat7d">0</div><div class="stat-lbl">Next 7 Days</div></div>
+    <div class="stat-card"><div class="stat-num" id="statMonth">0</div><div class="stat-lbl" id="statMonthLbl">This Month</div></div>
+    <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">Total Events</div></div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="cal-toolbar">
+    <div class="cal-nav">
+      <button class="nav-btn" id="prevMonthBtn" onclick="changeMonth(-1)" title="Previous month"><i class="ti ti-chevron-left"></i></button>
+      <div class="cal-title" id="calTitle">Month Year</div>
+      <button class="nav-btn" id="nextMonthBtn" onclick="changeMonth(1)" title="Next month"><i class="ti ti-chevron-right"></i></button>
+    </div>
+    <div class="cal-actions">
+      <button class="reset-btn" onclick="goToday()"><i class="ti ti-calendar-due"></i><span>Today</span></button>
+      <button class="add-btn" onclick="openEventModal(null, todayStr())"><i class="ti ti-plus"></i><span>Add Event</span></button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="section-label">Filter</div>
+  <div class="filter-row" id="filterRow"></div>
+
+  <!-- Display mode -->
+  <div class="section-label">Calendar Display <span style="opacity:.6;font-weight:400;text-transform:none;letter-spacing:0"> — how multi-day events are drawn</span></div>
+  <div class="filter-row" id="displayModeRow" style="margin-bottom:1.1rem"></div>
+
+  <!-- Calendar -->
+  <div class="cal-weekdays">
+    <div class="cal-weekday">Sun</div><div class="cal-weekday">Mon</div><div class="cal-weekday">Tue</div>
+    <div class="cal-weekday">Wed</div><div class="cal-weekday">Thu</div><div class="cal-weekday">Fri</div><div class="cal-weekday">Sat</div>
+  </div>
+  <div class="cal-grid" id="calDays"></div>
+
+  <!-- Live & Upcoming -->
+  <!-- Live now -->
+  <div class="section-label">Live Now</div>
+  <div id="liveList"></div>
+
+  <!-- Upcoming -->
+  <div class="section-label" style="margin-top:1.5rem">Upcoming <span style="opacity:.6;font-weight:400;text-transform:none;letter-spacing:0"> — officially announced</span></div>
+  <div id="upcomingList"></div>
+
+  <!-- Permanent -->
+  <div class="section-label" style="margin-top:1.5rem">Permanent Events <span style="opacity:.6;font-weight:400;text-transform:none;letter-spacing:0"> — always available, no end date</span></div>
+  <div class="perm-grid" id="permanentList"></div>
+
+  <!-- Full history -->
+  <div class="section-label" style="margin-top:1.5rem">Event History <span style="opacity:.6;font-weight:400;text-transform:none;letter-spacing:0"> — since launch (April 29, 2026)</span></div>
+  <div id="historyList"></div>
+
+  <div class="tip-box"><b>Note:</b> dates above are compiled from official patch notes and community trackers (server time, UTC+8) — check in-game for the exact reset time in your region. Tap any date or event to edit it, and everything here is saved only in this browser — use <b>Export</b> to back up or move your calendar to another device.</div>
+
+</div>
+
+<!-- Add / Edit Event Modal -->
+<div class="modal-overlay" id="eventOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="eventModalTitle">Add Event</div>
+      <button class="modal-close" onclick="closeEventModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label class="field-label">Title</label>
+        <input type="text" id="fTitle" placeholder="e.g. Starlight Banner">
+      </div>
+      <div class="field">
+        <label class="field-label">Category</label>
+        <div class="badge-pills" id="catPills"></div>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Multi-day</span>
+        <label class="toggle"><input type="checkbox" id="fMultiDay" onchange="toggleMultiDay()"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="date-row">
+        <div class="field">
+          <label class="field-label">Start Date</label>
+          <input type="date" id="fStart">
+        </div>
+        <div class="field" id="endDateField" style="display:none">
+          <label class="field-label">End Date</label>
+          <input type="date" id="fEnd">
+        </div>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">All day</span>
+        <label class="toggle"><input type="checkbox" id="fAllDay" checked onchange="toggleAllDay()"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="field" id="timeField" style="display:none">
+        <label class="field-label">Time</label>
+        <input type="time" id="fTime">
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Repeats weekly</span>
+        <label class="toggle"><input type="checkbox" id="fRepeat"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="field">
+        <label class="field-label">Notes</label>
+        <textarea id="fNotes" placeholder="Optional details…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-danger" id="deleteEventBtn" onclick="deleteCurrentEvent()" style="display:none"><i class="ti ti-trash"></i> Delete</button>
+      <button class="btn-secondary" onclick="closeEventModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveEvent()"><i class="ti ti-check"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Day Agenda Modal -->
+<div class="modal-overlay" id="agendaOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="agendaTitle">Day</div>
+      <button class="modal-close" onclick="closeAgenda()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body" id="agendaBody"></div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeAgenda()">Close</button>
+      <button class="btn-primary" id="agendaAddBtn"><i class="ti ti-plus"></i> Add Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Event Details Modal -->
+<div class="modal-overlay" id="viewOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Event Details</div>
+      <button class="modal-close" onclick="closeViewModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body" id="viewBody"></div>
+    <div class="modal-footer">
+      <button class="btn-danger" onclick="viewDeleteCurrent()"><i class="ti ti-trash"></i> Delete</button>
+      <button class="btn-secondary" onclick="closeViewModal()">Close</button>
+      <button class="btn-primary" onclick="viewEditCurrent()"><i class="ti ti-pencil"></i> Edit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════ Config ══════════════ */
+const CATS = {
+  banner:      { label:'Banner / Gacha',  color:'#7B5CF5', icon:'ti-cards' },
+  livestream:  { label:'Livestream',      color:'#1D9E75', icon:'ti-broadcast' },
+  maintenance: { label:'Maintenance',     color:'#D85A30', icon:'ti-tool' },
+  update:      { label:'Update / Patch',  color:'#EF9F27', icon:'ti-download' },
+  event:       { label:'Limited Event',   color:'#3B82F6', icon:'ti-sparkles' },
+  other:       { label:'Other',           color:'#9E9AC0', icon:'ti-dots' }
+};
+const STORE_KEY = 'nte_cal_events_v2';
+const RELEASE_DATE = '2026-04-29'; // NTE global launch — calendar never goes earlier than this
+
+/* Always-available account/progression systems — no start or end date, so they live in
+   their own reference section instead of the dated calendar/history below. */
+const PERMANENT_EVENTS = [
+  { title:'Login Gift',
+    desc:'Log in to NTE for fifteen days since joining for daily rewards!',
+    rewards:['Solid Dice','Aurelia','Stellar Veil'] },
+  { title:"Anomaly Hunter's Journey",
+    desc:'Increase your Hunter Level to claim generous rewards!',
+    rewards:['Fabricated Dice','Solid Dice','Tri-Key','Annulith'] },
+  { title:"Hunter's Journal",
+    desc:'Reach certain milestones to receive special rewards, including a permanently-available S-Class Arc.',
+    rewards:['Solid Dice','Fabricated Dice','Tri-Key','Appraiser: Chiz','Appraiser: Haniel','Arc: Contemplative Cat','S-Class Cartridges'] },
+  { title:'BigOwl Express',
+    desc:'Clear Beyond the Rails – Fracture Circle to receive Haniel (permanently available) and other rewards!',
+    rewards:['Haniel','Annulith','Fons','Shadow Creed','Speedy Hedgehog','Silver Carrota'] },
+  { title:'City Guide',
+    desc:'Complete things around Hethereau City to receive special rewards!',
+    rewards:['Annulith'] },
+  { title:'Arc Collection',
+    desc:'Find certain Arcs around Hethereau City to receive rewards!',
+    rewards:['Annulith','Chaotic Dye','Beetle Coin'] }
+];
+
+
+/* ══════════════ Storage ══════════════ */
+const Store = {
+  get(k, def='[]'){ try{ return JSON.parse(localStorage.getItem(k) || def) }catch{ return JSON.parse(def) } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{} }
+};
+
+/* ══════════════ Date helpers ══════════════ */
+function pad(n){ return String(n).padStart(2,'0') }
+function toDateStr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()) }
+function fromDateStr(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d) }
+function addDays(d, n){ const r = new Date(d); r.setDate(r.getDate()+n); return r }
+function todayStr(){ return toDateStr(new Date()) }
+function startOfDay(d){ const r = new Date(d); r.setHours(0,0,0,0); return r }
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WEEKDAY_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function formatTime(hhmm){
+  if(!hhmm) return '';
+  let [h,m] = hhmm.split(':').map(Number);
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if(h===0) h = 12;
+  return h+':'+pad(m)+' '+ap;
+}
+function formatDateHuman(dateStr){
+  const d = fromDateStr(dateStr);
+  return WEEKDAY_SHORT[d.getDay()]+', '+MONTH_NAMES[d.getMonth()]+' '+d.getDate();
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function hexToRgba(hex, a){
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+}
+
+/* ══════════════ State ══════════════ */
+let events = Store.get(STORE_KEY);
+seedRealHistoryIfNeeded();
+applyDateCorrections();
+let viewDate = startOfDay(new Date());
+viewDate.setDate(1);
+let activeFilters = new Set(Object.keys(CATS));
+let editingId = null;
+let selectedCategory = 'banner';
+let agendaDate = null;
+
+/* How multi-day events are drawn on the month grid.
+   SCOPE (which days show something) is single-select — the three options are mutually
+   exclusive by definition. STYLE (pill text vs. compact dot) is an independent toggle that
+   can be combined with any scope, e.g. "Start Only" + "Compact Dots" together. */
+const DISPLAY_SCOPES = {
+  range:     { label:'Full Range',  icon:'ti-arrows-horizontal', desc:'Show on every day the event runs' },
+  endpoints: { label:'Start & End', icon:'ti-corner-down-right', desc:'Only show on the day it starts and the day it ends' },
+  start:     { label:'Start Only',  icon:'ti-flag-3',            desc:'Only show on the day it starts' }
+};
+let displayScope = Store.get('nte_cal_display_scope', '"range"');
+if(!DISPLAY_SCOPES[displayScope]) displayScope = 'range';
+let dotsMode = Store.get('nte_cal_dots_mode', 'false');
+// Migrate from the older single-select version of this control, if present
+(function migrateOldDisplayMode(){
+  const old = Store.get('nte_cal_display_mode', 'null');
+  if(old === null) return;
+  if(old === 'dots'){ dotsMode = true; displayScope = 'range'; }
+  else if(DISPLAY_SCOPES[old]){ displayScope = old; }
+  Store.set('nte_cal_display_scope', displayScope);
+  Store.set('nte_cal_dots_mode', dotsMode);
+  Store.set('nte_cal_display_mode', null);
+})();
+
+
+/* Real NTE event history, compiled from official patch notes (nte.perfectworld.com)
+   and community trackers (Game8, GameWith, Sportskeeda, etc.), from global launch
+   through this file's last update. Dates are server time (UTC+8) as commonly reported —
+   double-check in-game for the exact reset time in your region. Edit or delete anything
+   below, and add new events as future patches drop. */
+function seedRealHistoryIfNeeded(){
+  if(Store.get('nte_cal_real_seeded_v5', 'false') === true) return;
+  Store.set('nte_cal_real_seeded_v5', true);
+  // Wipe any leftover placeholder examples from an earlier version of this file
+  events = events.filter(ev => !/^Example:/.test(ev.title || ''));
+
+  const hist = [
+    { title:'Global Launch — Version 1.0', category:'update',
+      start:'2026-04-29', end:'2026-04-29', allDay:true, time:'',
+      notes:'NTE launches worldwide on PC, PS5, Mac, iOS and Android (CN open beta was April 23).' },
+    { title:'Nanally Banner — "Ichi-daime" (Ver. 1.0 Phase 1)', category:'banner',
+      start:'2026-04-29', end:'2026-05-13', allDay:true, time:'',
+      notes:'First limited S-Class banner, Anima/Plasma DPS. A-rank rate-up: Adler, Edgar, Mint.' },
+    { title:'Tiger Perks', category:'event',
+      start:'2026-04-29', end:'2026-05-13', allDay:true, time:'',
+      notes:'Pull in the Nanally banner a certain number of times to receive cosmetics — Glider Skin: Underboss-of-the-Underboss, Livery: Tiger Incoming!, Nanally Skin: Phoenix Kick.' },
+    { title:'Launch Week Hotfix', category:'maintenance',
+      start:'2026-05-01', end:'2026-05-01', allDay:true, time:'',
+      notes:'First post-launch hotfix, two days after global release.' },
+    { title:'Hotori Banner — "Misty Tipsy Style" (Ver. 1.0 Phase 2)', category:'banner',
+      start:'2026-05-13', end:'2026-06-03', allDay:true, time:'',
+      notes:'Second limited S-Class banner, Cosmos time-stop DPS.' },
+    { title:"Zero's Companion", category:'event',
+      start:'2026-05-13', end:'2026-05-27', allDay:true, time:'',
+      notes:'Assign a companion to grow and earn additional resources as you go. Rewards: Annulith, Hunter Guides, Dyes, Beetle Coins.' },
+    { title:'Hourglass Perks', category:'event',
+      start:'2026-05-13', end:'2026-06-03', allDay:true, time:'',
+      notes:'Pull in the Hotori "Misty Tipsy Style" banner a certain number of times to receive cosmetics — Glider Skin: Orchid Breeze, Livery: Autumn Haze, Hotori Skin: Priceless Orchid.' },
+    { title:'Whisker Patrol', category:'event',
+      start:'2026-05-27', end:'2026-06-03', allDay:true, time:'',
+      notes:'Beat Garuda Members and Anomalies for event points. Rewards: Annulith, Fons, Expansion Core.' },
+    { title:'Version 1.1 Preview Special Program (Livestream)', category:'livestream',
+      start:'2026-05-23', end:'2026-05-23', allDay:false, time:'19:30',
+      notes:'Reveals Lacrimosa & Chaos, Sunward Island, Porsche collab, Bagel chat app. 3 redeem codes.' },
+    { title:'Version 1.1 "Dreamwalk Corridor" Launches', category:'update',
+      start:'2026-06-03', end:'2026-06-03', allDay:false, time:'06:00',
+      notes:'Maintenance 06:00–11:00 (UTC+8). New story episode, Sunward Island, Everdriving mystery boxes, Porsche 918 Spyder collab.' },
+    { title:'Lacrimosa Banner — "Fading Reverie" (Ver. 1.1 Phase 1)', category:'banner',
+      start:'2026-06-03', end:'2026-06-24', allDay:true, time:'',
+      notes:'Chaos-attribute S-Class AoE burst DPS. A-rank rate-up: Mint, Edgar, Adler.' },
+    { title:'Daydream Perks', category:'event',
+      start:'2026-06-03', end:'2026-06-24', allDay:true, time:'',
+      notes:'Pull in the Lacrimosa "Fading Reverie" banner a certain number of times to receive cosmetics — Tomato Duo Glider, Tomato Cruise Livery, Gilded Rhapsody.' },
+    { title:'Everdriving Mystery Box', category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'Purchase pulls for a chance at the Porsche 918 Spyder collab rewards — Perfect Partners, Heartbeat Moment, Fabricated Dice.' },
+    { title:'Underground Circuit', category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'A 6-player free-for-all race where the only goal is reaching the finish line. Rewards: Fabricated Dice, Annulith, Floe Cinema Ticket, Fons.' },
+    { title:"What's Baking", category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'Post in the Bagel social media app for likes to get rewards — Fabricated Dice, Annulith, Fons, Elite Hunter Guide, Chaotic Dye, Manhole Boss.' },
+    { title:'Sunward Travelogue', category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'Explore the new Sunward Island location. Rewards: Annulith, Beetle Coins, Manhole Boss, Elite Hunter Guide, Chaotic Dye, Expansion Core.' },
+    { title:'The Long Dream', category:'event',
+      start:'2026-06-03', end:'2026-07-08', allDay:true, time:'',
+      notes:'Find Lacrimosa in different parts of Hethereau. Rewards: Annulith, Floe Cinema Ticket, Character Materials.' },
+    { title:'Fons Rush (Ver. 1.1)', category:'event',
+      start:'2026-06-08', end:'2026-06-15', allDay:true, time:'',
+      notes:'Spend City Stamina in Hethereau Hobbies activities to earn double Fons.' },
+    { title:"Hunter's Crucible", category:'event',
+      start:'2026-06-18', end:'2026-07-08', allDay:true, time:'',
+      notes:'"Steel is forged in fire — Hunters are forged by worthier prey." Rewards: Annulith, Fons, Expert Hunter Guide.' },
+    { title:'Version 1.1 Phase 2 Maintenance', category:'maintenance',
+      start:'2026-06-24', end:'2026-06-24', allDay:false, time:'06:00',
+      notes:'Maintenance 06:00–11:00 (UTC+8). Adds Chaos, "What\'s Desired" Arc, and the Fight Club minigame.' },
+    { title:'Chaos Banner — "Forsaken Path" (Ver. 1.1 Phase 2)', category:'banner',
+      start:'2026-06-24', end:'2026-07-08', allDay:true, time:'',
+      notes:'Lakshana S-Class fighter. A-rank rate-up: Haniel, Aurelia, Skia.' },
+    { title:'Fight Championship', category:'event',
+      start:'2026-06-24', end:'2026-07-08', allDay:true, time:'',
+      notes:'Fight in the prison arena to earn rewards. Rewards: Annulith, Fabricated Dice, Fons.' },
+    { title:'Fogshroud Perks', category:'event',
+      start:'2026-06-24', end:'2026-07-08', allDay:true, time:'',
+      notes:'Pull in the Chaos "Forsaken Path" banner a certain number of times to receive cosmetics — Skyrider Glider, Hound Blitz Livery, Clear Skies.' },
+    { title:'Pixel Surge Event (Ver. 1.1)', category:'event',
+      start:'2026-06-26', end:'2026-07-03', allDay:true, time:'',
+      notes:'Double Character Pixel rewards from the Anomaly Zone, Houdinii\'s challenges, and Bubble Can Factory.' },
+    { title:'Version 1.2 Preview Special Program (Livestream)', category:'livestream',
+      start:'2026-06-27', end:'2026-06-27', allDay:false, time:'19:30',
+      notes:'Reveals Shinku & Iroi, the "999 Nights" mode, and the Draco vehicle. 3 redeem codes.' },
+    { title:'Version 1.2 "999 Nights" Launches', category:'update',
+      start:'2026-07-08', end:'2026-07-08', allDay:false, time:'06:00',
+      notes:'Maintenance 06:00–11:00 (UTC+8). Adds "999 Nights" mode, new story episode, and launches on Steam, Epic Games Store & Galaxy Store.' },
+    { title:'Shinku Banner — "Before the Dawn" (Ver. 1.2 Phase 1)', category:'banner',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Cosmos/Condensate DPS with the "Surging Crimson" transformation. Ends 5:59 AM UTC+8 on 7/29.' },
+    { title:'Blushing Mirage (Arc Banner) — Ver. 1.2 Phase 1', category:'banner',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:"Shinku's signature S-Class Arc, pulled with Tri-Keys in the Arc Store alongside her character banner." },
+    { title:'Neon Rift Mystery Box Event', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Open boxes with Fons/Annulith to win the Draco motorcycle, a new outfit and more — Draco, Glory Days, Recolor: Glory Days – Braveheart, Recolor: Glory Days – Starfall, Ember Trail, Fabricated Dice.' },
+    { title:'Market Opening Rehearsal', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'A free combat trial for the Appraisers Hotori, Aurelia, Haniel, and Skia. Rewards: Annulith, Expansion Core.' },
+    { title:'Resolve Perks', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Pull in the Shinku "Before the Dawn" banner a certain number of times to receive cosmetics — Glider Skin: Overcast Canopy, Livery: Hidden Dragon, Shinku Skin: Student of Terrasea.' },
+    { title:'Mews Flash', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Increase your Hunter Level to claim generous rewards — Fons, Beyond the Screen, Hethereau Daily, What Do Cats Dream Of, The Art of Ramen, Beyond the Book.' },
+    { title:'999 Nights Permanent Mode Added', category:'event',
+      start:'2026-07-08', end:'2026-08-19', allDay:true, time:'',
+      notes:'Hide-and-seek tabletop mode across Clement Academy — take on the role of hiders or hunters. Rewards: Annulith, Fabricated Dice, Floe Cinema Ticket.' },
+    { title:'Summer Special Gift Pack', category:'event',
+      start:'2026-07-08', end:'2026-08-19', allDay:true, time:'', notes:'' },
+    { title:'Circle Gift', category:'event',
+      start:'2026-07-08', end:'2026-07-29', allDay:true, time:'',
+      notes:'Log in to NTE across a week\'s worth of days to get 10 Solid Dice!' },
+    { title:'Grab a Bite with Shinku — Community Event', category:'event',
+      start:'2026-07-08', end:'2026-07-14', allDay:true, time:'', notes:'' },
+    { title:"Mint's Day Off — Community Event", category:'event',
+      start:'2026-07-08', end:'2026-07-08', allDay:true, time:'', notes:'' },
+    { title:'Zankou & Linko Teased for Version 1.3', category:'other',
+      start:'2026-07-10', end:'2026-07-10', allDay:true, time:'',
+      notes:'Officially confirmed via drip marketing on NTE\'s X account as the next new characters, following the established reveal pattern.' },
+    { title:'Blazing Circle — Beyond the Rails', category:'event',
+      start:'2026-07-16', end:'2026-07-30', allDay:true, time:'',
+      notes:'Gauntlet-style combat content pitting you against multiple opponents for Annulith and currency.' },
+    { title:'Stamina Recharge', category:'event',
+      start:'2026-07-13', end:'2026-07-20', allDay:true, time:'',
+      notes:'2x City Stamina in Heathereau Hobbies activities.' },
+    { title:'Shadow-N-Seek', category:'event',
+      start:'2026-07-17', end:'2026-08-19', allDay:true, time:'', notes:'' },
+    { title:'Gold Clash', category:'event',
+      start:'2026-07-20', end:'2026-08-03', allDay:true, time:'',
+      notes:'Earn Fons twice as fast in Pink Paws Heist.' },
+    { title:'Iroi Banner — "The Lifeline" (Ver. 1.2 Phase 2)', category:'banner',
+      start:'2026-07-29', end:'2026-08-19', allDay:true, time:'',
+      notes:'Officially announced Anima support/healer, replacing Shinku for the second half of Version 1.2. Ends 5:59 AM UTC+8 on 8/19.' },
+    { title:'Wrong Door (Arc Banner) — Ver. 1.2 Phase 2', category:'banner',
+      start:'2026-07-29', end:'2026-08-19', allDay:true, time:'',
+      notes:"Iroi's signature S-Class Arc, pulled alongside her character banner." },
+    { title:'Going, Going, Gone! (Auction Event)', category:'event',
+      start:'2026-07-29', end:'2026-08-19', allDay:true, time:'',
+      notes:'Head to the auction with other Appraisers to win valuable collectables.' },
+    { title:'Cresting Circle — Beyond the Rails', category:'event',
+      start:'2026-07-30', end:'2026-08-13', allDay:true, time:'', notes:'' },
+    { title:'Fishing Frenzy', category:'event',
+      start:'2026-08-03', end:'2026-08-19', allDay:true, time:'', notes:'' },
+    { title:'Pixel Surge Event (Ver. 1.2)', category:'event',
+      start:'2026-08-03', end:'2026-08-10', allDay:true, time:'', notes:'' },
+    { title:'Warren Lucky Flip', category:'event',
+      start:'2026-08-05', end:'2026-08-19', allDay:true, time:'',
+      notes:'Complete daily quests to earn cards, then flip them for Annulith and Dice.' },
+    { title:'Fons Rush (Ver. 1.2)', category:'event',
+      start:'2026-08-10', end:'2026-08-17', allDay:true, time:'', notes:'' },
+    { title:'Waxing Circle — Beyond the Rails', category:'event',
+      start:'2026-08-13', end:'2026-08-27', allDay:true, time:'', notes:'' }
+  ];
+
+  const existingTitles = new Set(events.map(e=>e.title));
+  hist.forEach(h=>{
+    if(existingTitles.has(h.title)) return; // don't duplicate if user already logged it manually
+    events.push({ id: uid(), repeat:'none', notes:'', ...h });
+  });
+  save();
+  applyDateCorrections();
+}
+// Self-healing fix-ups for events seeded by earlier versions of this file — corrected
+// dates or renames (e.g. "Fons Rush" -> "Fons Rush (Ver. 1.2)" once the Ver. 1.1 run was
+// added under a distinct title). Safe to run every load — no-ops once applied.
+function applyDateCorrections(){
+  const fixes = {
+    'Neon Rift Mystery Box Event': { end:'2026-07-29' },
+    'Circle Gifts': { end:'2026-07-29' } // old plural title, in case it's still around
+  };
+  let changed = false;
+  Object.entries(fixes).forEach(([title, patch])=>{
+    const ev = events.find(e=>e.title===title);
+    if(ev && (ev.end !== patch.end || ev.start !== (patch.start||ev.start))){
+      Object.assign(ev, patch); changed = true;
+    }
+  });
+
+  const renames = {
+    'Pixel Surge Event': 'Pixel Surge Event (Ver. 1.1)',
+    'Fons Rush': 'Fons Rush (Ver. 1.2)',
+    'Circle Gifts': 'Circle Gift'
+  };
+  Object.entries(renames).forEach(([oldTitle, newTitle])=>{
+    const oldEv = events.find(e=>e.title===oldTitle);
+    if(!oldEv) return;
+    if(events.some(e=>e.title===newTitle)){
+      events = events.filter(e=>e!==oldEv); // new one already exists — drop the stale duplicate
+    } else {
+      oldEv.title = newTitle;
+    }
+    changed = true;
+  });
+
+  // "Meow Report" was a mis-scraped duplicate of "Mews Flash" — drop it if present
+  if(events.some(e=>e.title==='Meow Report')){
+    events = events.filter(e=>e.title!=='Meow Report');
+    changed = true;
+  }
+
+  if(changed) save();
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
+function save(){ Store.set(STORE_KEY, events) }
+
+/* ══════════════ Occurrence logic ══════════════ */
+// Does event occur on dateStr?
+function eventOccursOn(ev, dateStr){
+  if(ev.repeat === 'weekly'){
+    const d = fromDateStr(dateStr), s = fromDateStr(ev.start);
+    return d >= startOfDay(s) && d.getDay() === s.getDay();
+  }
+  return dateStr >= ev.start && dateStr <= (ev.end || ev.start);
+}
+function isLiveNow(ev){
+  return eventOccursOn(ev, todayStr());
+}
+// Given events already known to occur on dStr, trim to what the current display mode
+// wants drawn on THAT specific day (grid cells only — day-agenda always shows everything).
+function filterByDisplayMode(dayEvents, dStr){
+  if(displayScope === 'range') return dayEvents;
+  return dayEvents.filter(ev => {
+    if(ev.repeat === 'weekly') return true; // each weekly occurrence is its own single day
+    const end = ev.end || ev.start;
+    if(displayScope === 'endpoints') return dStr === ev.start || dStr === end;
+    if(displayScope === 'start') return dStr === ev.start;
+    return true;
+  });
+}
+// Next occurrence date (>= fromDateStr) within `maxDays` window, or null
+function nextOccurrence(ev, fromStr, maxDays){
+  for(let i=0;i<=maxDays;i++){
+    const d = toDateStr(addDays(fromDateStr(fromStr), i));
+    if(eventOccursOn(ev, d)) return d;
+  }
+  return null;
+}
+
+/* ══════════════ Rendering: filters ══════════════ */
+function renderFilters(){
+  const row = document.getElementById('filterRow');
+  row.innerHTML = Object.entries(CATS).map(([key,c])=>{
+    const active = activeFilters.has(key);
+    const style = active
+      ? `background:${hexToRgba(c.color,.18)};color:${c.color};border-color:${hexToRgba(c.color,.45)}`
+      : `color:var(--text3)`;
+    return `<div class="filter-pill" style="${style}" onclick="toggleFilter('${key}')">
+      <span class="dot" style="background:${c.color}"></span>${c.label}
+    </div>`;
+  }).join('');
+}
+function toggleFilter(key){
+  if(activeFilters.has(key)) activeFilters.delete(key); else activeFilters.add(key);
+  renderFilters(); renderCalendar();
+}
+
+function renderDisplayModeRow(){
+  const row = document.getElementById('displayModeRow');
+  const scopePills = Object.entries(DISPLAY_SCOPES).map(([key,mo])=>{
+    const active = displayScope === key;
+    const style = active
+      ? 'background:rgba(123,92,245,.18);color:var(--accent);border-color:rgba(123,92,245,.45)'
+      : 'color:var(--text3)';
+    return `<div class="filter-pill" style="${style}" onclick="setDisplayScope('${key}')" title="${escapeHtml(mo.desc)}">
+      <i class="ti ${mo.icon}"></i>${mo.label}
+    </div>`;
+  }).join('');
+
+  const dotsStyle = dotsMode
+    ? 'background:rgba(123,92,245,.18);color:var(--accent);border-color:rgba(123,92,245,.45)'
+    : 'color:var(--text3)';
+  const dotsPill = `<div class="filter-pill" style="${dotsStyle}" onclick="toggleDotsMode()" title="Draw events as small colored dots instead of text pills — combines with any option on the left">
+    <i class="ti ti-circle-dot"></i>Compact Dots
+  </div>`;
+
+  row.innerHTML = scopePills + '<span class="display-divider"></span>' + dotsPill;
+}
+function setDisplayScope(scope){
+  displayScope = scope;
+  Store.set('nte_cal_display_scope', scope);
+  renderDisplayModeRow();
+  renderCalendar();
+}
+function toggleDotsMode(){
+  dotsMode = !dotsMode;
+  Store.set('nte_cal_dots_mode', dotsMode);
+  renderDisplayModeRow();
+  renderCalendar();
+}
+
+/* ══════════════ Rendering: calendar grid ══════════════ */
+const MIN_MONTH = fromDateStr(RELEASE_DATE); MIN_MONTH.setDate(1);
+// The calendar can look ahead as far as the furthest officially-announced event on record
+// (e.g. a confirmed upcoming banner), but never further — no open-ended future browsing.
+function maxDateStr(){
+  let max = todayStr();
+  events.forEach(ev=>{
+    if(ev.start > max) max = ev.start;
+    if(ev.end && ev.end > max) max = ev.end;
+  });
+  return max;
+}
+function maxMonth(){ const d = fromDateStr(maxDateStr()); d.setDate(1); return d }
+function clampView(){
+  const min = MIN_MONTH, max = maxMonth();
+  if(viewDate < min) viewDate = new Date(min);
+  if(viewDate > max) viewDate = new Date(max);
+}
+function changeMonth(delta){
+  viewDate.setMonth(viewDate.getMonth()+delta);
+  clampView();
+  renderCalendar();
+}
+function goToday(){
+  viewDate = startOfDay(new Date()); viewDate.setDate(1);
+  renderCalendar();
+}
+function renderCalendar(){
+  clampView();
+  const y = viewDate.getFullYear(), m = viewDate.getMonth();
+  document.getElementById('calTitle').textContent = MONTH_NAMES[m]+' '+y;
+  const min = MIN_MONTH, max = maxMonth();
+  document.getElementById('prevMonthBtn').disabled = (viewDate.getFullYear()===min.getFullYear() && viewDate.getMonth()===min.getMonth());
+  document.getElementById('nextMonthBtn').disabled = (viewDate.getFullYear()===max.getFullYear() && viewDate.getMonth()===max.getMonth());
+
+  const firstOfMonth = new Date(y, m, 1);
+  const gridStart = addDays(firstOfMonth, -firstOfMonth.getDay());
+  const today = todayStr();
+  const maxD = maxDateStr();
+
+  let html = '';
+  for(let i=0;i<42;i++){
+    const d = addDays(gridStart, i);
+    const dStr = toDateStr(d);
+    const otherMonth = d.getMonth() !== m;
+    const isToday = dStr === today;
+    const outOfRange = dStr < RELEASE_DATE || dStr > maxD;
+    const dayEventsAll = events
+      .filter(ev => activeFilters.has(ev.category) && eventOccursOn(ev, dStr))
+      .sort((a,b) => (a.allDay===b.allDay?0:a.allDay?1:-1) || (a.time||'').localeCompare(b.time||''));
+    const dayEvents = filterByDisplayMode(dayEventsAll, dStr);
+
+    let pills, more;
+    if(dotsMode){
+      const maxDots = 10;
+      const dots = dayEvents.slice(0,maxDots).map(ev=>{
+        const c = CATS[ev.category].color;
+        return `<span class="cal-dot" style="background:${c}" onclick="event.stopPropagation();openViewModal('${ev.id}')" title="${escapeHtml(ev.title)}"></span>`;
+      }).join('');
+      pills = `<div class="cal-dots">${dots}</div>`;
+      more = dayEvents.length > maxDots ? `<div class="cal-more">+${dayEvents.length - maxDots}</div>` : '';
+    } else {
+      const maxShow = 3;
+      pills = dayEvents.slice(0,maxShow).map(ev=>{
+        const c = CATS[ev.category].color;
+        const endTag = (displayScope==='endpoints' && ev.end && ev.end!==ev.start && dStr===ev.end) ? ' ↘' : '';
+        return `<div class="cal-pill" style="background:${hexToRgba(c,.18)};color:${c}" onclick="event.stopPropagation();openViewModal('${ev.id}')">${escapeHtml(ev.title)}${endTag}</div>`;
+      }).join('');
+      more = dayEvents.length > maxShow
+        ? `<div class="cal-more">+${dayEvents.length - maxShow} more</div>` : '';
+    }
+
+    html += `<div class="cal-day${otherMonth?' other-month':''}${isToday?' today':''}${outOfRange?' out-of-range':''}" onclick="openDayAgenda('${dStr}')">
+      <div class="cal-day-num">${d.getDate()}</div>
+      <div class="cal-day-events">${pills}${more}</div>
+    </div>`;
+  }
+  document.getElementById('calDays').innerHTML = html;
+  renderStats();
+  renderLive();
+  renderUpcoming();
+  renderHistory();
+}
+
+/* ══════════════ Rendering: stats ══════════════ */
+function renderStats(){
+  const now = startOfDay(new Date());
+  const nowStr = toDateStr(now);
+  const liveCount = events.filter(ev => activeFilters.has(ev.category) && isLiveNow(ev)).length;
+
+  let next7 = 0;
+  events.filter(ev=>activeFilters.has(ev.category)).forEach(ev=>{
+    for(let i=0;i<7;i++){
+      if(eventOccursOn(ev, toDateStr(addDays(now,i)))){ next7++; break; }
+    }
+  });
+
+  let thisMonth = 0;
+  const y = viewDate.getFullYear(), m = viewDate.getMonth();
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  events.filter(ev=>activeFilters.has(ev.category)).forEach(ev=>{
+    for(let dd=1; dd<=daysInMonth; dd++){
+      if(eventOccursOn(ev, toDateStr(new Date(y,m,dd)))){ thisMonth++; break; }
+    }
+  });
+  const isCurrentMonth = (y===now.getFullYear() && m===now.getMonth());
+
+  document.getElementById('statLive').textContent = liveCount;
+  document.getElementById('stat7d').textContent = next7;
+  document.getElementById('statMonth').textContent = thisMonth;
+  document.getElementById('statMonthLbl').textContent = isCurrentMonth ? 'This Month' : 'In '+MONTH_NAMES[m];
+  document.getElementById('statTotal').textContent = events.length;
+}
+
+/* ══════════════ Rendering: upcoming list ══════════════ */
+/* ══════════════ Shared event row builder (responsive, shows details inline) ══════════════ */
+function buildEventRow(ev, badgeHtml, badgeStyle){
+  const c = CATS[ev.category];
+  let meta = formatDateHuman(ev.start);
+  if(ev.end && ev.end !== ev.start) meta += ' – '+formatDateHuman(ev.end);
+  if(!ev.allDay && ev.time) meta += ' · '+formatTime(ev.time);
+  if(ev.repeat==='weekly') meta += ' · weekly';
+  const notes = ev.notes ? `<div class="ev-notes">${escapeHtml(ev.notes)}</div>` : '';
+
+  return `<div class="event-row" onclick="openViewModal('${ev.id}')">
+    <span class="cat-dot" style="background:${c.color}"></span>
+    <div class="ev-main">
+      <div class="ev-title-row">
+        <span class="ev-title">${escapeHtml(ev.title)}</span>
+        <span class="task-countdown"${badgeStyle?` style="${badgeStyle}"`:''}>${badgeHtml}</span>
+      </div>
+      <div class="ev-meta">${c.label} · ${meta}</div>
+      ${notes}
+    </div>
+    <div class="ev-actions">
+      <button class="ev-btn" onclick="event.stopPropagation();openEventModal('${ev.id}')" title="Edit"><i class="ti ti-pencil"></i></button>
+      <button class="ev-btn danger" onclick="event.stopPropagation();confirmDelete('${ev.id}')" title="Delete"><i class="ti ti-trash"></i></button>
+    </div>
+  </div>`;
+}
+
+function renderLive(){
+  const list = document.getElementById('liveList');
+  const today = todayStr();
+  const items = events
+    .filter(ev => activeFilters.has(ev.category) && isLiveNow(ev))
+    .sort((a,b) => (a.end||a.start).localeCompare(b.end||b.start)); // soonest-ending first
+
+  if(!items.length){
+    list.innerHTML = `<div class="empty-state"><i class="ti ti-player-pause"></i>Nothing is live right now.</div>`;
+    return;
+  }
+
+  const style = 'color:#5DCAA5;background:rgba(29,158,117,.12);border-color:rgba(29,158,117,.25)';
+  list.innerHTML = items.map(ev=>{
+    let badge = 'Live now';
+    if(ev.repeat!=='weekly' && ev.end && ev.end!==ev.start){
+      const daysLeft = Math.round((fromDateStr(ev.end) - fromDateStr(today)) / 86400000);
+      if(daysLeft===0) badge = 'Ends today';
+      else if(daysLeft===1) badge = 'Ends tomorrow';
+      else if(daysLeft>1) badge = `${daysLeft}d left`;
+    }
+    return buildEventRow(ev, badge, style);
+  }).join('');
+}
+
+function renderUpcoming(){
+  const list = document.getElementById('upcomingList');
+  const today = todayStr();
+  const items = events
+    .filter(ev => activeFilters.has(ev.category) && ev.start > today) // officially announced, not started yet
+    .sort((a,b) => a.start.localeCompare(b.start));
+
+  if(!items.length){
+    list.innerHTML = `<div class="empty-state"><i class="ti ti-calendar-off"></i>Nothing officially announced yet beyond what's currently live.</div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(ev=>{
+    const diffDays = Math.round((fromDateStr(ev.start) - fromDateStr(today)) / 86400000);
+    const badge = diffDays===1 ? 'Tomorrow' : `in ${diffDays}d`;
+    const style = 'color:var(--accent);background:rgba(123,92,245,.1);border-color:rgba(123,92,245,.2)';
+    return buildEventRow(ev, badge, style);
+  }).join('');
+}
+
+/* ══════════════ Rendering: full event history ══════════════ */
+function renderHistory(){
+  const list = document.getElementById('historyList');
+  const today = todayStr();
+  const rows = events
+    .filter(ev => activeFilters.has(ev.category))
+    .slice()
+    .sort((a,b) => b.start.localeCompare(a.start) || a.title.localeCompare(b.title));
+
+  if(!rows.length){
+    list.innerHTML = `<div class="empty-state"><i class="ti ti-calendar-off"></i>No events match your filters.</div>`;
+    return;
+  }
+
+  list.innerHTML = rows.map(ev=>{
+    const live = ev.repeat!=='weekly' && today >= ev.start && today <= (ev.end||ev.start);
+    const ended = ev.repeat!=='weekly' && (ev.end||ev.start) < today;
+    const status = live ? 'Live' : ended ? 'Ended' : 'Upcoming';
+    const style = live ? 'color:#5DCAA5;background:rgba(29,158,117,.12);border-color:rgba(29,158,117,.25)'
+      : ended ? 'color:var(--text3);background:transparent;border-color:var(--border)'
+      : 'color:var(--accent);background:rgba(123,92,245,.1);border-color:rgba(123,92,245,.2)';
+    return buildEventRow(ev, status, style);
+  }).join('');
+}
+
+/* ══════════════ Day agenda modal ══════════════ */
+function openDayAgenda(dateStr){
+  if(dateStr < RELEASE_DATE || dateStr > maxDateStr()) return; // outside the game's known timeline
+  const dayEvents = events.filter(ev => activeFilters.has(ev.category) && eventOccursOn(ev, dateStr));
+  agendaDate = dateStr;
+  document.getElementById('agendaAddBtn').onclick = () => { closeAgenda(); openEventModal(null, dateStr) };
+
+  if(!dayEvents.length){
+    closeAgenda();
+    openEventModal(null, dateStr);
+    return;
+  }
+
+  document.getElementById('agendaTitle').textContent = formatDateHuman(dateStr);
+  document.getElementById('agendaBody').innerHTML = dayEvents.map(ev=>{
+    const c = CATS[ev.category];
+    let meta = c.label;
+    if(!ev.allDay && ev.time) meta += ' · '+formatTime(ev.time);
+    if(ev.repeat==='weekly') meta += ' · weekly';
+    return `<div class="event-row" onclick="closeAgenda();openViewModal('${ev.id}')">
+      <span class="cat-dot" style="background:${c.color}"></span>
+      <div class="ev-main">
+        <div class="ev-title">${escapeHtml(ev.title)}</div>
+        <div class="ev-meta">${meta}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('agendaOverlay').classList.add('open');
+}
+function closeAgenda(){ document.getElementById('agendaOverlay').classList.remove('open') }
+
+/* ══════════════ View event details modal ══════════════ */
+let viewingId = null;
+function openViewModal(id){
+  const ev = events.find(e=>e.id===id);
+  if(!ev) return;
+  viewingId = id;
+  const c = CATS[ev.category];
+  const today = todayStr();
+  const live = ev.repeat!=='weekly' && today>=ev.start && today<=(ev.end||ev.start);
+  const ended = ev.repeat!=='weekly' && (ev.end||ev.start) < today;
+  const status = ev.repeat==='weekly' ? 'Repeats weekly' : live ? 'Live now' : ended ? 'Ended' : 'Upcoming';
+  const statusStyle = live ? 'color:#5DCAA5;background:rgba(29,158,117,.12);border-color:rgba(29,158,117,.25)'
+    : ended ? 'color:var(--text3);background:transparent;border-color:var(--border)'
+    : 'color:var(--accent);background:rgba(123,92,245,.1);border-color:rgba(123,92,245,.2)';
+
+  let dateLine = formatDateHuman(ev.start);
+  if(ev.end && ev.end !== ev.start) dateLine += ' – '+formatDateHuman(ev.end);
+  if(!ev.allDay && ev.time) dateLine += ' · '+formatTime(ev.time);
+  if(ev.repeat==='weekly') dateLine += ' · every '+WEEKDAY_SHORT[fromDateStr(ev.start).getDay()];
+
+  document.getElementById('viewBody').innerHTML = `
+    <div class="view-cat-row">
+      <span class="badge-pill" style="background:${hexToRgba(c.color,.18)};color:${c.color};border-color:${hexToRgba(c.color,.45)};cursor:default">
+        <i class="ti ${c.icon}"></i>${c.label}
+      </span>
+      <span class="task-countdown" style="${statusStyle}">${status}</span>
+    </div>
+    <div class="view-title">${escapeHtml(ev.title)}</div>
+    <div class="view-date"><i class="ti ti-calendar-event"></i>${dateLine}</div>
+    ${ev.notes ? `<div class="view-notes-label">Notes</div><div class="view-notes">${escapeHtml(ev.notes)}</div>` : ''}
+  `;
+  document.getElementById('viewOverlay').classList.add('open');
+}
+function closeViewModal(){ document.getElementById('viewOverlay').classList.remove('open'); viewingId = null }
+function viewEditCurrent(){ const id = viewingId; closeViewModal(); openEventModal(id) }
+function viewDeleteCurrent(){ if(viewingId) confirmDelete(viewingId) }
+
+/* ══════════════ Add/Edit event modal ══════════════ */
+function renderCatPills(){
+  document.getElementById('catPills').innerHTML = Object.entries(CATS).map(([key,c])=>
+    `<div class="badge-pill" id="catpick-${key}" onclick="selectCategory('${key}')"><i class="ti ${c.icon}"></i>${c.label}</div>`
+  ).join('');
+}
+function selectCategory(key){
+  selectedCategory = key;
+  Object.entries(CATS).forEach(([k,c])=>{
+    const el = document.getElementById('catpick-'+k);
+    if(k===key){ el.style.background = hexToRgba(c.color,.18); el.style.color = c.color; el.style.borderColor = hexToRgba(c.color,.5) }
+    else { el.style.background = 'transparent'; el.style.color = 'var(--text3)'; el.style.borderColor = 'var(--border)' }
+  });
+}
+function toggleMultiDay(){
+  const on = document.getElementById('fMultiDay').checked;
+  document.getElementById('endDateField').style.display = on ? '' : 'none';
+  if(!on) document.getElementById('fEnd').value = '';
+}
+function toggleAllDay(){
+  const allDay = document.getElementById('fAllDay').checked;
+  document.getElementById('timeField').style.display = allDay ? 'none' : '';
+}
+
+function openEventModal(id, prefillDate){
+  editingId = id;
+  renderCatPills();
+  const delBtn = document.getElementById('deleteEventBtn');
+  document.getElementById('fStart').min = RELEASE_DATE;
+  document.getElementById('fEnd').min = RELEASE_DATE;
+
+  if(id){
+    const ev = events.find(e=>e.id===id);
+    if(!ev) return;
+    document.getElementById('eventModalTitle').textContent = 'Edit Event';
+    document.getElementById('fTitle').value = ev.title;
+    selectCategory(ev.category);
+    document.getElementById('fStart').value = ev.start;
+    const multi = ev.end && ev.end !== ev.start;
+    document.getElementById('fMultiDay').checked = multi;
+    document.getElementById('endDateField').style.display = multi ? '' : 'none';
+    document.getElementById('fEnd').value = ev.end || '';
+    document.getElementById('fAllDay').checked = ev.allDay;
+    document.getElementById('timeField').style.display = ev.allDay ? 'none' : '';
+    document.getElementById('fTime').value = ev.time || '';
+    document.getElementById('fRepeat').checked = ev.repeat === 'weekly';
+    document.getElementById('fNotes').value = ev.notes || '';
+    delBtn.style.display = '';
+  } else {
+    document.getElementById('eventModalTitle').textContent = 'Add Event';
+    document.getElementById('fTitle').value = '';
+    selectCategory('banner');
+    document.getElementById('fStart').value = prefillDate || todayStr();
+    document.getElementById('fMultiDay').checked = false;
+    document.getElementById('endDateField').style.display = 'none';
+    document.getElementById('fEnd').value = '';
+    document.getElementById('fAllDay').checked = true;
+    document.getElementById('timeField').style.display = 'none';
+    document.getElementById('fTime').value = '';
+    document.getElementById('fRepeat').checked = false;
+    document.getElementById('fNotes').value = '';
+    delBtn.style.display = 'none';
+  }
+  document.getElementById('eventOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('fTitle').focus(), 50);
+}
+function closeEventModal(){ document.getElementById('eventOverlay').classList.remove('open'); editingId = null }
+
+function saveEvent(){
+  const title = document.getElementById('fTitle').value.trim();
+  if(!title){ document.getElementById('fTitle').focus(); return }
+  const start = document.getElementById('fStart').value;
+  if(!start) { document.getElementById('fStart').focus(); return }
+  const multi = document.getElementById('fMultiDay').checked;
+  let end = multi ? document.getElementById('fEnd').value : start;
+  if(!end || end < start) end = start;
+  const allDay = document.getElementById('fAllDay').checked;
+  const time = allDay ? '' : document.getElementById('fTime').value;
+  const repeat = document.getElementById('fRepeat').checked ? 'weekly' : 'none';
+  const notes = document.getElementById('fNotes').value.trim();
+
+  if(editingId){
+    const ev = events.find(e=>e.id===editingId);
+    Object.assign(ev, { title, category:selectedCategory, start, end, allDay, time, repeat, notes });
+  } else {
+    events.push({ id:uid(), title, category:selectedCategory, start, end, allDay, time, repeat, notes });
+  }
+  save();
+  closeEventModal();
+  renderCalendar();
+}
+function deleteCurrentEvent(){
+  if(!editingId) return;
+  confirmDelete(editingId);
+}
+function confirmDelete(id){
+  if(!confirm('Delete this event? This cannot be undone.')) return;
+  events = events.filter(e=>e.id!==id);
+  save();
+  closeEventModal();
+  closeAgenda();
+  closeViewModal();
+  renderCalendar();
+}
+
+/* ══════════════ Import / Export ══════════════ */
+function exportData(){
+  const blob = new Blob([JSON.stringify(events, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'nte-event-calendar-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importData(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      if(!Array.isArray(data)) throw new Error('bad format');
+      const valid = data.filter(ev => ev && ev.title && ev.start && CATS[ev.category]);
+      if(!confirm(`Import ${valid.length} event(s)? This will be added to your existing calendar.`)) return;
+      valid.forEach(ev => events.push({ ...ev, id: uid() }));
+      save();
+      renderCalendar();
+    }catch(err){
+      alert('Could not read that file — make sure it\'s a calendar export from this app.');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+/* ══════════════ Rendering: permanent events ══════════════ */
+function renderPermanent(){
+  const list = document.getElementById('permanentList');
+  const c = CATS.event; // permanent systems are account-progression content, same visual bucket as Limited Event
+  list.innerHTML = PERMANENT_EVENTS.map(p => `
+    <div class="perm-card">
+      <div class="perm-header">
+        <span class="cat-dot" style="background:${c.color}"></span>
+        <span class="perm-title">${escapeHtml(p.title)}</span>
+        <span class="perm-badge">Permanent</span>
+      </div>
+      <div class="perm-desc">${escapeHtml(p.desc)}</div>
+      <div class="perm-rewards">${p.rewards.map(r=>`<span class="reward-chip">${escapeHtml(r)}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+/* ══════════════ Global interactions ══════════════ */
+document.getElementById('eventOverlay').addEventListener('click', e=>{ if(e.target.id==='eventOverlay') closeEventModal() });
+document.getElementById('agendaOverlay').addEventListener('click', e=>{ if(e.target.id==='agendaOverlay') closeAgenda() });
+document.getElementById('viewOverlay').addEventListener('click', e=>{ if(e.target.id==='viewOverlay') closeViewModal() });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeEventModal(); closeAgenda(); closeViewModal() } });
+
+/* ══════════════ Init ══════════════ */
+renderFilters();
+renderDisplayModeRow();
+renderCalendar();
+renderPermanent();
+</script>
+</body>
+</html>
