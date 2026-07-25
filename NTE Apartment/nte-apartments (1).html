@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTE Apartments — Neverness to Everness</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F0E17;--bg2:#1A1825;--bg3:#221F32;--border:#2E2A44;
+  --text:#EBE9F8;--text2:#9E9AC0;--text3:#5C5880;
+  --accent:#7B5CF5;--accent2:#534AB7;--pink:#E85D9E;
+  --green:#3BB37E;--gold:#D9A93C;--blue:#4E8FE8;
+  --radius:10px;
+  --app-pad: clamp(0.75rem, 4vw, 1.5rem);
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+.app{max-width:1100px;margin:0 auto;padding:clamp(1rem,4vw,2rem) var(--app-pad) 5rem}
+
+.header{display:flex;align-items:center;gap:14px;margin-bottom:1rem;flex-wrap:wrap;row-gap:10px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 24px rgba(123,92,245,.25)}
+.logo i{font-size:22px;color:#fff}
+.header-text h1{font-size:clamp(17px,4vw,22px);font-weight:700;letter-spacing:-.3px}
+.header-text p{font-size:12px;color:var(--text2);margin-top:2px}
+.sub{color:var(--text2);font-size:13px;max-width:680px;margin:0 0 20px;line-height:1.6}
+
+.note-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:20px;font-size:12.5px;color:var(--text2);line-height:1.6;display:flex;gap:12px}
+.note-box i{font-size:16px;color:var(--accent);flex-shrink:0;margin-top:1px}
+
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:22px}
+.stat-chip{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;text-align:center}
+.stat-chip .val{font-size:17px;font-weight:800;color:var(--pink)}
+.stat-chip .lbl{font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--text3);margin-top:2px;text-transform:uppercase}
+
+.sect-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin:28px 0 14px}
+.sect-title i{color:var(--pink);font-size:16px}
+.sect-title:first-of-type{margin-top:0}
+
+.priority-list{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.priority-item{display:flex;gap:14px;background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:14px 16px}
+.priority-num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.priority-text{font-size:13px;color:var(--text2);line-height:1.6}
+.priority-text b{color:var(--text)}
+
+/* property card */
+.prop-list{display:flex;flex-direction:column;gap:16px}
+.prop-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+
+/* apartment photo placeholder */
+.prop-photo{aspect-ratio:16/7;background:linear-gradient(155deg,var(--bg3),#1c1928);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;position:relative;border-bottom:1px solid var(--border)}
+.prop-photo i{font-size:48px;color:rgba(255,255,255,.12)}
+.prop-photo-label{font-size:10px;font-weight:700;letter-spacing:.6px;color:var(--text3);text-transform:uppercase}
+
+.prop-head{padding:18px 20px;background:linear-gradient(135deg,var(--bg3),var(--bg2));border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.prop-icon{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0}
+.prop-title-wrap{flex:1;min-width:180px}
+.prop-name{font-size:17px;font-weight:800}
+.prop-loc{font-size:11.5px;color:var(--text2);display:flex;align-items:center;gap:5px;margin-top:3px}
+.prop-loc i{font-size:12px;color:var(--text3)}
+.prop-price{font-size:19px;font-weight:800;color:var(--gold);white-space:nowrap}
+.prop-unlock{font-size:10.5px;font-weight:700;color:var(--text3);white-space:nowrap;margin-top:2px}
+
+.prop-body{padding:18px 20px}
+.prop-meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.meta-chip{background:var(--bg3);border-radius:8px;padding:8px 12px;font-size:11.5px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.meta-chip i{font-size:13px;color:var(--accent)}
+.meta-chip b{color:var(--text)}
+
+.subsect-label{font-size:10px;font-weight:700;letter-spacing:.6px;color:var(--text3);text-transform:uppercase;margin-bottom:9px}
+
+/* furniture cards (shared style for Base Furniture + Anomaly Furniture) */
+.furniture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.furniture-card{background:var(--bg3);border-radius:11px;overflow:hidden}
+.furniture-img{aspect-ratio:1/1;background:linear-gradient(155deg,var(--bg2),#1c1928);display:flex;align-items:center;justify-content:center}
+.furniture-img i{font-size:30px;color:rgba(255,255,255,.16)}
+.furniture-body{padding:11px 12px 13px}
+.furniture-name{font-size:12.5px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.furniture-desc{font-size:11.5px;color:var(--text2);line-height:1.5}
+
+.anomaly-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.anomaly-card{background:var(--bg3);border-radius:11px;overflow:hidden}
+.anomaly-img{aspect-ratio:1/1;background:linear-gradient(155deg,var(--bg2),#1c1928);display:flex;align-items:center;justify-content:center}
+.anomaly-img i{font-size:30px;color:rgba(232,93,158,.35)}
+.anomaly-body{padding:11px 12px 13px}
+.anomaly-name{font-size:12.5px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.anomaly-desc{font-size:11.5px;color:var(--text2);line-height:1.5}
+.anomaly-none{font-size:12px;color:var(--text3);font-style:italic}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo"><i class="ti ti-home"></i></div>
+    <div class="header-text">
+      <h1>Apartments &amp; Properties</h1>
+      <p>Neverness to Everness — every property, its price, and its Anomaly Furniture</p>
+    </div>
+  </div>
+  <p class="sub">Properties are purchased through the Leon Estate Group (Bridge Crossings) using Fons, and unlock progressively as your City Tycoon rank rises. Anomaly Furniture is the real reason to buy — each piece grants a permanent, account-wide passive effect, not just decoration.</p>
+
+  <div class="stats-row">
+    <div class="stat-chip"><div class="val">6</div><div class="lbl">Properties</div></div>
+    <div class="stat-chip"><div class="val">200K–8M</div><div class="lbl">Fons Price Range</div></div>
+    <div class="stat-chip"><div class="val">Rank 5</div><div class="lbl">System Unlocks At</div></div>
+    <div class="stat-chip"><div class="val">Rank 13</div><div class="lbl">Highest Tier Requires</div></div>
+  </div>
+
+  <div class="sect-title"><i class="ti ti-star"></i>Buying Priority</div>
+  <div class="priority-list">
+    <div class="priority-item"><div class="priority-num">1</div><div class="priority-text"><b>Wiener Apartments (200,000 Fons)</b> — mandatory first purchase just to unlock the property system. Its Anomaly Furniture is the weakest in the game, so don't stop here — treat it purely as a stepping stone.</div></div>
+    <div class="priority-item"><div class="priority-num">2</div><div class="priority-text"><b>Eden Apartments (1,000,000 Fons)</b> — the best early investment. Its furniture (Silver Butler, Old Mailbox, Dream Weaver's Knot) is almost entirely City Tycoon quality-of-life: weekly Anomaly Zone auto-clears, an extra City Delivery slot, and a higher Character Pixel cap.</div></div>
+    <div class="priority-item"><div class="priority-num">3</div><div class="priority-text"><b>Skyview Halls (1,400,000 Fons)</b> — the natural follow-up. Where Eden is all progression utility, Skyview shifts to direct combat stats: permanent ATK and DEF boosts for your whole roster.</div></div>
+    <div class="priority-item"><div class="priority-num">4</div><div class="priority-text"><b>Golden Capital, Pegasus Residence, and Fenglin Villa</b> — hold off on these until your Fons income is stable and your roster/garage actually justifies the cost. Fenglin Villa in particular only adds one new piece of Anomaly Furniture (a vehicle skin unlock) despite costing 8,000,000 Fons — its main draw is the 5-character guest capacity and dedicated garage, not new passive effects.</div></div>
+  </div>
+
+  <div class="sect-title"><i class="ti ti-building-community"></i>All Properties</div>
+  <div class="prop-list" id="propList"></div>
+
+</div>
+
+<script>
+const PROPERTIES=[
+  {
+    name:'Wiener Apartments', icon:'ti-home', price:200000, unlock:'City Tycoon Rank 5',
+    location:'Little Banyan Road North, Illusion Town', guests:1,
+    baseFurniture:[
+      {name:'Sofa',icon:'ti-sofa',desc:'Base furniture piece enabling basic Home Time Interactive Actions.'},
+      {name:'Bed',icon:'ti-bed',desc:'Base furniture piece enabling basic Home Time Interactive Actions.'},
+    ],
+    anomalyFurniture:[],
+    anomalyNote:"The entry-level property — has the weakest Anomaly Furniture selection in the game (mainly base decor, no notable passive-effect pieces confirmed). Its real purpose is unlocking the property system itself."
+  },
+  {
+    name:'Eden Apartments', icon:'ti-pool', price:1000000, unlock:'City Tycoon Rank 7',
+    location:'Davidia Avenue, Bridge Crossings (beside the Clicky Arcade)', guests:2,
+    guestNote:'Requires Bond Level 4+ with the invited character',
+    baseFurniture:[
+      {name:'Pool',icon:'ti-swimming',desc:'Required for the "Play in Pool" Home Time Interactive Action.'},
+      {name:'Beach Chair',icon:'ti-beach',desc:'Required for the "Sin on the Chair" Home Time Interactive Action.'},
+    ],
+    anomalyFurniture:[
+      {name:'Silver Butler',icon:'ti-user-bolt',desc:'Moves around the house near the entrance. Talk to it to auto-clear Anomaly Zone challenges a set number of times per week and claim the rewards.'},
+      {name:'Hamster Ball',icon:'ti-ball-basketball',desc:'Interact with it once daily to receive a free Module.'},
+      {name:'Old Mailbox',icon:'ti-mailbox',desc:'Lets you accept special City Delivery jobs on the spot — effectively an extra delivery slot. Upgradable to Level 10.'},
+      {name:"Dream Weaver's Knot",icon:'ti-moon-stars',desc:'Permanently raises the Character Pixel cap. Upgradable to Level 10.'},
+      {name:'Forgotten Helmet',icon:'ti-helmet',desc:'Reduces vehicle durability consumption during races.'},
+    ],
+  },
+  {
+    name:'Skyview Halls', icon:'ti-building-skyscraper', price:1400000, unlock:'City Tycoon Rank 9',
+    location:'Crocodile Clock Avenue North, Miguel District (riverside)', guests:2,
+    guestNote:'Requires Bond Level 4+ with the invited character',
+    baseFurniture:[
+      {name:'Sofa',icon:'ti-sofa',desc:'Pre-placed — enables its Home Time Interactive Action immediately.'},
+      {name:'Bed',icon:'ti-bed',desc:'Pre-placed — enables its Home Time Interactive Action immediately.'},
+      {name:'Chairs',icon:'ti-armchair',desc:'Pre-placed — enables its Home Time Interactive Action immediately.'},
+    ],
+    anomalyFurniture:[
+      {name:'Silver Edge Butler',icon:'ti-user-bolt',desc:'Moves around the house (usually the room on the left). Talk to it to auto-clear Anomaly Zone challenges weekly and claim rewards.'},
+      {name:'Hamster Ball',icon:'ti-ball-basketball',desc:'Interact with it once daily (room on the left) for a free Module.'},
+      {name:'Damaged Crate',icon:'ti-box',desc:'On the balcony to the left after entering. Interact with it once daily for free Beetle Coins.'},
+      {name:'Nameless Blade',icon:'ti-sword',desc:"Directly opposite the entrance, along the outer perimeter. Permanently boosts every deployed character's ATK."},
+      {name:'Empty Shell',icon:'ti-shield',desc:'Permanently boosts every deployed character\'s DEF.'},
+      {name:'Old Skateboard',icon:'ti-tools',desc:'Improves Stamina efficiency (exact value not confirmed — reported alongside the ATK/DEF pieces as the set that shifts Skyview Halls toward combat).'},
+    ],
+    note:'Most Anomaly Furniture here can be upgraded all the way to Level 10, higher than at Wiener or Eden.'
+  },
+  {
+    name:'Golden Capital', icon:'ti-crown', price:2000000, unlock:'City Tycoon Rank (higher — exact rank not confirmed)',
+    location:'Not confirmed', guests:null,
+    baseFurniture:[],
+    baseFurnitureNote:'Not confirmed.',
+    anomalyFurniture:[],
+    anomalyNote:'A mid-to-high-tier property between Skyview Halls and Fenglin Villa. Its specific Anomaly Furniture lineup isn\'t documented in any guide I could find — only the price is confirmed.'
+  },
+  {
+    name:'Pegasus Residence', icon:'ti-car', price:null, unlock:'Limited — NTE × Porsche collaboration (June 3 – July 8, 2026)',
+    location:'Not confirmed', guests:null,
+    guestNote:'Reported to offer the highest guest capacity of any property',
+    baseFurniture:[
+      {name:'Indoor Car Showroom',icon:'ti-building-warehouse',desc:'Displays owned vehicles inside the property — the only property confirmed to have one.'},
+    ],
+    anomalyFurniture:[],
+    anomalyNote:'A limited-time collaboration property focused on vehicle display and maximum character invitations. Exact price and full furniture list weren\'t confirmed in the sources available — separate from the Velocity Rush mystery box (~19,800,000 Fons) that drops the Porsche 918 Spyder vehicle.'
+  },
+  {
+    name:'Fenglin Villa', icon:'ti-building-castle', price:8000000, unlock:'City Tycoon Rank 13',
+    location:'Green Wall Slope', guests:5,
+    guestNote:'The highest guest capacity of any confirmed-price property',
+    baseFurniture:[
+      {name:'Garage / Parking',icon:'ti-parking-circle',desc:'The only property with a dedicated on-site garage for vehicles.'},
+    ],
+    anomalyFurniture:[
+      {name:'Ghost Racer (skin unlock)',icon:'ti-car',desc:'The only new Anomaly Furniture-linked unlock this property adds — a vehicle livery/skin, not a stat-boosting piece.'},
+    ],
+    anomalyNote:"Despite being the most expensive property in the game, Fenglin Villa's main draws are its 5-character guest cap and garage — not new passive bonuses. Most guides recommend saving for this last, once your roster and garage are big enough to make use of it."
+  },
+];
+
+function metaChipsHTML(p){
+  let chips=`<div class="meta-chip"><i class="ti ti-map-pin"></i>${p.location}</div>`;
+  if(p.guests!=null) chips+=`<div class="meta-chip"><i class="ti ti-users"></i><b>${p.guests}</b>&nbsp;guest${p.guests===1?'':'s'}${p.guestNote?` — ${p.guestNote}`:''}</div>`;
+  else if(p.guestNote) chips+=`<div class="meta-chip"><i class="ti ti-users"></i>${p.guestNote}</div>`;
+  return chips;
+}
+
+function anomalyHTML(p){
+  if(!p.anomalyFurniture || !p.anomalyFurniture.length){
+    return `<div class="anomaly-none">${p.anomalyNote||'No confirmed Anomaly Furniture data for this property yet.'}</div>`;
+  }
+  let html=`<div class="anomaly-grid">${p.anomalyFurniture.map(a=>`
+    <div class="anomaly-card">
+      <div class="anomaly-img"><i class="ti ${a.icon}"></i></div>
+      <div class="anomaly-body"><div class="anomaly-name">${a.name}</div><div class="anomaly-desc">${a.desc}</div></div>
+    </div>`).join('')}</div>`;
+  if(p.anomalyNote) html+=`<div class="anomaly-none" style="margin-top:10px">${p.anomalyNote}</div>`;
+  if(p.note) html+=`<div class="anomaly-none" style="margin-top:10px"><i class="ti ti-info-circle"></i> ${p.note}</div>`;
+  return html;
+}
+
+function furnitureHTML(p){
+  if(!p.baseFurniture || !p.baseFurniture.length){
+    return `<div class="anomaly-none">${p.baseFurnitureNote||'No confirmed base furniture data for this property yet.'}</div>`;
+  }
+  return `<div class="furniture-grid">${p.baseFurniture.map(f=>`
+    <div class="furniture-card">
+      <div class="furniture-img"><i class="ti ${f.icon}"></i></div>
+      <div class="furniture-body"><div class="furniture-name">${f.name}</div><div class="furniture-desc">${f.desc}</div></div>
+    </div>`).join('')}</div>`;
+}
+
+function propCardHTML(p){
+  const priceText = p.price!=null ? p.price.toLocaleString()+' Fons' : 'Price not confirmed';
+  return `<div class="prop-card">
+    <div class="prop-photo">
+      <i class="ti ${p.icon}"></i>
+      <div class="prop-photo-label">Apartment Photo Placeholder</div>
+    </div>
+    <div class="prop-head">
+      <div class="prop-icon"><i class="ti ${p.icon}"></i></div>
+      <div class="prop-title-wrap">
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-loc"><i class="ti ti-lock-open"></i>${p.unlock}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="prop-price">${priceText}</div>
+      </div>
+    </div>
+    <div class="prop-body">
+      <div class="prop-meta-row">${metaChipsHTML(p)}</div>
+      <div class="subsect-label">Base Furniture</div>
+      ${furnitureHTML(p)}
+      <div class="subsect-label">Anomaly Furniture</div>
+      ${anomalyHTML(p)}
+    </div>
+  </div>`;
+}
+
+document.getElementById('propList').innerHTML = PROPERTIES.map(propCardHTML).join('');
+</script>
+</body>
+</html>
